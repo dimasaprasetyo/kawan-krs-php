@@ -2,7 +2,6 @@
 
 namespace Tests\Unit;
 
-use App\Models\Auth\Role;
 use App\Models\Auth\User;
 use App\Services\AcademicService;
 use Tests\TestCase;
@@ -39,7 +38,7 @@ class AcademicServiceTest extends TestCase
 
     public function test_get_transkrip_grouped_groups_by_semester_with_ips(): void
     {
-        $student = User::withRole(Role::CODE_MAHASISWA)->firstOrFail();
+        $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
         $service = app(AcademicService::class);
 
         $grouped = $service->getTranskripGrouped($student);
