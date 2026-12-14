@@ -48,7 +48,7 @@ class ApproveStudyPlanService extends DefaultService implements ServiceInterface
 
         $this->results['data'] = $updateResult['data'];
         $this->results['message'] = $isApproved
-            ? 'Rencana studi mahasiswa berhasil disetujui!'
-            : 'Permintaan revisi rencana studi telah dikirim ke mahasiswa.';
+            ? 'KRS mahasiswa sudah disetujui.'
+            : 'Permintaan revisi KRS sudah disampaikan kepada mahasiswa.';
     }
 }

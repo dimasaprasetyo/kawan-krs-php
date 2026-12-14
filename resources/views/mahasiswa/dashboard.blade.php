@@ -25,12 +25,12 @@
                     Selamat datang, <em>{{ $user->name }}</em>
                 </h1>
                 <p class="flagship-subtitle">
-                    Pantau perjalanan studi Anda, lihat perkembangan indeks prestasi, dan susun rencana studi semester berikutnya dengan tenang dan terukur.
+                    Lihat perkembangan IPS dan capaian SKS. Susun KRS untuk semester berikutnya.
                 </p>
 
                 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 26px;">
                     <button type="button" class="btn-hero-white" onclick="openModal('modalAddNilai')" style="padding: 13px 24px; font-size: 0.96rem;">
-                        <i class="fa-solid fa-plus"></i> Catat Nilai Mandiri
+                        <i class="fa-solid fa-plus"></i> Tambah nilai mandiri
                     </button>
                 </div>
             </div>
@@ -40,13 +40,13 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 18px;">
                     <div>
                         <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8;">
-                            Jalur Kelulusan Mahasiswa
+                            Progres SKS kelulusan
                         </div>
                         <div style="font-size: 2.1rem; font-weight: 800; margin-top: 6px; line-height: 1.1;">
                             {{ $user->sks_lulus }} <span style="font-size: 1rem; font-weight: 500; opacity: 0.8;">/ {{ $user->sks_target }} SKS</span>
                         </div>
                         <div style="font-size: 0.88rem; opacity: 0.88; margin-top: 6px;">
-                            Sisa <strong>{{ $sisaSks }} SKS</strong> menuju yudisium
+                            Sisa <strong>{{ $sisaSks }} SKS</strong> untuk mencapai target SKS
                         </div>
                     </div>
 
@@ -77,45 +77,45 @@
         <!-- 4 FLOATING METRIC HIGHLIGHTS (FULL-WIDTH BALANCED) -->
         <div class="flagship-strip">
             <div class="flagship-metric-tile">
-                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">Indeks Prestasi Kumulatif</div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">IPK</div>
                 <div style="font-size: 2rem; font-weight: 800; color: var(--maroon-800); margin-top: 6px; line-height: 1.1;">
-                    {{ number_format((float) $user->ipk, 2) }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--slate-600);">/ 4.00</span>
+                    {{ number_format((float) $user->ipk, 2, ',', '.') }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--slate-600);">/ 4,00</span>
                 </div>
                 <div style="font-size: 0.85rem; color: var(--emerald-600); font-weight: 600; margin-top: 6px;">
-                    {{ $user->prospek_kelulusan ?? 'On Track' }}
+                    {{ strtr($user->prospek_kelulusan ?? 'On Track', trans('ui.graduation_prospect', [], 'id')) }}
                 </div>
             </div>
 
             <div class="flagship-metric-tile">
-                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">SKS Telah Lulus</div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">SKS lulus</div>
                 <div style="font-size: 2rem; font-weight: 800; color: var(--slate-900); margin-top: 6px; line-height: 1.1;">
                     {{ $user->sks_lulus }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--slate-600);">/ {{ $user->sks_target }} SKS</span>
                 </div>
                 <div style="font-size: 0.85rem; color: var(--slate-600); margin-top: 6px;">
-                    Tersisa <strong>{{ $sisaSks }} SKS</strong> ({{ $persenLulus }}% tuntas)
+                    Tersisa <strong>{{ $sisaSks }} SKS</strong> ({{ str_replace('.', ',', (string) $persenLulus) }}% dari target)
                 </div>
             </div>
 
             <div class="flagship-metric-tile">
-                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">Beban Semester Berjalan</div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">Beban semester berjalan</div>
                 <div style="font-size: 2rem; font-weight: 800; color: var(--slate-900); margin-top: 6px; line-height: 1.1;">
-                    {{ $user->beban_sks_aktif }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--slate-600);">SKS Aktif</span>
+                    {{ $user->beban_sks_aktif }} <span style="font-size: 0.95rem; font-weight: 500; color: var(--slate-600);">SKS aktif</span>
                 </div>
                 <div style="font-size: 0.85rem; color: var(--slate-600); margin-top: 6px;">
-                    Angkatan {{ $user->cohort }} • {{ $user->status_akademik ?? 'Mahasiswa Aktif' }}
+                    Angkatan {{ $user->cohort }} • {{ ($user->status_akademik ?? 'Mahasiswa Aktif') === 'Mahasiswa Aktif' ? 'Mahasiswa aktif' : $user->status_akademik }}
                 </div>
             </div>
 
             <div class="flagship-metric-tile">
-                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">Status Rencana Studi</div>
+                <div style="font-size: 0.78rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em;">Status KRS</div>
                 <div style="font-size: 1.55rem; font-weight: 800; color: var(--slate-900); margin-top: 8px; line-height: 1.2;">
-                    {{ $rencanaAktif ? $rencanaAktif->status : 'Belum Disusun' }}
+                    {{ $rencanaAktif ? (trans('ui.study_plan_status', [], 'id')[$rencanaAktif->status] ?? $rencanaAktif->status) : 'Belum disusun' }}
                 </div>
                 <div style="font-size: 0.85rem; color: var(--slate-600); margin-top: 6px;">
                     @if($rencanaAktif)
                         Semester {{ $rencanaAktif->target_semester }} • {{ $rencanaAktif->total_sks }} SKS
                     @else
-                        <a href="{{ route('mahasiswa.generator') }}" style="color: var(--maroon-800); font-weight: 700;">Susun Paket KRS &rarr;</a>
+                        <a href="{{ route('mahasiswa.generator') }}" style="color: var(--maroon-800); font-weight: 700;">Susun KRS &rarr;</a>
                     @endif
                 </div>
             </div>
@@ -124,13 +124,13 @@
         <!-- AIRY SEGMENTED SECTION SWITCHER -->
         <div class="segmented-tabs" role="tablist">
             <button type="button" class="segmented-tab-btn active" onclick="switchMhsTab('tabOverview', this)" role="tab">
-                <i class="fa-solid fa-compass"></i> Perjalanan Studi
+                <i class="fa-solid fa-compass"></i> Ringkasan studi
             </button>
             <button type="button" class="segmented-tab-btn" onclick="switchMhsTab('tabTranskrip', this)" role="tab">
-                <i class="fa-solid fa-award"></i> Riwayat Transkrip Studi
+                <i class="fa-solid fa-award"></i> Riwayat nilai
             </button>
             <button type="button" class="segmented-tab-btn" onclick="switchMhsTab('tabBimbingan', this)" role="tab">
-                <i class="fa-regular fa-comment-dots"></i> Catatan Dosen PA
+                <i class="fa-regular fa-comment-dots"></i> Catatan dosen PA
             </button>
         </div>
 
@@ -139,8 +139,8 @@
             <div class="bento-2col">
                 <div class="bento-card" style="padding: 28px;">
                     <div style="margin-bottom: 18px;">
-                        <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--slate-900);">Perkembangan Indeks Prestasi (IPS)</h2>
-                        <p style="font-size: 0.88rem; color: var(--slate-600); margin-top: 2px;">Arahkan kursor pada titik grafik untuk melihat capaian tiap semester.</p>
+                        <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--slate-900);">Perkembangan IPS</h2>
+                        <p style="font-size: 0.88rem; color: var(--slate-600); margin-top: 2px;">Arahkan kursor ke titik pada grafik untuk melihat IPS tiap semester.</p>
                     </div>
                     @if(count($ipsValues) > 0)
                         <div style="position: relative; height: 260px; width: 100%;">
@@ -148,7 +148,7 @@
                         </div>
                     @else
                         <div style="padding: 48px 20px; text-align: center; background: #FAF9F7; border-radius: 14px; color: var(--slate-600);">
-                            Belum ada data nilai untuk menampilkan grafik IPS.
+                            Grafik IPS belum tersedia. Tambah nilai mandiri untuk melihat perkembangan IPS.
                         </div>
                     @endif
                 </div>
@@ -158,19 +158,19 @@
                     <div style="position: relative; z-index: 2;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                             <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75;">
-                                Kartu Rencana Studi
+                                Rencana KRS
                             </span>
                             <span style="background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">
-                                {{ $rencanaAktif ? $rencanaAktif->status : 'SIAP DISUSUN' }}
+                                {{ $rencanaAktif ? (trans('ui.study_plan_status', [], 'id')[$rencanaAktif->status] ?? $rencanaAktif->status) : 'Belum disusun' }}
                             </span>
                         </div>
 
                         @if($rencanaAktif)
                             <h3 style="font-size: 1.35rem; font-weight: 800; line-height: 1.25;">
-                                {{ $rencanaAktif->nama_paket }}
+                                {{ trans('ui.package_title', [], 'id')[$rencanaAktif->nama_paket] ?? $rencanaAktif->nama_paket }}
                             </h3>
                             <p style="font-size: 0.9rem; opacity: 0.82; margin-top: 6px;">
-                                Target Semester {{ $rencanaAktif->target_semester }} • {{ $rencanaAktif->tahun_ajaran }}
+                                Semester tujuan: {{ $rencanaAktif->target_semester }} • {{ $rencanaAktif->tahun_ajaran }}
                             </p>
 
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; padding: 16px; background: rgba(255,255,255,0.08); border-radius: 14px;">
@@ -179,35 +179,35 @@
                                     <div style="font-size: 1.3rem; font-weight: 800; margin-top: 2px;">{{ $rencanaAktif->total_sks }} SKS</div>
                                 </div>
                                 <div>
-                                    <div style="font-size: 0.74rem; opacity: 0.7; text-transform: uppercase;">Estimasi Biaya</div>
-                                    <div style="font-size: 1.15rem; font-weight: 800; margin-top: 2px;">Rp {{ number_format((float) $rencanaAktif->total_biaya, 0, ',', '.') }}</div>
+                                    <div style="font-size: 0.74rem; opacity: 0.7; text-transform: uppercase;">Estimasi biaya</div>
+                                    <div style="font-size: 1.15rem; font-weight: 800; margin-top: 2px;">Rp{{ number_format((float) $rencanaAktif->total_biaya, 0, ',', '.') }}</div>
                                 </div>
                             </div>
 
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <a href="{{ route('mahasiswa.generator') }}" class="btn-hero-ghost" style="flex: 1; justify-content: center;">
-                                    Ubah Paket
+                                    Ubah paket
                                 </a>
                                 @if($rencanaAktif->status === 'DRAFT' || $rencanaAktif->status === 'REVISION')
                                     <form action="{{ route('mahasiswa.finalisasi') }}" method="POST" style="flex: 1;">
                                         @csrf
                                         <input type="hidden" name="target_semester" value="{{ $rencanaAktif->target_semester }}">
                                         <button type="submit" class="btn-hero-white" style="width: 100%; justify-content: center;">
-                                            Ajukan ke PA
+                                            Ajukan ke dosen PA
                                         </button>
                                     </form>
                                 @endif
                             </div>
                         @else
                             <h3 style="font-size: 1.35rem; font-weight: 800; line-height: 1.3;">
-                                Rencanakan Semester {{ $user->current_semester + 1 }} Anda
+                                Susun KRS untuk semester {{ $user->current_semester + 1 }}
                             </h3>
                             <p style="font-size: 0.92rem; opacity: 0.84; margin-top: 8px; line-height: 1.6;">
-                                Bandingkan 3 skenario paket mata kuliah yang sudah disesuaikan dengan prasyarat dan anggaran biaya Anda.
+                                Bandingkan tiga paket KRS berdasarkan prasyarat mata kuliah dan anggaran Anda.
                             </p>
                             <div style="margin-top: 24px;">
                                 <a href="{{ route('mahasiswa.generator') }}" class="btn-hero-white" style="width: 100%; justify-content: center; padding: 13px;">
-                                    Mulai Susun Paket KRS <i class="fa-solid fa-arrow-right"></i>
+                                    Susun KRS <i class="fa-solid fa-arrow-right"></i>
                                 </a>
                             </div>
                         @endif
@@ -221,11 +221,11 @@
             <div class="bento-card" style="padding: 28px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                     <div>
-                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--slate-900);">Riwayat Transkrip Studi</h2>
-                        <p style="font-size: 0.88rem; color: var(--slate-600);">Pilih semester di bawah untuk melihat rincian mata kuliah tanpa kepadatan layar.</p>
+                        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--slate-900);">Riwayat nilai</h2>
+                        <p style="font-size: 0.88rem; color: var(--slate-600);">Pilih semester untuk melihat mata kuliah dan nilainya.</p>
                     </div>
                     <button type="button" class="btn btn-primary" onclick="openModal('modalAddNilai')" style="font-size: 0.9rem; border-radius: 10px;">
-                        <i class="fa-solid fa-plus"></i> Tambah Nilai Mandiri
+                        <i class="fa-solid fa-plus"></i> Tambah nilai mandiri
                     </button>
                 </div>
 
@@ -233,7 +233,7 @@
                     <div class="semester-pill-bar">
                         @foreach($transkripGrouped as $sem => $dataSem)
                             <button type="button" class="semester-pill {{ $sem === $firstSemKey ? 'active' : '' }}" onclick="switchSemesterPanel('mhsSem{{ $sem }}', this)">
-                                Semester {{ $sem }} • IPS {{ $dataSem['ips'] }}
+                                Semester {{ $sem }} • IPS {{ str_replace('.', ',', (string) $dataSem['ips']) }}
                             </button>
                         @endforeach
                     </div>
@@ -242,19 +242,19 @@
                         <div id="mhsSem{{ $sem }}" class="mhs-sem-panel" style="display: {{ $sem === $firstSemKey ? 'block' : 'none' }};">
                             <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #FAF9F7; border-radius: 12px; margin-bottom: 14px; font-size: 0.92rem;">
                                 <strong>Semester {{ $sem }} ({{ $dataSem['tahun_ajaran'] }})</strong>
-                                <span>Total <strong>{{ $dataSem['total_sks'] }} SKS</strong> • IPS <strong style="color: var(--maroon-800);">{{ $dataSem['ips'] }}</strong></span>
+                                <span>Total <strong>{{ $dataSem['total_sks'] }} SKS</strong> • IPS <strong style="color: var(--maroon-800);">{{ str_replace('.', ',', (string) $dataSem['ips']) }}</strong></span>
                             </div>
 
                             <div class="table-responsive">
                                 <table class="custom-table">
                                     <thead>
                                         <tr>
-                                            <th>KODE</th>
-                                            <th>MATA KULIAH</th>
+                                            <th>Kode</th>
+                                            <th>Mata kuliah</th>
                                             <th style="text-align: center;">SKS</th>
-                                            <th style="text-align: center;">NILAI</th>
-                                            <th style="text-align: center;">BOBOT</th>
-                                            <th style="text-align: right;">AKSI</th>
+                                            <th style="text-align: center;">Nilai</th>
+                                            <th style="text-align: center;">Bobot</th>
+                                            <th style="text-align: right;">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -268,7 +268,7 @@
                                                 <td style="font-weight: 600; color: var(--slate-900);">{{ $item['nama_mk'] }}</td>
                                                 <td style="text-align: center;">{{ $item['sks'] }}</td>
                                                 <td style="text-align: center;"><span class="grade-pill {{ $gClass }}">{{ $item['nilai_huruf'] }}</span></td>
-                                                <td style="text-align: center; font-weight: 600;">{{ $item['bobot'] }}</td>
+                                                <td style="text-align: center; font-weight: 600;">{{ str_replace('.', ',', (string) $item['bobot']) }}</td>
                                                 <td style="text-align: right;">
                                                     <div class="action-dropdown">
                                                         <button type="button" class="action-dropdown-trigger" onclick="toggleActionDropdown(this)">
@@ -276,12 +276,12 @@
                                                             <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
                                                         </button>
                                                         <div class="action-dropdown-menu">
-                                                            <form action="{{ route('mahasiswa.nilai.destroy', $item['id']) }}" method="POST" data-confirm="Hapus nilai mata kuliah {{ $item['kode_mk'] }}?">
+                                                            <form action="{{ route('mahasiswa.nilai.destroy', $item['id']) }}" method="POST" data-confirm-title="Hapus nilai?" data-confirm="Nilai {{ $item['kode_mk'] }} akan dihapus dari riwayat nilai dan tidak lagi dihitung dalam statistik studi." data-confirm-ok="Hapus nilai">
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="submit" class="action-dropdown-item danger">
                                                                     <i class="fa-regular fa-trash-can"></i>
-                                                                    <span>Hapus Nilai</span>
+                                                                    <span>Hapus nilai</span>
                                                                 </button>
                                                             </form>
                                                         </div>
@@ -296,7 +296,7 @@
                     @endforeach
                 @else
                     <p style="text-align: center; padding: 36px; color: var(--slate-600);">
-                        Belum ada data transkrip nilai. Klik <strong>Tambah Nilai Mandiri</strong> untuk mulai mengisi.
+                        Belum ada riwayat nilai. Pilih <strong>Tambah nilai mandiri</strong> untuk mencatat nilai.
                     </p>
                 @endif
             </div>
@@ -306,26 +306,26 @@
         <div id="tabBimbingan" class="clean-tab-panel">
             <div class="advisor-memo-card">
                 <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--slate-900); margin-bottom: 16px;">
-                    Arahan & Catatan Dosen Pembimbing Akademik
+                    Catatan dosen PA
                 </h2>
                 @if($catatanTerbaru)
                     <div class="timeline-note" style="margin-bottom: 0; padding: 20px 24px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
                             <strong style="font-size: 1.02rem; color: var(--slate-900);">{{ $catatanTerbaru->topik }}</strong>
-                            <span style="font-size: 0.85rem; color: var(--slate-600);">{{ $catatanTerbaru->tanggal?->format('d M Y') }}</span>
+                            <span style="font-size: 0.85rem; color: var(--slate-600);">{{ $catatanTerbaru->tanggal?->locale('id')->isoFormat('D MMMM YYYY') }}</span>
                         </div>
                         <p style="font-size: 0.96rem; color: var(--slate-800); line-height: 1.7;">
                             "{{ $catatanTerbaru->catatan }}"
                         </p>
                         <div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                            <span style="font-size: 0.86rem; color: var(--slate-700);">— <strong>{{ $catatanTerbaru->advisor?->name ?? 'Dosen Pembimbing' }}</strong></span>
+                            <span style="font-size: 0.86rem; color: var(--slate-700);">— <strong>{{ $catatanTerbaru->advisor?->name ?? 'Dosen PA' }}</strong></span>
                             @if($catatanTerbaru->status_persetujuan)
                                 <span class="badge badge-green" style="font-size: 0.82rem;">{{ $catatanTerbaru->status_persetujuan }}</span>
                             @endif
                         </div>
                     </div>
                 @else
-                    <p style="font-size: 0.94rem; color: var(--slate-600);">Belum ada catatan dari Dosen PA.</p>
+                    <p style="font-size: 0.94rem; color: var(--slate-600);">Belum ada catatan dari dosen PA.</p>
                 @endif
             </div>
         </div>
@@ -336,16 +336,16 @@
 <div class="modal-backdrop" id="modalAddNilai">
     <div class="modal-dialog">
         <div class="modal-header">
-            <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">Tambah Nilai Mandiri</h3>
-            <button type="button" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--slate-600);" onclick="closeModal('modalAddNilai')">&times;</button>
+            <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">Tambah nilai mandiri</h3>
+            <button type="button" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--slate-600);" onclick="closeModal('modalAddNilai')" aria-label="Tutup">&times;</button>
         </div>
         <form action="{{ route('mahasiswa.nilai.store') }}" method="POST">
             @csrf
             <div class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">Mata Kuliah</label>
+                    <label class="form-label">Mata kuliah</label>
                     <select name="mata_kuliah_id" class="form-control" required>
-                        <option value="">-- Pilih Mata Kuliah --</option>
+                        <option value="">Pilih mata kuliah</option>
                         @foreach($masterMataKuliah as $mk)
                             <option value="{{ $mk->id }}">{{ $mk->kode_mk }} - {{ $mk->nama_mk }} ({{ $mk->sks }} SKS)</option>
                         @endforeach
@@ -353,7 +353,7 @@
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Semester Diambil</label>
+                        <label class="form-label">Semester pengambilan</label>
                         <select name="semester_ambil" class="form-control" required>
                             @for($s = 1; $s <= 8; $s++)
                                 <option value="{{ $s }}">Semester {{ $s }}</option>
@@ -361,7 +361,7 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Nilai Huruf</label>
+                        <label class="form-label">Nilai huruf</label>
                         <select name="nilai_huruf" class="form-control" required>
                             @foreach(['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'E'] as $grade)
                                 <option value="{{ $grade }}">{{ $grade }}</option>
@@ -370,13 +370,13 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Tahun Ajaran</label>
+                    <label class="form-label">Tahun ajaran</label>
                     <input type="text" name="tahun_ajaran" class="form-control" value="2024/2025 Ganjil">
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeModal('modalAddNilai')">Batal</button>
-                <button type="submit" class="btn btn-primary">Simpan Nilai</button>
+                <button type="submit" class="btn btn-primary">Simpan nilai</button>
             </div>
         </form>
     </div>
@@ -430,6 +430,7 @@
                 }]
             },
             options: {
+                locale: 'id-ID',
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },

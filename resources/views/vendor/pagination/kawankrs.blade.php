@@ -5,7 +5,7 @@
         $start = max(1, min($current - 2, $last - 4));
         $end = min($last, $start + 4);
     @endphp
-    <nav class="kw-pagination" role="navigation" aria-label="Navigasi Halaman">
+    <nav class="kw-pagination" role="navigation" aria-label="Navigasi halaman">
         @if ($paginator->onFirstPage())
             <span class="kw-page-btn disabled" aria-disabled="true" aria-label="Halaman sebelumnya">
                 <i class="fa-solid fa-chevron-left"></i>
@@ -20,7 +20,7 @@
             @if ($page == $current)
                 <span class="kw-page-btn active" aria-current="page">{{ $page }}</span>
             @else
-                <a class="kw-page-btn" href="{{ $paginator->url($page) }}">{{ $page }}</a>
+                <a class="kw-page-btn" href="{{ $paginator->url($page) }}" aria-label="Halaman {{ $page }}">{{ $page }}</a>
             @endif
         @endfor
 

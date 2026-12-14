@@ -55,7 +55,7 @@ class GetAdminDashboardService extends DefaultService implements ServiceInterfac
             ->map(function (AuditLog $log): array {
                 return [
                     'id' => $log->id,
-                    'time_label' => $log->created_at_carbon->format('d M Y, H:i').' WIB',
+                    'time_label' => $log->created_at_carbon->locale('id')->isoFormat('D MMMM YYYY [pukul] HH.mm [WIB]'),
                     'actor_name' => $log->actor_name,
                     'actor_role' => $log->actor_role,
                     'actor_initials' => strtoupper(substr((string) $log->actor_name, 0, 2)),

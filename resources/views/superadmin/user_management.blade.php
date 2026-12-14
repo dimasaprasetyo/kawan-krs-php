@@ -6,10 +6,10 @@
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
         <div>
             <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--slate-900); letter-spacing: -0.025em;">
-                Manajemen Pengguna
+                Kelola pengguna
             </h1>
             <p style="font-size: 0.92rem; color: var(--slate-600); margin-top: 4px;">
-                Kelola akun, peran, dan data civitas akademika dalam sistem.
+                Lihat akun dan peran pengguna. Hapus akun yang tidak lagi diperlukan.
             </p>
         </div>
     </div>
@@ -19,32 +19,32 @@
         <form method="GET" action="{{ route('superadmin.user-management') }}" id="superadminUserFilterForm" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
             <div style="position: relative; flex: 1; min-width: 240px;">
                 <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--slate-400);"></i>
-                <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari nama, NIM/NIP, atau email pengguna..." value="{{ $search }}">
+                <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari nama, NIM, NIP, atau email" value="{{ $search }}">
             </div>
 
             <select name="role" id="superadminRoleFilter" class="form-control" style="width: auto;">
-                <option value="">Semua Peran</option>
+                <option value="">Semua peran</option>
                 @foreach($roles as $r)
-                    <option value="{{ $r->code }}" {{ $roleFilter === $r->code ? 'selected' : '' }}>{{ $r->name }}</option>
+                    <option value="{{ $r->code }}" {{ $roleFilter === $r->code ? 'selected' : '' }}>{{ trans('ui.role', [], 'id')[$r->code] ?? $r->name }}</option>
                 @endforeach
             </select>
 
             <select name="fakultas" class="form-control" style="width: auto;" onchange="this.form.submit()">
-                <option value="">Semua Fakultas</option>
+                <option value="">Semua fakultas</option>
                 @foreach($faculties as $fac)
                     <option value="{{ $fac->name }}" {{ $fakultasFilter === $fac->name ? 'selected' : '' }}>{{ $fac->name }}</option>
                 @endforeach
             </select>
 
             <select name="angkatan" id="superadminAngkatanFilter" class="form-control" style="width: auto; {{ $roleFilter === 'mahasiswa' ? '' : 'display: none;' }}" onchange="this.form.submit()">
-                <option value="">Semua Angkatan</option>
+                <option value="">Semua angkatan</option>
                 @foreach([2025, 2024, 2023, 2022, 2021] as $yr)
                     <option value="{{ $yr }}" {{ (string) $angkatanFilter === (string) $yr ? 'selected' : '' }}>Angkatan {{ $yr }}</option>
                 @endforeach
             </select>
 
             <button type="submit" class="btn btn-outline">
-                <i class="fa-solid fa-filter"></i> Filter
+                <i class="fa-solid fa-filter"></i> Terapkan filter
             </button>
         </form>
     </div>
@@ -54,12 +54,12 @@
         <table class="custom-table">
             <thead>
                 <tr>
-                    <th style="width: 280px;">NAMA</th>
-                    <th>EMAIL</th>
-                    <th>PERAN</th>
-                    <th>FAKULTAS</th>
-                    <th style="text-align: center; width: 120px;">ANGKATAN</th>
-                    <th style="text-align: right; width: 110px;">AKSI</th>
+                    <th style="width: 280px;">Nama</th>
+                    <th>Email</th>
+                    <th>Peran</th>
+                    <th>Fakultas</th>
+                    <th style="text-align: center; width: 120px;">Angkatan</th>
+                    <th style="text-align: right; width: 110px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -83,9 +83,9 @@
                         </td>
                         <td>
                             @if($u->role === 'superadmin')
-                                <span class="badge badge-maroon">Super Admin</span>
+                                <span class="badge badge-maroon">Super admin</span>
                             @elseif($u->role === 'admin')
-                                <span class="badge badge-amber">Admin Akademik</span>
+                                <span class="badge badge-amber">Admin akademik</span>
                             @elseif($u->role === 'dosen')
                                 <span class="badge badge-red">Dosen PA</span>
                             @else
@@ -112,22 +112,22 @@
                                     @if($u->role === 'mahasiswa')
                                         <a href="{{ route('admin.user-management', ['search' => $u->email]) }}" class="action-dropdown-item">
                                             <i class="fa-regular fa-eye"></i>
-                                            <span>Lihat di Direktori</span>
+                                            <span>Lihat di daftar pengguna</span>
                                         </a>
                                     @endif
                                     @if($u->id !== Auth::id())
-                                        <form action="{{ route('admin.user-management.destroy', $u->id) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus akun {{ $u->name }}?">
+                                        <form action="{{ route('admin.user-management.destroy', $u->id) }}" method="POST" data-confirm-title="Hapus akun?" data-confirm="{{ $u->name }} tidak akan bisa masuk dengan akun ini setelah dihapus." data-confirm-ok="Hapus akun">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="action-dropdown-item danger">
                                                 <i class="fa-regular fa-trash-can"></i>
-                                                <span>Hapus Pengguna</span>
+                                                <span>Hapus akun</span>
                                             </button>
                                         </form>
                                     @else
                                         <span class="action-dropdown-item" style="opacity: 0.55; cursor: default;">
                                             <i class="fa-solid fa-user-check"></i>
-                                            <span>Akun Aktif Anda</span>
+                                            <span>Akun Anda</span>
                                         </span>
                                     @endif
                                 </div>
@@ -137,7 +137,7 @@
                 @empty
                     <tr>
                         <td colspan="6" style="text-align: center; padding: 36px; color: var(--slate-500);">
-                            Tidak ada pengguna yang cocok dengan kriteria filter.
+                            Tidak ada pengguna yang cocok. Coba kata kunci atau filter lain.
                         </td>
                     </tr>
                 @endforelse
@@ -146,7 +146,7 @@
 
         <div style="padding: 16px 24px; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--slate-500);">
             <div>
-                Menampilkan {{ $users->firstItem() ?? 0 }}-{{ $users->lastItem() ?? 0 }} dari {{ $users->total() }} pengguna
+                Menampilkan {{ $users->firstItem() ?? 0 }} sampai {{ $users->lastItem() ?? 0 }} dari {{ $users->total() }} pengguna
             </div>
             <div>
                 {{ $users->links() }}

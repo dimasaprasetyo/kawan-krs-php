@@ -121,7 +121,7 @@ class AdminController extends Controller
         $validated = $request->validated();
 
         if ($validated['role'] === Role::CODE_SUPERADMIN && ! $actor->isSuperAdmin()) {
-            abort(403, 'Hanya Super Administrator yang dapat membuat akun Super Administrator.');
+            abort(403, 'Hanya super admin yang bisa membuat akun super admin.');
         }
 
         $result = app(CreateUserService::class)->execute([
@@ -134,7 +134,7 @@ class AdminController extends Controller
         ]);
 
         if ($result['response_code'] !== 200) {
-            return back()->withErrors(['email' => is_string($result['message']) ? $result['message'] : 'Gagal menambahkan pengguna.'])->withInput();
+            return back()->withErrors(['email' => is_string($result['message']) ? $result['message'] : 'Akun belum dibuat. Periksa data pengguna, lalu coba lagi.'])->withInput();
         }
 
         /** @var User $user */
@@ -147,7 +147,7 @@ class AdminController extends Controller
             'system'
         );
 
-        return back()->with('success', "Pengguna {$user->name} berhasil ditambahkan!");
+        return back()->with('success', "Akun {$user->name} sudah dibuat.");
     }
 
     public function destroyUser(int $id): RedirectResponse
@@ -161,7 +161,7 @@ class AdminController extends Controller
         }
 
         if ($user->isSuperAdmin() && ! $actor->isSuperAdmin()) {
-            abort(403, 'Hanya Super Administrator yang dapat menghapus akun Super Administrator.');
+            abort(403, 'Hanya super admin yang bisa menghapus akun super admin.');
         }
 
         $name = $user->name;
@@ -174,6 +174,6 @@ class AdminController extends Controller
             'system'
         );
 
-        return back()->with('success', "Pengguna {$name} berhasil dihapus.");
+        return back()->with('success', "Akun {$name} sudah dihapus.");
     }
 }

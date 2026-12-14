@@ -6,25 +6,25 @@
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
         <div>
             <span style="font-size: 11px; font-weight: 800; color: var(--maroon-800); text-transform: uppercase; letter-spacing: 0.05em;">
-                KEPEGAWAIAN & MAHASISWA / Pengguna Sistem
+                Kepegawaian dan mahasiswa
             </span>
             <h1 style="font-size: 28px; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em; margin-top: 4px;">
-                Manajemen Pengguna
+                Kelola pengguna
             </h1>
             <p style="font-size: 14px; color: var(--slate-500);">
-                Kelola akun dan data civitas akademika
+                Lihat, tambah, atau hapus akun pengguna.
             </p>
         </div>
 
         <div style="display: flex; gap: 12px; align-items: center;">
             <span class="badge" style="background: var(--slate-100); color: var(--slate-700); font-size: 12px; padding: 8px 14px;">
-                <i class="fa-solid fa-users"></i> Total Terdaftar: <strong>{{ number_format($totalUsers, 0, ',', '.') }}</strong>
+                <i class="fa-solid fa-users"></i> Akun terdaftar: <strong>{{ number_format($totalUsers, 0, ',', '.') }}</strong>
             </span>
             <button type="button" class="btn btn-outline" onclick="window.print()">
-                <i class="fa-solid fa-download"></i> Ekspor
+                <i class="fa-solid fa-download"></i> Cetak daftar
             </button>
             <button type="button" class="btn btn-primary" onclick="openModal('modalAddUser')">
-                <i class="fa-solid fa-plus"></i> Tambah Pengguna
+                <i class="fa-solid fa-plus"></i> Tambah pengguna
             </button>
         </div>
     </div>
@@ -34,32 +34,32 @@
         <form method="GET" action="{{ route('admin.user-management') }}" id="adminUserFilterForm" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
             <div style="position: relative; flex: 1; min-width: 240px;">
                 <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--slate-400);"></i>
-                <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari nama, NIM/NIP, atau email pengguna..." value="{{ $search }}">
+                <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari nama, NIM, NIP, atau email" value="{{ $search }}">
             </div>
 
             <select name="role" id="adminRoleFilter" class="form-control" style="width: auto;">
-                <option value="">Semua Peran</option>
+                <option value="">Semua peran</option>
                 @foreach($roles as $r)
-                    <option value="{{ $r->code }}" {{ $roleFilter === $r->code ? 'selected' : '' }}>{{ $r->name }}</option>
+                    <option value="{{ $r->code }}" {{ $roleFilter === $r->code ? 'selected' : '' }}>{{ trans('ui.role', [], 'id')[$r->code] ?? $r->name }}</option>
                 @endforeach
             </select>
 
             <select name="fakultas" class="form-control" style="width: auto;" onchange="this.form.submit()">
-                <option value="">Semua Fakultas</option>
+                <option value="">Semua fakultas</option>
                 @foreach($faculties as $fac)
                     <option value="{{ $fac->name }}" {{ $fakultasFilter === $fac->name ? 'selected' : '' }}>{{ $fac->name }}</option>
                 @endforeach
             </select>
 
             <select name="angkatan" id="adminAngkatanFilter" class="form-control" style="width: auto; {{ $roleFilter === 'mahasiswa' ? '' : 'display: none;' }}" onchange="this.form.submit()">
-                <option value="">Semua Angkatan</option>
+                <option value="">Semua angkatan</option>
                 @foreach([2025, 2024, 2023, 2022, 2021] as $yr)
                     <option value="{{ $yr }}" {{ (string) $angkatanFilter === (string) $yr ? 'selected' : '' }}>Angkatan {{ $yr }}</option>
                 @endforeach
             </select>
 
             <button type="submit" class="btn btn-outline">
-                <i class="fa-solid fa-sliders"></i> Filter
+                <i class="fa-solid fa-sliders"></i> Terapkan filter
             </button>
         </form>
     </div>
@@ -69,12 +69,12 @@
         <table class="custom-table">
             <thead>
                 <tr>
-                    <th style="width: 280px;">NAMA</th>
-                    <th>EMAIL</th>
-                    <th>PERAN</th>
-                    <th>FAKULTAS</th>
-                    <th style="text-align: center; width: 120px;">ANGKATAN</th>
-                    <th style="text-align: right; width: 110px;">AKSI</th>
+                    <th style="width: 280px;">Nama</th>
+                    <th>Email</th>
+                    <th>Peran</th>
+                    <th>Fakultas</th>
+                    <th style="text-align: center; width: 120px;">Angkatan</th>
+                    <th style="text-align: right; width: 110px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -98,9 +98,9 @@
                         </td>
                         <td>
                             @if($u->role === 'superadmin')
-                                <span class="badge badge-maroon">Super Admin</span>
+                                <span class="badge badge-maroon">Super admin</span>
                             @elseif($u->role === 'admin')
-                                <span class="badge badge-amber">Admin Akademik</span>
+                                <span class="badge badge-amber">Admin akademik</span>
                             @elseif($u->role === 'dosen')
                                 <span class="badge badge-red">Dosen PA</span>
                             @else
@@ -125,18 +125,18 @@
                                 </button>
                                 <div class="action-dropdown-menu">
                                     @if($u->id !== Auth::id())
-                                        <form action="{{ route('admin.user-management.destroy', $u->id) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus akun {{ $u->name }}?">
+                                        <form action="{{ route('admin.user-management.destroy', $u->id) }}" method="POST" data-confirm-title="Hapus akun?" data-confirm="{{ $u->name }} tidak akan bisa masuk dengan akun ini setelah dihapus." data-confirm-ok="Hapus akun">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="action-dropdown-item danger">
                                                 <i class="fa-regular fa-trash-can"></i>
-                                                <span>Hapus Pengguna</span>
+                                                <span>Hapus akun</span>
                                             </button>
                                         </form>
                                     @else
                                         <span class="action-dropdown-item" style="opacity: 0.55; cursor: default;">
                                             <i class="fa-solid fa-user-check"></i>
-                                            <span>Akun Aktif Anda</span>
+                                            <span>Akun Anda</span>
                                         </span>
                                     @endif
                                 </div>
@@ -146,7 +146,7 @@
                 @empty
                     <tr>
                         <td colspan="6" style="text-align: center; padding: 40px; color: var(--slate-400);">
-                            Tidak ada pengguna yang cocok dengan kriteria pencarian.
+                            Tidak ada pengguna yang cocok. Coba kata kunci atau filter lain.
                         </td>
                     </tr>
                 @endforelse
@@ -156,7 +156,7 @@
         <!-- FOOTER PAGINATION -->
         <div style="padding: 16px 24px; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--slate-500);">
             <div>
-                Menampilkan {{ $users->firstItem() ?? 0 }}-{{ $users->lastItem() ?? 0 }} dari {{ $users->total() }} pengguna
+                Menampilkan {{ $users->firstItem() ?? 0 }} sampai {{ $users->lastItem() ?? 0 }} dari {{ $users->total() }} pengguna
             </div>
             <div>
                 {{ $users->links() }}
@@ -169,34 +169,34 @@
 <div class="modal-backdrop" id="modalAddUser">
     <div class="modal-dialog">
         <div class="modal-header">
-            <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Tambah Pengguna Baru</h3>
-            <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalAddUser')">&times;</button>
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Tambah pengguna</h3>
+            <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalAddUser')" aria-label="Tutup">&times;</button>
         </div>
         <form action="{{ route('admin.user-management.store') }}" method="POST">
             @csrf
             <div class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">Nama Lengkap</label>
+                    <label class="form-label">Nama lengkap</label>
                     <input type="text" name="name" class="form-control" placeholder="Contoh: Alya Wahyudi" required>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Role Pengguna</label>
+                        <label class="form-label">Peran pengguna</label>
                         <select name="role" class="form-control" required>
                             <option value="mahasiswa">Mahasiswa</option>
                             <option value="dosen">Dosen PA</option>
-                            <option value="admin">Admin Akademik</option>
+                            <option value="admin">Admin akademik</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">ID (NIM / NIP / NIDN)</label>
+                        <label class="form-label">NIM, NIP, atau NIDN</label>
                         <input type="text" name="identifier" class="form-control" placeholder="2406123456" required>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Email Institusi</label>
+                    <label class="form-label">Email institusi</label>
                     <input type="email" name="email" class="form-control" placeholder="nama@univ.ac.id" required>
                 </div>
 
@@ -217,13 +217,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Password Default</label>
+                    <label class="form-label">Kata sandi awal</label>
                     <input type="password" name="password" class="form-control" value="password123" required>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeModal('modalAddUser')">Batal</button>
-                <button type="submit" class="btn btn-primary">Simpan Pengguna</button>
+                <button type="submit" class="btn btn-primary">Simpan akun</button>
             </div>
         </form>
     </div>

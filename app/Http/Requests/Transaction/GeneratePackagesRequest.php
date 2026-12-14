@@ -25,14 +25,14 @@ class GeneratePackagesRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'target_semester.required' => 'Target semester wajib diisi.',
-            'target_semester.min' => 'Target semester minimal 1.',
-            'target_semester.max' => 'Target semester maksimal 14.',
-            'target_sks.required' => 'Target beban SKS wajib diisi.',
-            'target_sks.min' => 'Target beban SKS minimal 12 SKS.',
-            'target_sks.max' => 'Target beban SKS maksimal 24 SKS.',
-            'budget.required' => 'Anggaran biaya semester wajib diisi.',
-            'budget.min' => 'Anggaran tidak boleh bernilai negatif.',
+            'target_semester.required' => 'Pilih semester tujuan.',
+            'target_semester.min' => 'Pilih semester tujuan dari 1 sampai 14.',
+            'target_semester.max' => 'Pilih semester tujuan dari 1 sampai 14.',
+            'target_sks.required' => 'Isi target SKS.',
+            'target_sks.min' => 'Masukkan target antara 12 dan 24 SKS.',
+            'target_sks.max' => 'Masukkan target antara 12 dan 24 SKS.',
+            'budget.required' => 'Isi batas anggaran kuliah.',
+            'budget.min' => 'Masukkan anggaran Rp0 atau lebih.',
         ];
     }
 }

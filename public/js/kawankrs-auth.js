@@ -27,7 +27,7 @@
             var hidden = input.type === 'password';
             input.type = hidden ? 'text' : 'password';
             icon.className = hidden ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
-            btn.setAttribute('aria-label', hidden ? 'Sembunyikan password' : 'Tampilkan password');
+            btn.setAttribute('aria-label', hidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
         });
     });
 
@@ -79,14 +79,14 @@
         if (!confirm || !matchHint) { return; }
         if (!confirm.value) { matchHint.textContent = ''; matchHint.className = 'match-hint'; return; }
         var ok = confirm.value === pass.value;
-        matchHint.textContent = ok ? 'Password cocok' : 'Password belum sama';
+        matchHint.textContent = ok ? 'Kata sandi sama.' : 'Kata sandi belum sama. Ketik ulang kata sandi yang sama.';
         matchHint.className = 'match-hint ' + (ok ? 'ok' : 'bad');
     }
     if (pass && meter) {
         pass.addEventListener('input', function () {
             var s = score(pass.value);
             meter.setAttribute('data-level', s);
-            meterText.textContent = pass.value ? 'Kekuatan password: ' + labels[s] : '';
+            meterText.textContent = pass.value ? 'Kekuatan kata sandi: ' + labels[s] : '';
             checkMatch();
         });
         confirm.addEventListener('input', checkMatch);

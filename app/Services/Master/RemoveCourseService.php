@@ -27,6 +27,6 @@ class RemoveCourseService extends DefaultService implements ServiceInterface
         );
 
         $this->results['data'] = $course;
-        $this->results['message'] = "Mata Kuliah {$course->code} berhasil dihapus.";
+        $this->results['message'] = "Mata kuliah {$course->code} sudah dihapus.";
     }
 }

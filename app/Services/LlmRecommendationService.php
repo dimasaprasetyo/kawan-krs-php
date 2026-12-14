@@ -112,7 +112,7 @@ class LlmRecommendationService
                 'messages' => [
                     [
                         'role' => 'system',
-                        'content' => 'Anda adalah penasihat akademik cerdas KawanKRS. Jawab HANYA dalam format JSON valid sesuai skema.',
+                        'content' => 'Anda membantu menyusun rekomendasi KRS di KawanKRS. Jawab hanya dengan JSON valid sesuai skema.',
                     ],
                     [
                         'role' => 'user',
@@ -157,7 +157,7 @@ class LlmRecommendationService
                 'target_sks' => $targetSks,
                 'budget_idr' => $budget,
                 'tarif_per_sks_idr' => $tarifPerSks,
-                'preferensi_fokus' => $focusPreference ?: 'Seimbang antara kelulusan tepat waktu dan pengembangan karir',
+                'preferensi_fokus' => $focusPreference ?: 'Seimbang antara kelulusan tepat waktu dan pengembangan karier',
             ],
             'katalog_eligible' => $courseCatalog,
         ], JSON_UNESCAPED_UNICODE);
@@ -169,9 +169,10 @@ Susun 3 paket rekomendasi KRS (A, B, C) dalam Bahasa Indonesia untuk mahasiswa b
 Aturan ketat:
 1. HANYA gunakan kode_mk yang ada di "katalog_eligible". JANGAN mengarang kode_mk baru.
 2. Paket A adalah rekomendasi utama paling optimal sesuai target_sks dan budget_idr.
-3. Paket B berfokus pada kesiapan karir/industri.
-4. Paket C berfokus pada pengayaan akademik/riset/lanjut studi.
-5. Kembalikan JSON valid dengan struktur persis seperti berikut:
+3. Paket B berfokus pada kesiapan karier dan industri.
+4. Paket C berfokus pada pengayaan akademik, riset, dan studi lanjut.
+5. Tulis judul dan penjelasan singkat dalam bahasa Indonesia yang alami. Gunakan kapital di awal judul, pada nama diri, dan pada singkatan seperti KRS. Gunakan sapaan Anda bila perlu. Sebut hasilnya sebagai rekomendasi atau estimasi, bukan keputusan akademik resmi. Jelaskan alasan berdasarkan data yang tersedia tanpa menambah klaim akademik.
+6. Kembalikan JSON valid dengan struktur persis seperti berikut:
 {
   "packages": {
     "A": { "title": "...", "description": "...", "course_codes": ["..."] },
@@ -179,9 +180,9 @@ Aturan ketat:
     "C": { "title": "...", "description": "...", "course_codes": ["..."] }
   },
   "ai_reasoning": {
-    "headline": "Alasan Paket A Menjadi Pilihan Utama",
+    "headline": "Alasan rekomendasi paket A",
     "confidence_score": 96.5,
-    "tag": "Rekomendasi Cerdas LLM",
+    "tag": "Rekomendasi AI",
     "points": [
       { "title": "...", "content": "..." },
       { "title": "...", "content": "..." },
@@ -240,9 +241,9 @@ PROMPT;
         return [
             'packages' => $normalizedPackages,
             'ai_reasoning' => [
-                'headline' => (string) ($reasoning['headline'] ?? 'Alasan Paket A Menjadi Pilihan Utama'),
+                'headline' => (string) ($reasoning['headline'] ?? 'Alasan rekomendasi paket A'),
                 'confidence_score' => (float) ($reasoning['confidence_score'] ?? 95.0),
-                'tag' => (string) ($reasoning['tag'] ?? 'Rekomendasi Cerdas LLM'),
+                'tag' => (string) ($reasoning['tag'] ?? 'Rekomendasi AI'),
                 'points' => $points,
             ],
         ];

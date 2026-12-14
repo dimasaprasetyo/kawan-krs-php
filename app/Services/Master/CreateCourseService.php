@@ -36,6 +36,6 @@ class CreateCourseService extends DefaultService implements ServiceInterface
         );
 
         $this->results['data'] = $course->load('prerequisites');
-        $this->results['message'] = "Mata Kuliah {$course->code} berhasil ditambahkan!";
+        $this->results['message'] = "Mata kuliah {$course->code} sudah ditambahkan.";
     }
 }

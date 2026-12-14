@@ -147,9 +147,9 @@
        2. MODERN SWEETALERT2 CONFIRMATION FOR FORMS
        ===================================================== */
     window.kwConfirm = function (opts) {
-        var title = opts.title || 'Konfirmasi Tindakan';
-        var text = opts.text || 'Apakah Anda yakin ingin melanjutkan?';
-        var confirmText = opts.confirmText || 'Ya, Lanjutkan';
+        var title = opts.title || 'Konfirmasi';
+        var text = opts.text || 'Lanjutkan tindakan ini?';
+        var confirmText = opts.confirmText || 'Lanjutkan';
         var cancelText = opts.cancelText || 'Batal';
         var icon = opts.icon || 'warning';
 
@@ -192,9 +192,9 @@
             }
             e.preventDefault();
             window.kwConfirm({
-                title: form.dataset.confirmTitle || 'Konfirmasi Tindakan',
+                title: form.dataset.confirmTitle || 'Konfirmasi',
                 text: form.dataset.confirm,
-                confirmText: form.dataset.confirmOk || 'Ya, Lanjutkan',
+                confirmText: form.dataset.confirmOk || 'Lanjutkan',
                 icon: 'warning',
                 onConfirm: function () {
                     form.dataset.confirmed = '1';

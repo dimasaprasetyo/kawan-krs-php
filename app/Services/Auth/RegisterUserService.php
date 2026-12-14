@@ -70,7 +70,7 @@ class RegisterUserService extends DefaultService implements ServiceInterface
         Auth::login($user);
 
         $this->results['data'] = $user;
-        $this->results['message'] = 'Pendaftaran akun mahasiswa berhasil!';
+        $this->results['message'] = 'Akun mahasiswa Anda sudah dibuat.';
     }
 
     public function rules($dto): array

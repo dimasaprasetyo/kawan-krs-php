@@ -63,7 +63,7 @@ class CourseController extends Controller
         $result = app(CreateCourseService::class)->execute($request->validated());
 
         if ($result['response_code'] !== 200) {
-            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Gagal menambahkan mata kuliah.'])->withInput();
+            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Mata kuliah belum tersimpan. Periksa data, lalu coba lagi.'])->withInput();
         }
 
         return back()->with('success', $result['message']);
@@ -76,7 +76,7 @@ class CourseController extends Controller
         ]));
 
         if ($result['response_code'] !== 200) {
-            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Gagal memperbarui mata kuliah.'])->withInput();
+            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Perubahan mata kuliah belum tersimpan. Periksa data, lalu coba lagi.'])->withInput();
         }
 
         return back()->with('success', $result['message']);
@@ -87,7 +87,7 @@ class CourseController extends Controller
         $result = app(RemoveCourseService::class)->execute(['id' => $id]);
 
         if ($result['response_code'] !== 200) {
-            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Gagal menghapus mata kuliah.']);
+            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Mata kuliah belum terhapus. Muat ulang daftar, lalu coba lagi.']);
         }
 
         return back()->with('success', $result['message']);

@@ -25,6 +25,6 @@ class EditTuitionRateService extends DefaultService implements ServiceInterface
         );
 
         $this->results['data'] = $rate;
-        $this->results['message'] = "Tarif {$rate->code} berhasil diperbarui!";
+        $this->results['message'] = "Tarif {$rate->code} sudah diperbarui.";
     }
 }

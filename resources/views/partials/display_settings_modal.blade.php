@@ -4,10 +4,10 @@
         <div class="modal-header">
             <div>
                 <h3 id="displaySettingsTitle" style="font-size: 1.125rem; font-weight: 800; color: var(--slate-900);">
-                    Pengaturan Tampilan
+                    Pengaturan tampilan
                 </h3>
                 <p style="font-size: 0.85rem; color: var(--slate-600); margin-top: 2px;">
-                    Sesuaikan ukuran teks dan kontras agar nyaman dibaca.
+                    Ubah ukuran teks, kontras, dan jarak antarelemen.
                 </p>
             </div>
             <button type="button" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--slate-600); padding: 4px 8px;" onclick="closeDisplaySettings()" aria-label="Tutup">&times;</button>
@@ -17,7 +17,7 @@
             <!-- Ukuran Teks -->
             <div>
                 <label class="form-label" style="font-size: 0.9rem; font-weight: 700; color: var(--slate-900); margin-bottom: 8px; display: block;">
-                    Ukuran Teks
+                    Ukuran teks
                 </label>
                 <div class="pref-option-grid">
                     <button type="button" class="pref-option-btn" data-pref-group="fontSize" data-pref-value="normal" onclick="setDisplayPref('fontSize', 'normal')">
@@ -30,7 +30,7 @@
                     </button>
                     <button type="button" class="pref-option-btn" data-pref-group="fontSize" data-pref-value="xlarge" onclick="setDisplayPref('fontSize', 'xlarge')">
                         <span style="font-size: 20px; font-weight: 700;">Aa</span>
-                        <span>Sangat Besar</span>
+                        <span>Sangat besar</span>
                     </button>
                 </div>
             </div>
@@ -38,16 +38,16 @@
             <!-- Kontras Warna -->
             <div>
                 <label class="form-label" style="font-size: 0.9rem; font-weight: 700; color: var(--slate-900); margin-bottom: 8px; display: block;">
-                    Kontras Warna Teks
+                    Kontras teks
                 </label>
                 <div class="pref-option-grid" style="grid-template-columns: 1fr 1fr;">
                     <button type="button" class="pref-option-btn" data-pref-group="contrast" data-pref-value="standard" onclick="setDisplayPref('contrast', 'standard')">
                         <strong>Standar</strong>
-                        <span style="font-size: 0.78rem;">Nyaman untuk harian</span>
+                        <span style="font-size: 0.78rem;">Warna teks bawaan</span>
                     </button>
                     <button type="button" class="pref-option-btn" data-pref-group="contrast" data-pref-value="high" onclick="setDisplayPref('contrast', 'high')">
-                        <strong>Kontras Tinggi</strong>
-                        <span style="font-size: 0.78rem;">Teks lebih gelap & tegas</span>
+                        <strong>Kontras tinggi</strong>
+                        <span style="font-size: 0.78rem;">Warna teks lebih gelap</span>
                     </button>
                 </div>
             </div>
@@ -55,12 +55,12 @@
             <!-- Kepadatan Tata Letak -->
             <div>
                 <label class="form-label" style="font-size: 0.9rem; font-weight: 700; color: var(--slate-900); margin-bottom: 8px; display: block;">
-                    Kepadatan Tata Letak
+                    Jarak antarelemen
                 </label>
                 <div class="pref-option-grid" style="grid-template-columns: 1fr 1fr;">
                     <button type="button" class="pref-option-btn" data-pref-group="density" data-pref-value="comfortable" onclick="setDisplayPref('density', 'comfortable')">
-                        <strong>Nyaman (Lega)</strong>
-                        <span style="font-size: 0.78rem;">Jarak antar elemen lebar</span>
+                        <strong>Lega</strong>
+                        <span style="font-size: 0.78rem;">Jarak antarelemen lebih lebar</span>
                     </button>
                     <button type="button" class="pref-option-btn" data-pref-group="density" data-pref-value="compact" onclick="setDisplayPref('density', 'compact')">
                         <strong>Ringkas</strong>
@@ -72,7 +72,7 @@
 
         <div class="modal-footer" style="justify-content: space-between;">
             <button type="button" class="btn btn-outline" onclick="resetDisplayPrefs()">
-                Reset Default
+                Kembalikan ke pengaturan awal
             </button>
             <button type="button" class="btn btn-primary" onclick="closeDisplaySettings()">
                 Selesai

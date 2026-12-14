@@ -43,6 +43,6 @@ class EditCourseService extends DefaultService implements ServiceInterface
         );
 
         $this->results['data'] = $course->load('prerequisites');
-        $this->results['message'] = "Mata Kuliah {$course->code} berhasil diperbarui!";
+        $this->results['message'] = "Mata kuliah {$course->code} sudah diperbarui.";
     }
 }

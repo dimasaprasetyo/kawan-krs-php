@@ -63,7 +63,7 @@ class TuitionRateController extends Controller
         $result = app(CreateTuitionRateService::class)->execute($request->validated());
 
         if ($result['response_code'] !== 200) {
-            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Gagal menambahkan tarif.'])->withInput();
+            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Tarif belum tersimpan. Periksa data, lalu coba lagi.'])->withInput();
         }
 
         return back()->with('success', $result['message']);
@@ -76,7 +76,7 @@ class TuitionRateController extends Controller
         ]));
 
         if ($result['response_code'] !== 200) {
-            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Gagal memperbarui tarif.'])->withInput();
+            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Perubahan tarif belum tersimpan. Periksa data, lalu coba lagi.'])->withInput();
         }
 
         return back()->with('success', $result['message']);
@@ -87,7 +87,7 @@ class TuitionRateController extends Controller
         $result = app(RemoveTuitionRateService::class)->execute(['id' => $id]);
 
         if ($result['response_code'] !== 200) {
-            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Gagal menghapus tarif.']);
+            return back()->withErrors(['code' => is_string($result['message']) ? $result['message'] : 'Tarif belum terhapus. Muat ulang daftar, lalu coba lagi.']);
         }
 
         return back()->with('success', $result['message']);
