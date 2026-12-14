@@ -21,9 +21,9 @@ class DashboardFilterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'year.integer' => 'Parameter tahun harus berupa angka.',
-            'year.min' => 'Tahun minimal 2020.',
-            'year.max' => 'Tahun maksimal 2100.',
+            'year.integer' => 'Masukkan tahun dalam empat digit, misalnya 2026.',
+            'year.min' => 'Pilih tahun dari 2020 sampai 2100.',
+            'year.max' => 'Pilih tahun dari 2020 sampai 2100.',
         ];
     }
 }

@@ -22,8 +22,8 @@ class ApproveStudyPlanRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'decision.required' => 'Keputusan persetujuan KRS wajib dipilih.',
-            'decision.in' => 'Keputusan persetujuan harus APPROVED atau REVISION.',
+            'decision.required' => 'Pilih keputusan untuk KRS.',
+            'decision.in' => 'Pilih Setujui KRS atau Minta revisi.',
         ];
     }
 }

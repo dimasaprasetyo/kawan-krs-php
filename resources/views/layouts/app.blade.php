@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'KawanKRS - Sistem Perencanaan Rencana Studi' }}</title>
+    <title>{{ $title ?? 'KawanKRS — Perencanaan studi' }}</title>
     <script>
         try {
             const p = JSON.parse(localStorage.getItem('kawankrs_display_prefs') || '{}');
@@ -45,7 +45,7 @@
                                 {{ Auth::user()->name ?? 'Pengguna' }}
                             </span>
                             <span style="font-size: 0.75rem; color: var(--slate-600); font-weight: 500;">
-                                {{ Auth::user()->isDosen() ? 'Dosen Pembimbing' : 'NIM ' . (Auth::user()->identifier ?? '-') }}
+                                {{ Auth::user()->isDosen() ? 'Dosen PA' : 'NIM ' . (Auth::user()->identifier ?? '-') }}
                             </span>
                         </div>
                         <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem; color: var(--slate-400); margin-left: 4px;"></i>
@@ -54,7 +54,7 @@
                     <div class="action-dropdown-menu" style="min-width: 190px;">
                         <button type="button" class="action-dropdown-item" onclick="openDisplaySettings()">
                             <i class="fa-solid fa-sliders"></i>
-                            <span>Setting</span>
+                            <span>Pengaturan tampilan</span>
                         </button>
                         <form action="{{ route('logout') }}" method="POST" data-logout-form>
                             @csrf
@@ -102,9 +102,9 @@
         <div style="max-width: 1720px; margin: 0 auto; font-size: 0.85rem; color: var(--slate-600); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-500); display: inline-block;"></span>
-                <span><strong>KawanKRS</strong> • Portal Perencanaan Studi S1 PJJ Informatika — Telkom University</span>
+                <span><strong>KawanKRS</strong> • Perencanaan studi S1 PJJ Informatika — Telkom University</span>
             </div>
-            <div style="font-weight: 600; color: var(--slate-500);">Tahun Akademik 2024/2025</div>
+            <div style="font-weight: 600; color: var(--slate-500);">Tahun ajaran 2024/2025</div>
         </div>
     </footer>
 
@@ -130,9 +130,9 @@
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 window.kwConfirm({
-                    title: 'Konfirmasi Keluar',
-                    text: 'Apakah Anda yakin akan keluar dari akun ini?',
-                    confirmText: 'Ya, Keluar',
+                    title: 'Keluar dari KawanKRS?',
+                    text: 'Masuk kembali untuk mengakses akun Anda.',
+                    confirmText: 'Keluar',
                     icon: 'question',
                     onConfirm: function () { form.submit(); }
                 });

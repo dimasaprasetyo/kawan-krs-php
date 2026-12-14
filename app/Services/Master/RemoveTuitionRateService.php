@@ -25,6 +25,6 @@ class RemoveTuitionRateService extends DefaultService implements ServiceInterfac
         );
 
         $this->results['data'] = $rate;
-        $this->results['message'] = "Tarif {$rate->code} berhasil dihapus.";
+        $this->results['message'] = "Tarif {$rate->code} sudah dihapus.";
     }
 }

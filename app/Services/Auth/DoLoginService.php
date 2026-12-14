@@ -24,14 +24,14 @@ class DoLoginService extends DefaultService implements ServiceInterface
             );
 
             $this->results['response_code'] = 401;
-            $this->results['message'] = 'Email atau password yang diberikan tidak cocok dengan data kami.';
+            $this->results['message'] = 'Email atau kata sandi tidak cocok. Periksa kembali, lalu coba masuk lagi.';
 
             return;
         }
 
         if ($user->is_active !== 1) {
             $this->results['response_code'] = 403;
-            $this->results['message'] = 'Akun Anda sedang non-aktif. Hubungi Admin Akademik.';
+            $this->results['message'] = 'Akun Anda tidak aktif. Hubungi admin akademik untuk meminta bantuan.';
 
             return;
         }
@@ -46,7 +46,7 @@ class DoLoginService extends DefaultService implements ServiceInterface
         );
 
         $this->results['data'] = $user;
-        $this->results['message'] = 'Login berhasil.';
+        $this->results['message'] = 'Anda sudah masuk.';
     }
 
     public function rules($dto): array

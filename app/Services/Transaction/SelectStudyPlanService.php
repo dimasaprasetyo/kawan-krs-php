@@ -31,7 +31,7 @@ class SelectStudyPlanService extends DefaultService implements ServiceInterface
 
         if (! $selectedPackage) {
             $this->results['response_code'] = 404;
-            $this->results['message'] = 'Paket rekomendasi tidak ditemukan.';
+            $this->results['message'] = 'Paket tidak ditemukan. Buat ulang rekomendasi, lalu pilih paket.';
 
             return;
         }
@@ -74,6 +74,6 @@ class SelectStudyPlanService extends DefaultService implements ServiceInterface
         );
 
         $this->results['data'] = $studyPlan->load('items.course');
-        $this->results['message'] = "Paket {$selectedPackage['title']} berhasil dipilih dan disimpan sebagai Draf Rencana Studi!";
+        $this->results['message'] = 'Paket '.(trans('ui.package_title', [], 'id')[$selectedPackage['title']] ?? $selectedPackage['title']).' tersimpan sebagai draf KRS.';
     }
 }

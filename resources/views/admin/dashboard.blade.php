@@ -9,7 +9,8 @@
 @endphp
 <div id="adminDashboardRoot"
      data-api-url="{{ route('api.admin.dashboard') }}"
-     data-initial="{{ json_encode($dashboard) }}">
+     data-initial="{{ json_encode($dashboard) }}"
+     data-log-labels="{{ json_encode(Illuminate\Support\Arr::only(trans('ui', [], 'id'), ['role', 'audit_action', 'audit_status'])) }}">
 
     <!-- PAGE HEADER -->
     <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
@@ -18,12 +19,12 @@
                 Beranda
             </h1>
             <p style="font-size: 0.92rem; color: var(--slate-600); margin-top: 4px;">
-                Ringkasan jumlah pengguna, mata kuliah aktif, rencana studi, dan aktivitas akademik secara langsung.
+                Lihat jumlah pengguna, mata kuliah aktif, rencana KRS, dan aktivitas akademik.
             </p>
         </div>
 
         <button type="button" id="refreshAdminDashboardBtn" class="btn btn-outline" style="background: #FFFFFF; border-radius: 10px;">
-            <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang Data
+            <i class="fa-solid fa-arrows-rotate"></i> Muat ulang data
         </button>
     </div>
 
@@ -31,35 +32,35 @@
     <div class="stat-grid-3" style="margin-bottom: 28px;">
         <div class="stat-card">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div class="stat-card-title">JUMLAH PENGGUNA</div>
+                <div class="stat-card-title">Jumlah pengguna</div>
                 <div style="width: 36px; height: 36px; border-radius: 10px; background: #FEF2F2; color: #B91C1C; display: flex; align-items: center; justify-content: center; font-size: 15px;">
                     <i class="fa-solid fa-users"></i>
                 </div>
             </div>
             <div class="stat-card-val" id="adminStatUserCount">{{ number_format($summary['user_count'], 0, ',', '.') }}</div>
-            <div class="stat-card-sub">Mahasiswa, Dosen PA, &amp; Pengelola</div>
+            <div class="stat-card-sub">Mahasiswa, dosen PA, dan pengelola</div>
         </div>
 
         <div class="stat-card">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div class="stat-card-title">MATA KULIAH AKTIF</div>
+                <div class="stat-card-title">Mata kuliah aktif</div>
                 <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--blue-100); color: var(--blue-600); display: flex; align-items: center; justify-content: center; font-size: 15px;">
                     <i class="fa-solid fa-book-open"></i>
                 </div>
             </div>
             <div class="stat-card-val" id="adminStatCourseCount">{{ number_format($summary['active_course_count'], 0, ',', '.') }} MK</div>
-            <div class="stat-card-sub">Tersedia pada kurikulum berjalan</div>
+            <div class="stat-card-sub">Mata kuliah berstatus aktif</div>
         </div>
 
         <div class="stat-card">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div class="stat-card-title">RENCANA STUDI (KRS)</div>
+                <div class="stat-card-title">Rencana KRS</div>
                 <div style="width: 36px; height: 36px; border-radius: 10px; background: #FEF3C7; color: #D97706; display: flex; align-items: center; justify-content: center; font-size: 15px;">
                     <i class="fa-solid fa-file-signature"></i>
                 </div>
             </div>
             <div class="stat-card-val" id="adminStatPlanCount">{{ number_format($summary['study_plan_count'], 0, ',', '.') }}</div>
-            <div class="stat-card-sub">Total draf &amp; pengajuan KRS mahasiswa</div>
+            <div class="stat-card-sub">Draf dan pengajuan KRS mahasiswa</div>
         </div>
     </div>
 
@@ -67,9 +68,9 @@
     <div class="card" style="margin-bottom: 28px;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
             <div>
-                <h2 style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">Tren Aktivitas Akademik Bulanan</h2>
+                <h2 style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">Aktivitas akademik bulanan</h2>
                 <p style="font-size: 0.84rem; color: var(--slate-500); margin-top: 2px;">
-                    Rekapitulasi aktivitas mahasiswa, dosen pembimbing, dan pengelolaan akademik.
+                    Jumlah aktivitas mahasiswa, dosen PA, dan pengelola akademik per bulan.
                 </p>
             </div>
             <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
@@ -95,13 +96,13 @@
     <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
             <div>
-                <h2 style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">Log Aktivitas Terbaru</h2>
+                <h2 style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">Log aktivitas terbaru</h2>
                 <p style="font-size: 0.84rem; color: var(--slate-500); margin-top: 2px;">
-                    Lima aktivitas terbaru yang tercatat di dalam sistem akademik.
+                    Menampilkan hingga lima aktivitas terbaru.
                 </p>
             </div>
             <a href="{{ route('admin.user-management') }}" style="font-size: 0.86rem; font-weight: 700; color: var(--maroon-800);">
-                Kelola Pengguna <i class="fa-solid fa-arrow-right"></i>
+                Kelola pengguna <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
 
@@ -109,10 +110,10 @@
             <table class="custom-table">
                 <thead>
                     <tr>
-                        <th>WAKTU</th>
-                        <th>PENGGUNA</th>
-                        <th>AKTIVITAS</th>
-                        <th style="text-align: right;">STATUS</th>
+                        <th>Waktu</th>
+                        <th>Pengguna atau sistem</th>
+                        <th>Aktivitas</th>
+                        <th style="text-align: right;">Status</th>
                     </tr>
                 </thead>
                 <tbody id="adminRecentLogsBody">
@@ -131,22 +132,22 @@
                                     </div>
                                     <div>
                                         <div style="font-weight: 700; color: var(--slate-900);">{{ $log['actor_name'] }}</div>
-                                        <div style="font-size: 0.76rem; color: var(--slate-500);">{{ $log['actor_role'] }}</div>
+                                        <div style="font-size: 0.76rem; color: var(--slate-500);">{{ trans('ui.role', [], 'id')[$log['actor_role']] ?? $log['actor_role'] }}</div>
                                     </div>
                                 </div>
                             </td>
                             <td>
-                                <div style="font-weight: 700; color: var(--slate-800);">{{ $log['action'] }}</div>
+                                <div style="font-weight: 700; color: var(--slate-800);">{{ trans('ui.audit_action', [], 'id')[$log['action']] ?? $log['action'] }}</div>
                                 <div style="font-size: 0.82rem; color: var(--slate-500);">{{ $log['details'] }}</div>
                             </td>
                             <td style="text-align: right;">
-                                <span class="badge {{ $badgeClass }}">{{ $log['status'] }}</span>
+                                <span class="badge {{ $badgeClass }}">{{ trans('ui.audit_status', [], 'id')[$log['status']] ?? $log['status'] }}</span>
                             </td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="4" style="text-align: center; padding: 28px; color: var(--slate-500);">
-                                Belum ada log aktivitas yang tercatat.
+                                Belum ada aktivitas yang tercatat.
                             </td>
                         </tr>
                     @endforelse
@@ -212,6 +213,7 @@
                 ]
             },
             options: {
+                locale: 'id-ID',
                 responsive: true,
                 maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
@@ -220,7 +222,7 @@
                     tooltip: {
                         callbacks: {
                             label: function (context) {
-                                return context.dataset.label + ': ' + context.parsed.y + ' aktivitas';
+                                return context.dataset.label + ': ' + context.parsed.y.toLocaleString('id-ID') + ' aktivitas';
                             }
                         }
                     }
@@ -240,7 +242,7 @@
                         beginAtZero: true,
                         title: {
                             display: true,
-                            text: 'Jumlah Aktivitas',
+                            text: 'Jumlah aktivitas',
                             color: '#475569',
                             font: { size: 12, weight: '700' }
                         },
@@ -261,11 +263,17 @@
             return div.innerHTML;
         }
 
+        const labels = JSON.parse(root.dataset.logLabels);
+
+        function logLabel(group, value) {
+            return Object.hasOwn(labels[group], value) ? labels[group][value] : value;
+        }
+
         function renderLogs(logs) {
             const tbody = document.getElementById('adminRecentLogsBody');
             if (!tbody) { return; }
             if (!logs || logs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--slate-500);">Belum ada log aktivitas yang tercatat.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--slate-500);">Belum ada aktivitas yang tercatat.</td></tr>';
                 return;
             }
             tbody.innerHTML = logs.map(function (log) {
@@ -280,16 +288,16 @@
                                 </div>
                                 <div>
                                     <div style="font-weight:700;color:var(--slate-900);">${escapeHtml(log.actor_name)}</div>
-                                    <div style="font-size:0.76rem;color:var(--slate-500);">${escapeHtml(log.actor_role)}</div>
+                                    <div style="font-size:0.76rem;color:var(--slate-500);">${escapeHtml(logLabel('role', log.actor_role))}</div>
                                 </div>
                             </div>
                         </td>
                         <td>
-                            <div style="font-weight:700;color:var(--slate-800);">${escapeHtml(log.action)}</div>
+                            <div style="font-weight:700;color:var(--slate-800);">${escapeHtml(logLabel('audit_action', log.action))}</div>
                             <div style="font-size:0.82rem;color:var(--slate-500);">${escapeHtml(log.details)}</div>
                         </td>
                         <td style="text-align:right;">
-                            <span class="badge ${badgeClass}">${escapeHtml(log.status)}</span>
+                            <span class="badge ${badgeClass}">${escapeHtml(logLabel('audit_status', log.status))}</span>
                         </td>
                     </tr>
                 `;

@@ -19,6 +19,6 @@ class RemoveGradeHistoryService extends DefaultService implements ServiceInterfa
         app(AcademicService::class)->updateAkademikStat($student);
 
         $this->results['data'] = $deleteResult['data'];
-        $this->results['message'] = 'Mata kuliah berhasil dihapus dari riwayat.';
+        $this->results['message'] = 'Nilai sudah dihapus dari riwayat dan statistik studi sudah diperbarui.';
     }
 }

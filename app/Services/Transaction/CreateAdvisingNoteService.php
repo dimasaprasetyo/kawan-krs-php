@@ -28,6 +28,6 @@ class CreateAdvisingNoteService extends DefaultService implements ServiceInterfa
         );
 
         $this->results['data'] = $storeResult['data'];
-        $this->results['message'] = 'Catatan bimbingan berhasil disimpan dan terkirim ke portal mahasiswa!';
+        $this->results['message'] = 'Catatan bimbingan sudah tersimpan dan bisa dilihat oleh mahasiswa.';
     }
 }

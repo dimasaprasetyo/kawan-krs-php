@@ -23,9 +23,9 @@ class SimulateGpaRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'courses.required' => 'Daftar mata kuliah simulasi wajib diisi.',
-            'courses.*.sks.required' => 'Jumlah SKS setiap mata kuliah wajib diisi.',
-            'courses.*.target_nilai.in' => 'Target nilai harus berupa A, AB, B, BC, C, D, atau E.',
+            'courses.required' => 'Tambahkan mata kuliah untuk memulai simulasi IPK.',
+            'courses.*.sks.required' => 'Isi jumlah SKS untuk setiap mata kuliah.',
+            'courses.*.target_nilai.in' => 'Pilih target nilai: A, AB, B, BC, C, D, atau E.',
         ];
     }
 }

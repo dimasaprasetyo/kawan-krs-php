@@ -188,9 +188,9 @@ class RecommendationService
                     'id' => 'paket_a',
                     'code' => 'PAKET A',
                     'title' => 'Optimal Graduation & Fast Track',
-                    'badge' => 'REKOMENDASI UTAMA • PALING OPTIMAL',
+                    'badge' => 'Rekomendasi utama',
                     'is_primary' => true,
-                    'description' => 'Menyelesaikan sisa kewajiban skripsi dengan waktu riset maksimal dan persiapan sidang tepat waktu.',
+                    'description' => 'Fokus menyelesaikan skripsi dengan waktu untuk riset dan persiapan sidang.',
                     'total_sks' => $sksA,
                     'total_biaya' => $biayaA,
                     'biaya_formatted' => 'Rp '.number_format($biayaA / 1000000, 2, ',', '.').' Jt',
@@ -203,9 +203,9 @@ class RecommendationService
                     'id' => 'paket_b',
                     'code' => 'PAKET B',
                     'title' => 'Fokus Karir & Magang Industri',
-                    'badge' => 'KOMBINASI INDUSTRI',
+                    'badge' => 'Fokus industri',
                     'is_primary' => false,
-                    'description' => 'Untuk mahasiswa yang ingin mengonversi magang industri dengan beban kuliah teori yang terkelola rapi.',
+                    'description' => 'Untuk Anda yang ingin mengonversi magang industri sambil mengambil mata kuliah teori.',
                     'total_sks' => $sksB,
                     'total_biaya' => $biayaB,
                     'biaya_formatted' => 'Rp '.number_format($biayaB / 1000000, 2, ',', '.').' Jt',
@@ -218,9 +218,9 @@ class RecommendationService
                     'id' => 'paket_c',
                     'code' => 'PAKET C',
                     'title' => 'Pengayaan Akademik & Lanjut Studi',
-                    'badge' => 'FAST TRACK S2 / RISET',
+                    'badge' => 'Fast track S2 dan riset',
                     'is_primary' => false,
-                    'description' => 'Persiapan studi master / fast track, fokus pada publikasi ilmiah jurnal bereputasi Scopus/Sinta.',
+                    'description' => 'Persiapan studi magister atau jalur fast track, dengan fokus pada publikasi di jurnal yang terindeks Scopus atau Sinta.',
                     'total_sks' => $sksC,
                     'total_biaya' => $biayaC,
                     'biaya_formatted' => 'Rp '.number_format($biayaC / 1000000, 2, ',', '.').' Jt',
@@ -231,21 +231,21 @@ class RecommendationService
                 ],
             ],
             'ai_reasoning' => [
-                'headline' => 'Alasan Paket A Menjadi Pilihan Utama',
+                'headline' => 'Alasan rekomendasi paket A',
                 'confidence_score' => 96.8,
-                'tag' => 'Analisis Kesesuaian Kurikulum & Biaya',
+                'tag' => 'Kurikulum dan biaya',
                 'points' => [
                     [
-                        'title' => 'Riwayat Nilai Unggul',
-                        'content' => "{$mahasiswa->name} meraih hasil baik pada mata kuliah prasyarat utama. Paket A memaksimalkan penyelesaian studi tanpa hambatan prasyarat.",
+                        'title' => 'Nilai mata kuliah prasyarat',
+                        'content' => "{$mahasiswa->name} mendapat nilai baik pada mata kuliah prasyarat utama. Paket A membantu menyelesaikan studi dengan mempertimbangkan prasyarat.",
                     ],
                     [
-                        'title' => 'Efisiensi Anggaran',
-                        'content' => 'Dengan simulasi '.$sksA.' SKS, total estimasi biaya adalah Rp '.number_format($biayaA, 0, ',', '.').($budget > 0 ? ', yaitu '.round((($budget - $biayaA) / $budget) * 100, 1).'% terhadap pagu anggaran Rp '.number_format($budget, 0, ',', '.').'.' : '.'),
+                        'title' => 'Estimasi biaya dan anggaran',
+                        'content' => 'Estimasi biaya untuk '.$sksA.' SKS adalah Rp'.number_format($biayaA, 0, ',', '.').'.'.($budget > 0 ? ' Dari batas anggaran Rp'.number_format($budget, 0, ',', '.').', persentase sisa anggaran adalah '.str_replace('.', ',', (string) round((($budget - $biayaA) / $budget) * 100, 1)).'%. Nilai negatif berarti estimasi melebihi anggaran.' : ''),
                     ],
                     [
-                        'title' => 'Waktu Kerja Fleksibel',
-                        'content' => 'Mata kuliah pilihan terdistribusi pada jadwal pagi (Senin & Rabu), membebaskan slot sore untuk komitmen riset dan bimbingan tugas akhir mandiri tanpa risiko bentrok jadwal kehadiran fisik maupun kuis lab.',
+                        'title' => 'Jadwal kuliah dan riset',
+                        'content' => 'Mata kuliah pilihan dijadwalkan pada Senin dan Rabu pagi. Sore hari bisa digunakan untuk riset dan bimbingan tugas akhir. Periksa kembali jadwal tatap muka dan kuis lab.',
                     ],
                 ],
             ],
@@ -260,9 +260,9 @@ class RecommendationService
         int $targetSemester
     ): array {
         $meta = [
-            'A' => ['id' => 'paket_a', 'code' => 'PAKET A', 'badge' => 'REKOMENDASI UTAMA • PALING OPTIMAL', 'is_primary' => true],
-            'B' => ['id' => 'paket_b', 'code' => 'PAKET B', 'badge' => 'KOMBINASI INDUSTRI', 'is_primary' => false],
-            'C' => ['id' => 'paket_c', 'code' => 'PAKET C', 'badge' => 'FAST TRACK S2 / RISET', 'is_primary' => false],
+            'A' => ['id' => 'paket_a', 'code' => 'PAKET A', 'badge' => 'Rekomendasi utama', 'is_primary' => true],
+            'B' => ['id' => 'paket_b', 'code' => 'PAKET B', 'badge' => 'Fokus industri', 'is_primary' => false],
+            'C' => ['id' => 'paket_c', 'code' => 'PAKET C', 'badge' => 'Fast track S2 dan riset', 'is_primary' => false],
         ];
 
         $packages = [];

@@ -6,18 +6,18 @@
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
         <div>
             <span style="font-size: 11px; font-weight: 800; color: var(--maroon-800); text-transform: uppercase; letter-spacing: 0.05em;">
-                KURIKULUM & PERKULIAHAN / Master Data
+                Kurikulum dan perkuliahan
             </span>
             <h1 style="font-size: 28px; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em; margin-top: 4px;">
-                Master Mata Kuliah
+                Mata kuliah
             </h1>
             <p style="font-size: 14px; color: var(--slate-500);">
-                Kelola data kurikulum, beban SKS, silabus, dan status ketersediaan mata kuliah.
+                Kelola data mata kuliah, jumlah SKS, silabus, dan status ketersediaan.
             </p>
         </div>
 
         <button type="button" class="btn btn-primary" onclick="openModal('modalAddMk')">
-            <i class="fa-solid fa-plus"></i> Tambah Mata Kuliah
+            <i class="fa-solid fa-plus"></i> Tambah mata kuliah
         </button>
     </div>
 
@@ -26,26 +26,26 @@
         <form method="GET" action="{{ route('admin.mata-kuliah') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
             <div style="position: relative; flex: 1; min-width: 250px;">
                 <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 12px; color: var(--slate-400);"></i>
-                <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari mata kuliah, kode MK, atau deskripsi..." value="{{ $search }}">
+                <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari nama, kode, atau deskripsi mata kuliah" value="{{ $search }}">
             </div>
 
             <select name="semester" class="form-control" style="width: auto;" onchange="this.form.submit()">
-                <option value="">Semua Semester</option>
+                <option value="">Semua semester</option>
                 @for($s = 1; $s <= 8; $s++)
                     <option value="{{ $s }}" {{ $semesterFilter == $s ? 'selected' : '' }}>Semester {{ $s }}</option>
                 @endfor
             </select>
 
             <select name="status" class="form-control" style="width: auto;" onchange="this.form.submit()">
-                <option value="">Semua Status</option>
+                <option value="">Semua status</option>
                 <option value="Aktif" {{ $statusFilter === 'Aktif' ? 'selected' : '' }}>Aktif</option>
                 <option value="Pilihan" {{ $statusFilter === 'Pilihan' ? 'selected' : '' }}>Pilihan</option>
             </select>
 
             <button type="button" class="btn btn-outline" onclick="window.print()">
-                <i class="fa-solid fa-download"></i> Export
+                <i class="fa-solid fa-download"></i> Cetak daftar
             </button>
-            <a href="{{ route('admin.mata-kuliah') }}" class="btn btn-outline" title="Refresh">
+            <a href="{{ route('admin.mata-kuliah') }}" class="btn btn-outline" title="Hapus filter">
                 <i class="fa-solid fa-arrows-rotate"></i>
             </a>
         </form>
@@ -56,12 +56,12 @@
         <table class="custom-table">
             <thead>
                 <tr>
-                    <th style="width: 100px;">KODE</th>
-                    <th style="width: 320px;">NAMA MATA KULIAH</th>
-                    <th>DESKRIPSI</th>
-                    <th style="text-align: center; width: 120px;">SEMESTER</th>
-                    <th style="text-align: center; width: 120px;">STATUS</th>
-                    <th style="text-align: right; width: 90px;">AKSI</th>
+                    <th style="width: 100px;">Kode</th>
+                    <th style="width: 320px;">Nama mata kuliah</th>
+                    <th>Deskripsi</th>
+                    <th style="text-align: center; width: 120px;">Semester</th>
+                    <th style="text-align: center; width: 120px;">Status</th>
+                    <th style="text-align: right; width: 90px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -100,14 +100,14 @@
                                 <div class="action-dropdown-menu">
                                     <button type="button" class="action-dropdown-item" data-course="{{ json_encode($mk) }}" onclick="openEditMk(this)">
                                         <i class="fa-regular fa-pen-to-square"></i>
-                                        <span>Edit Mata Kuliah</span>
+                                        <span>Ubah mata kuliah</span>
                                     </button>
-                                    <form action="{{ route('admin.mata-kuliah.destroy', $mk->id) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus mata kuliah {{ $mk->kode_mk }}?">
+                                    <form action="{{ route('admin.mata-kuliah.destroy', $mk->id) }}" method="POST" data-confirm-title="Hapus mata kuliah?" data-confirm="Mata kuliah {{ $mk->kode_mk }} akan dihapus dari daftar mata kuliah." data-confirm-ok="Hapus mata kuliah">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="action-dropdown-item danger">
                                             <i class="fa-regular fa-trash-can"></i>
-                                            <span>Hapus Mata Kuliah</span>
+                                            <span>Hapus mata kuliah</span>
                                         </button>
                                     </form>
                                 </div>
@@ -117,7 +117,7 @@
                 @empty
                     <tr>
                         <td colspan="6" style="text-align: center; padding: 40px; color: var(--slate-400);">
-                            Tidak ada mata kuliah yang cocok dengan filter pencarian.
+                            Tidak ada mata kuliah yang cocok. Coba kata kunci atau filter lain.
                         </td>
                     </tr>
                 @endforelse
@@ -127,7 +127,7 @@
         <!-- FOOTER PAGINATION -->
         <div style="padding: 16px 24px; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--slate-500);">
             <div>
-                Menampilkan {{ $mataKuliahList->firstItem() ?? 1 }}-{{ $mataKuliahList->lastItem() ?? count($mataKuliahList) }} dari {{ $mataKuliahList->total() }} mata kuliah
+                Menampilkan {{ $mataKuliahList->firstItem() ?? 0 }} sampai {{ $mataKuliahList->lastItem() ?? 0 }} dari {{ $mataKuliahList->total() }} mata kuliah
             </div>
             <div>
                 {{ $mataKuliahList->links() }}
@@ -140,15 +140,15 @@
 <div class="modal-backdrop" id="modalAddMk">
     <div class="modal-dialog">
         <div class="modal-header">
-            <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Tambah Mata Kuliah Baru</h3>
-            <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalAddMk')">&times;</button>
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Tambah mata kuliah</h3>
+            <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalAddMk')" aria-label="Tutup">&times;</button>
         </div>
         <form action="{{ route('admin.mata-kuliah.store') }}" method="POST">
             @csrf
             <div class="modal-body">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Kode Mata Kuliah</label>
+                        <label class="form-label">Kode mata kuliah</label>
                         <input type="text" name="code" class="form-control" placeholder="Contoh: CS310" required>
                     </div>
                     <div class="form-group">
@@ -158,13 +158,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Nama Mata Kuliah</label>
+                    <label class="form-label">Nama mata kuliah</label>
                     <input type="text" name="name" class="form-control" placeholder="Contoh: Pemrograman Web" required>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Semester Default</label>
+                        <label class="form-label">Semester yang disarankan</label>
                         <select name="recommended_semester" class="form-control" required>
                             @for($i = 1; $i <= 8; $i++)
                                 <option value="{{ $i }}">Semester {{ $i }}</option>
@@ -183,26 +183,26 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Sifat Mata Kuliah</label>
+                        <label class="form-label">Jenis mata kuliah</label>
                         <select name="type" class="form-control" required>
                             <option value="Wajib">Wajib</option>
                             <option value="Pilihan">Pilihan</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Kategori Perkuliahan</label>
-                        <input type="text" name="category" class="form-control" placeholder="Teori & Praktikum" value="Teori & Praktikum">
+                        <label class="form-label">Kategori perkuliahan</label>
+                        <input type="text" name="category" class="form-control" placeholder="Contoh: teori dan praktikum" value="Teori & Praktikum">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Deskripsi & Silabus</label>
-                    <textarea name="description" class="form-control" rows="3" placeholder="Uraikan materi pokok dan cakupan silabus..."></textarea>
+                    <label class="form-label">Deskripsi dan silabus</label>
+                    <textarea name="description" class="form-control" rows="3" placeholder="Contoh: dasar pemrograman web dan praktik pembuatan aplikasi."></textarea>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeModal('modalAddMk')">Batal</button>
-                <button type="submit" class="btn btn-primary">Simpan Mata Kuliah</button>
+                <button type="submit" class="btn btn-primary">Simpan mata kuliah</button>
             </div>
         </form>
     </div>
@@ -212,8 +212,8 @@
 <div class="modal-backdrop" id="modalEditMk">
     <div class="modal-dialog">
         <div class="modal-header">
-            <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Edit Mata Kuliah</h3>
-            <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalEditMk')">&times;</button>
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Ubah mata kuliah</h3>
+            <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalEditMk')" aria-label="Tutup">&times;</button>
         </div>
         <form id="formEditMk" method="POST">
             @csrf
@@ -221,7 +221,7 @@
             <div class="modal-body">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Kode Mata Kuliah</label>
+                        <label class="form-label">Kode mata kuliah</label>
                         <input type="text" id="edit_mk_code" name="code" class="form-control" required>
                     </div>
                     <div class="form-group">
@@ -231,13 +231,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Nama Mata Kuliah</label>
+                    <label class="form-label">Nama mata kuliah</label>
                     <input type="text" id="edit_mk_name" name="name" class="form-control" required>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Semester Default</label>
+                        <label class="form-label">Semester yang disarankan</label>
                         <select id="edit_mk_semester" name="recommended_semester" class="form-control" required>
                             @for($i = 1; $i <= 8; $i++)
                                 <option value="{{ $i }}">Semester {{ $i }}</option>
@@ -256,26 +256,26 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label">Sifat Mata Kuliah</label>
+                        <label class="form-label">Jenis mata kuliah</label>
                         <select id="edit_mk_type" name="type" class="form-control" required>
                             <option value="Wajib">Wajib</option>
                             <option value="Pilihan">Pilihan</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Kategori Perkuliahan</label>
+                        <label class="form-label">Kategori perkuliahan</label>
                         <input type="text" id="edit_mk_category" name="category" class="form-control">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Deskripsi & Silabus</label>
+                    <label class="form-label">Deskripsi dan silabus</label>
                     <textarea id="edit_mk_description" name="description" class="form-control" rows="3"></textarea>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline" onclick="closeModal('modalEditMk')">Batal</button>
-                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                <button type="submit" class="btn btn-primary">Simpan perubahan</button>
             </div>
         </form>
     </div>

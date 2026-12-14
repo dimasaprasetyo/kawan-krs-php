@@ -1,0 +1,57 @@
+<?php
+
+return [
+    'study_plan_status' => [
+        'DRAFT' => 'Draf',
+        'FINAL' => 'Diajukan ke dosen PA',
+        'APPROVED' => 'Disetujui',
+        'REVISION' => 'Perlu revisi',
+    ],
+    'package_title' => [
+        'Optimal Graduation & Fast Track' => 'Fokus percepatan kelulusan',
+        'Fokus Karir & Magang Industri' => 'Fokus karier dan magang industri',
+        'Pengayaan Akademik & Lanjut Studi' => 'Pengayaan akademik dan persiapan studi lanjut',
+    ],
+    'graduation_prospect' => [
+        'On Track' => 'Sesuai target',
+        'On-Track' => 'Sesuai target',
+        'Perlu Pendampingan' => 'Perlu pendampingan',
+        'Mahasiswa Baru' => 'Mahasiswa baru',
+    ],
+    'audit_action' => [
+        'Failed Login Attempt' => 'Percobaan masuk gagal',
+        'User Login Success' => 'Pengguna berhasil masuk',
+        'User Logout' => 'Pengguna keluar',
+        'Student Registered' => 'Pendaftaran mahasiswa',
+        'Tambah Master Mata Kuliah' => 'Penambahan mata kuliah',
+        'Ubah Master Mata Kuliah' => 'Perubahan mata kuliah',
+        'Hapus Master Mata Kuliah' => 'Penghapusan mata kuliah',
+        'Tambah Pengguna Sistem' => 'Penambahan akun',
+        'Hapus Pengguna Sistem' => 'Penghapusan akun',
+        'Tambah Tarif SKS' => 'Penambahan tarif per SKS',
+        'Ubah Tarif SKS' => 'Perubahan tarif per SKS',
+        'Hapus Tarif SKS' => 'Penghapusan tarif per SKS',
+        'Catatan Dosen PA' => 'Catatan dosen PA',
+        'Tambah Nilai Mandiri' => 'Pencatatan nilai mandiri',
+        'Simpan Draf KRS' => 'Penyimpanan draf KRS',
+        'Finalisasi Draf KRS' => 'Pengajuan KRS',
+        'Persetujuan KRS Dosen PA' => 'Persetujuan KRS oleh dosen PA',
+        'Permintaan Revisi KRS Dosen PA' => 'Permintaan revisi KRS oleh dosen PA',
+        'Modified KRS Quota for CS301' => 'Perubahan kuota KRS untuk CS301',
+        'Force Sync Faculty Server DB' => 'Sinkronisasi paksa basis data fakultas',
+        'Bulk Approved Student Overload Requests' => 'Persetujuan pengajuan tambahan SKS sekaligus',
+        'Rate Limit Triggered' => 'Batas jumlah permintaan terlampaui',
+        'API Key Revocation' => 'Pencabutan kunci API',
+    ],
+    'audit_status' => [
+        'Success' => 'Berhasil',
+        'Warning' => 'Peringatan',
+        'Failed' => 'Gagal',
+    ],
+    'role' => [
+        'superadmin' => 'Super admin',
+        'admin' => 'Admin akademik',
+        'dosen' => 'Dosen PA',
+        'mahasiswa' => 'Mahasiswa',
+    ],
+];

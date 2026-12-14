@@ -21,7 +21,7 @@ class FinalizeStudyPlanRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'target_semester.required' => 'Target semester wajib ditentukan untuk finalisasi KRS.',
+            'target_semester.required' => 'Pilih semester tujuan sebelum mengajukan KRS.',
         ];
     }
 }

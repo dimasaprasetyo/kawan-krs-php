@@ -35,6 +35,6 @@ class FinalizeStudyPlanService extends DefaultService implements ServiceInterfac
         );
 
         $this->results['data'] = $updateResult['data'];
-        $this->results['message'] = 'Rencana studi berhasil difinalisasi dan telah diajukan ke Dosen Pembimbing Akademik!';
+        $this->results['message'] = 'KRS sudah diajukan ke dosen PA untuk ditinjau.';
     }
 }

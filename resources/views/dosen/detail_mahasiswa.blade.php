@@ -22,7 +22,7 @@
             <div>
                 <div style="margin-bottom: 16px;">
                     <a href="{{ route('dosen.dashboard') }}" class="btn-hero-ghost" style="padding: 8px 14px; font-size: 0.85rem;">
-                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke daftar mahasiswa
                     </a>
                 </div>
                 <h1 class="flagship-title"><em>{{ $mahasiswa->name }}</em></h1>
@@ -37,9 +37,9 @@
             <div class="flagship-glass-panel">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 18px;">
                     <div>
-                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; opacity: 0.8;">IPK Kumulatif</div>
+                        <div style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; opacity: 0.8;">IPK</div>
                         <div style="font-size: 2.15rem; font-weight: 800; line-height: 1.1; margin-top: 4px;">
-                            {{ number_format((float) $mahasiswa->ipk, 2) }} <span style="font-size: 1rem; opacity: 0.78;">/ 4.00</span>
+                            {{ number_format((float) $mahasiswa->ipk, 2, ',', '.') }} <span style="font-size: 1rem; opacity: 0.78;">/ 4,00</span>
                         </div>
                         <div style="font-size: 0.88rem; opacity: 0.88; margin-top: 8px;">
                             Lulus <strong>{{ $mahasiswa->sks_lulus }} / {{ $mahasiswa->sks_target }} SKS</strong>
@@ -69,13 +69,13 @@
         <!-- SEGMENTED FOCUS TABS -->
         <div class="segmented-tabs" role="tablist" style="background: #FFFFFF; box-shadow: 0 10px 28px -12px rgba(15,23,42,0.14); border: 1px solid rgba(15,23,42,0.06);">
             <button type="button" class="segmented-tab-btn active" onclick="switchDosenTab('tabKrs', this)" role="tab">
-                <i class="fa-solid fa-clipboard-check"></i> Evaluasi & Persetujuan KRS
+                <i class="fa-solid fa-clipboard-check"></i> Tinjauan KRS
             </button>
             <button type="button" class="segmented-tab-btn" onclick="switchDosenTab('tabNilai', this)" role="tab">
-                <i class="fa-solid fa-chart-line"></i> Grafik IPS & Transkrip
+                <i class="fa-solid fa-chart-line"></i> Grafik IPS dan riwayat nilai
             </button>
             <button type="button" class="segmented-tab-btn" onclick="switchDosenTab('tabCatatan', this)" role="tab">
-                <i class="fa-regular fa-note-sticky"></i> Catatan Dosen Pembimbing (PA Notes)
+                <i class="fa-regular fa-note-sticky"></i> Catatan bimbingan
             </button>
         </div>
 
@@ -87,14 +87,14 @@
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                             <div>
                                 <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--slate-900);">
-                                    Rencana Studi Semester {{ $rencanaAktif->target_semester }}
+                                    Rencana KRS semester {{ $rencanaAktif->target_semester }}
                                 </h2>
                                 <p style="font-size: 0.92rem; color: var(--slate-700); margin-top: 4px;">
-                                    {{ $rencanaAktif->nama_paket }} • <strong>{{ $rencanaAktif->total_sks }} SKS</strong> • Estimasi Rp {{ number_format((float) $rencanaAktif->total_biaya, 0, ',', '.') }}
+                                    {{ trans('ui.package_title', [], 'id')[$rencanaAktif->nama_paket] ?? $rencanaAktif->nama_paket }} • <strong>{{ $rencanaAktif->total_sks }} SKS</strong> • Estimasi biaya Rp{{ number_format((float) $rencanaAktif->total_biaya, 0, ',', '.') }}
                                 </p>
                             </div>
                             <span class="badge {{ $rencanaAktif->status === 'APPROVED' ? 'badge-green' : ($rencanaAktif->status === 'REVISION' ? 'badge-red' : 'badge-blue') }}" style="font-size: 0.88rem; padding: 7px 14px;">
-                                Status: {{ $rencanaAktif->status }}
+                                Status: {{ trans('ui.study_plan_status', [], 'id')[$rencanaAktif->status] ?? $rencanaAktif->status }}
                             </span>
                         </div>
 
@@ -102,10 +102,10 @@
                             <table class="custom-table">
                                 <thead>
                                     <tr>
-                                        <th>KODE</th>
-                                        <th>MATA KULIAH</th>
+                                        <th>Kode</th>
+                                        <th>Mata kuliah</th>
                                         <th style="text-align: center;">SKS</th>
-                                        <th style="text-align: center;">PRASYARAT</th>
+                                        <th style="text-align: center;">Prasyarat</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -114,7 +114,7 @@
                                             <td><strong style="color: var(--maroon-800);">{{ $item->course?->code ?? '-' }}</strong></td>
                                             <td style="font-weight: 600; color: var(--slate-900);">{{ $item->course?->name ?? '-' }}</td>
                                             <td style="text-align: center; font-weight: 700;">{{ $item->course?->credits ?? 0 }}</td>
-                                            <td style="text-align: center;"><span class="badge badge-green">{{ $item->prerequisite_status }}</span></td>
+                                            <td style="text-align: center;"><span class="badge badge-green">{{ $item->prerequisite_status === 'TERPENUHI' ? 'Terpenuhi' : $item->prerequisite_status }}</span></td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -124,23 +124,23 @@
 
                     <div class="bento-card" style="padding: 28px;">
                         <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-900); margin-bottom: 6px;">
-                            Keputusan Persetujuan KRS
+                            Keputusan KRS
                         </h3>
                         <p style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 18px;">
-                            Setujui rencana studi mahasiswa atau kirimkan permintaan revisi disertai catatan.
+                            Setujui KRS atau minta revisi. Tambahkan catatan untuk menjelaskan keputusan jika perlu.
                         </p>
                         <form action="{{ route('dosen.rencana-studi.approve', $rencanaAktif->id) }}" method="POST">
                             @csrf
                             <div class="form-group">
-                                <label class="form-label" style="font-size: 0.94rem;">Catatan Evaluasi KRS (Opsional)</label>
-                                <textarea name="note" class="form-control" rows="4" placeholder="Tuliskan arahan atau alasan persetujuan / revisi..."></textarea>
+                                <label class="form-label" style="font-size: 0.94rem;">Catatan tinjauan KRS (opsional)</label>
+                                <textarea name="note" class="form-control" rows="4" placeholder="Contoh: Periksa kembali jumlah SKS sebelum mengajukan ulang."></textarea>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 10px;">
                                 <button type="submit" name="decision" value="APPROVED" class="btn btn-primary" style="width: 100%; font-size: 0.95rem; padding: 12px; border-radius: 12px;">
-                                    <i class="fa-solid fa-check"></i> Setujui Rencana Studi
+                                    <i class="fa-solid fa-check"></i> Setujui KRS
                                 </button>
                                 <button type="submit" name="decision" value="REVISION" class="btn btn-outline" style="width: 100%; font-size: 0.94rem; padding: 11px; border-radius: 12px; color: #B91C1C; border-color: #FCA5A5;">
-                                    <i class="fa-solid fa-rotate-left"></i> Minta Revisi
+                                    <i class="fa-solid fa-rotate-left"></i> Minta revisi
                                 </button>
                             </div>
                         </form>
@@ -148,7 +148,7 @@
                 </div>
             @else
                 <div class="bento-card" style="padding: 36px; text-align: center; color: var(--slate-700);">
-                    Mahasiswa ini belum menyimpan draf rencana studi pada semester berjalan.
+                    Belum ada rencana KRS yang tersimpan untuk mahasiswa ini.
                 </div>
             @endif
         </div>
@@ -158,7 +158,7 @@
             @if(count($ipsValues) > 0)
                 <div class="bento-card" style="margin-bottom: 20px; padding: 26px;">
                     <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-900); margin-bottom: 14px;">
-                        Grafik Perkembangan IPS Mahasiswa
+                        Perkembangan IPS
                     </h2>
                     <div style="position: relative; height: 220px; width: 100%;">
                         <canvas id="advisorStudentIpsChart" data-labels="{{ json_encode($ipsLabels) }}" data-values="{{ json_encode($ipsValues) }}"></canvas>
@@ -168,13 +168,13 @@
 
             <div class="bento-card" style="padding: 26px;">
                 <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-900); margin-bottom: 16px;">
-                    Riwayat Transkrip Nilai
+                    Riwayat nilai
                 </h2>
                 @if(count($transkripGrouped) > 0)
                     <div class="semester-pill-bar">
                         @foreach($transkripGrouped as $sem => $dataSem)
                             <button type="button" class="semester-pill {{ $sem === $firstSemKey ? 'active' : '' }}" onclick="switchAdvisorSemPanel('advSem{{ $sem }}', this)">
-                                Semester {{ $sem }} • IPS {{ $dataSem['ips'] }}
+                                Semester {{ $sem }} • IPS {{ str_replace('.', ',', (string) $dataSem['ips']) }}
                             </button>
                         @endforeach
                     </div>
@@ -185,10 +185,10 @@
                                 <table class="custom-table">
                                     <thead>
                                         <tr>
-                                            <th>KODE</th>
-                                            <th>MATA KULIAH</th>
+                                            <th>Kode</th>
+                                            <th>Mata kuliah</th>
                                             <th style="text-align: center;">SKS</th>
-                                            <th style="text-align: center;">NILAI</th>
+                                            <th style="text-align: center;">Nilai</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -210,7 +210,7 @@
                         </div>
                     @endforeach
                 @else
-                    <p style="color: var(--slate-600);">Belum ada riwayat nilai tercatat.</p>
+                    <p style="color: var(--slate-600);">Belum ada riwayat nilai untuk mahasiswa ini.</p>
                 @endif
             </div>
         </div>
@@ -220,37 +220,37 @@
             <div class="bento-2col">
                 <div class="bento-card" style="padding: 26px;">
                     <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-900); margin-bottom: 16px;">
-                        Catatan Dosen Pembimbing (PA Notes)
+                        Tambah catatan bimbingan
                     </h2>
                     <form action="{{ route('dosen.catatan.store', $mahasiswa->id) }}" method="POST">
                         @csrf
                         <div class="form-group">
-                            <label class="form-label">Topik Bimbingan</label>
+                            <label class="form-label">Topik bimbingan</label>
                             <input type="text" name="topik" class="form-control" value="Rencana Studi" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Status / Arahan Singkat</label>
+                            <label class="form-label">Status atau arahan singkat</label>
                             <input type="text" name="status_persetujuan" class="form-control" value="Disetujui">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Isi Catatan Bimbingan</label>
-                            <textarea name="catatan" class="form-control" rows="4" placeholder="Tuliskan catatan evaluasi untuk mahasiswa..." required></textarea>
+                            <label class="form-label">Catatan bimbingan</label>
+                            <textarea name="catatan" class="form-control" rows="4" placeholder="Contoh: Tinjau kembali pilihan mata kuliah untuk semester depan." required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.95rem; padding: 12px; border-radius: 12px;">
-                            Simpan Catatan Bimbingan
+                            Simpan catatan bimbingan
                         </button>
                     </form>
                 </div>
 
                 <div class="advisor-memo-card">
                     <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-900); margin-bottom: 16px;">
-                        Riwayat Catatan ({{ count($catatanHistory) }})
+                        Riwayat catatan ({{ count($catatanHistory) }})
                     </h2>
                     @forelse($catatanHistory as $note)
                         <div class="timeline-note">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
                                 <strong style="font-size: 0.95rem; color: var(--slate-900);">{{ $note->topik }}</strong>
-                                <span style="font-size: 0.82rem; color: var(--slate-600);">{{ $note->tanggal?->format('d M Y') }}</span>
+                                <span style="font-size: 0.82rem; color: var(--slate-600);">{{ $note->tanggal?->locale('id')->isoFormat('D MMMM YYYY') }}</span>
                             </div>
                             <p style="font-size: 0.92rem; color: var(--slate-800); line-height: 1.65;">{{ $note->catatan }}</p>
                             @if($note->status_persetujuan)
@@ -260,7 +260,7 @@
                             @endif
                         </div>
                     @empty
-                        <p style="color: var(--slate-600);">Belum ada riwayat catatan bimbingan.</p>
+                        <p style="color: var(--slate-600);">Belum ada catatan bimbingan untuk mahasiswa ini.</p>
                     @endforelse
                 </div>
             </div>
@@ -320,6 +320,7 @@
                 }]
             },
             options: {
+                locale: 'id-ID',
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },

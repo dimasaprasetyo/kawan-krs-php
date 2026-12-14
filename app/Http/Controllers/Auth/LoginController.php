@@ -37,7 +37,7 @@ class LoginController extends Controller
 
         if ($result['response_code'] !== 200) {
             return back()->withErrors([
-                'email' => is_string($result['message']) ? $result['message'] : 'Email atau password tidak valid.',
+                'email' => is_string($result['message']) ? $result['message'] : 'Belum bisa masuk. Periksa email dan kata sandi, lalu coba lagi.',
             ])->withInput($request->only('email'));
         }
 

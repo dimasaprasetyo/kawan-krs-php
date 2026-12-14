@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'KawanKRS Portal Administrasi' }}</title>
+    <title>{{ $title ?? 'KawanKRS — Administrasi' }}</title>
     <script>
         try {
             const p = JSON.parse(localStorage.getItem('kawankrs_display_prefs') || '{}');
@@ -29,58 +29,58 @@
                 <div>
                     <h2 style="font-size: 1.05rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;">KawanKRS</h2>
                     <span style="font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.62); display: block; margin-top: 3px;">
-                        {{ Auth::user()->isSuperAdmin() ? 'Panel Super Admin' : 'Panel Admin Akademik' }}
+                        {{ Auth::user()->isSuperAdmin() ? 'Super admin' : 'Admin akademik' }}
                     </span>
                 </div>
             </div>
 
             <nav class="admin-sidebar-nav">
                 @if(Auth::user()->isSuperAdmin())
-                    <div class="admin-nav-section-label">Menu Utama</div>
+                    <div class="admin-nav-section-label">Menu utama</div>
                     <a href="{{ route('superadmin.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('superadmin.dashboard') ? 'active' : '' }}">
                         <i class="fa-solid fa-house"></i>
                         <span>Beranda</span>
                     </a>
 
-                    <div class="admin-nav-section-label">Pengguna &amp; Keamanan</div>
+                    <div class="admin-nav-section-label">Pengguna dan keamanan</div>
                     <a href="{{ route('superadmin.user-management') }}" class="sidebar-nav-item {{ request()->routeIs('superadmin.user-management*') ? 'active' : '' }}">
                         <i class="fa-solid fa-users-gear"></i>
-                        <span>Manajemen Pengguna</span>
+                        <span>Kelola pengguna</span>
                     </a>
                     <a href="{{ route('superadmin.audit-logs') }}" class="sidebar-nav-item {{ request()->routeIs('superadmin.audit-logs*') ? 'active' : '' }}">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Log Aktivitas</span>
+                        <span>Log aktivitas</span>
                     </a>
                 @else
-                    <div class="admin-nav-section-label">Menu Utama</div>
+                    <div class="admin-nav-section-label">Menu utama</div>
                     <a href="{{ route('admin.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                         <i class="fa-solid fa-house"></i>
                         <span>Beranda</span>
                     </a>
 
-                    <div class="admin-nav-section-label">Kurikulum &amp; Biaya</div>
+                    <div class="admin-nav-section-label">Kurikulum dan biaya</div>
                     <a href="{{ route('admin.mata-kuliah') }}" class="sidebar-nav-item {{ request()->routeIs('admin.mata-kuliah*') ? 'active' : '' }}">
                         <i class="fa-solid fa-book-open"></i>
-                        <span>Mata Kuliah</span>
+                        <span>Mata kuliah</span>
                     </a>
                     <a href="{{ route('admin.biaya-semester') }}" class="sidebar-nav-item {{ request()->routeIs('admin.biaya-semester*') ? 'active' : '' }}">
                         <i class="fa-solid fa-coins"></i>
-                        <span>Biaya Semester</span>
+                        <span>Biaya semester</span>
                     </a>
 
                     <div class="admin-nav-section-label">Pengguna</div>
                     <a href="{{ route('admin.user-management') }}" class="sidebar-nav-item {{ request()->routeIs('admin.user-management*') ? 'active' : '' }}">
                         <i class="fa-solid fa-user-gear"></i>
-                        <span>Manajemen Pengguna</span>
+                        <span>Kelola pengguna</span>
                     </a>
                 @endif
             </nav>
         </div>
 
         <div style="padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
-            <button type="button" class="sidebar-setting-btn" onclick="openDisplaySettings()" title="Pengaturan Tampilan & Ukuran Teks">
+            <button type="button" class="sidebar-setting-btn" onclick="openDisplaySettings()" title="Pengaturan tampilan">
                 <i class="fa-solid fa-sliders"></i>
-                <span>Setting</span>
+                <span>Pengaturan tampilan</span>
             </button>
         </div>
     </aside>
@@ -91,22 +91,22 @@
         <header class="admin-topbar">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <span style="font-size: 0.78rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.05em;">
-                    {{ Auth::user()->isSuperAdmin() ? 'Super Admin' : 'Admin Akademik' }}
+                    {{ Auth::user()->isSuperAdmin() ? 'Super admin' : 'Admin akademik' }}
                 </span>
                 <span style="color: var(--slate-300);">/</span>
                 <span style="font-size: 0.9rem; font-weight: 700; color: var(--slate-800);">
                     @if(request()->routeIs('*.dashboard'))
                         Beranda
                     @elseif(request()->routeIs('*.user-management*'))
-                        Manajemen Pengguna
+                        Kelola pengguna
                     @elseif(request()->routeIs('superadmin.audit-logs*'))
-                        Log Aktivitas
+                        Log aktivitas
                     @elseif(request()->routeIs('admin.mata-kuliah*'))
-                        Mata Kuliah
+                        Mata kuliah
                     @elseif(request()->routeIs('admin.biaya-semester*'))
-                        Biaya Semester
+                        Biaya semester
                     @else
-                        Portal Administrasi
+                        Administrasi
                     @endif
                 </span>
             </div>
@@ -121,7 +121,7 @@
                             {{ Auth::user()->name }}
                         </span>
                         <span style="font-size: 0.7rem; color: var(--slate-500); font-weight: 600;">
-                            {{ Auth::user()->isSuperAdmin() ? 'Super Administrator' : 'Admin Akademik' }}
+                            {{ Auth::user()->isSuperAdmin() ? 'Super admin' : 'Admin akademik' }}
                         </span>
                     </div>
                     <form action="{{ route('logout') }}" method="POST" style="margin-left: 4px;" data-logout-form>
@@ -182,9 +182,9 @@
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             window.kwConfirm({
-                title: 'Konfirmasi Keluar',
-                text: 'Apakah Anda yakin akan keluar dari akun ini?',
-                confirmText: 'Ya, Keluar',
+                title: 'Keluar dari KawanKRS?',
+                text: 'Masuk kembali untuk mengakses akun Anda.',
+                confirmText: 'Keluar',
                 icon: 'question',
                 onConfirm: function () { form.submit(); }
             });

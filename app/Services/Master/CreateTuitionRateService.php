@@ -25,6 +25,6 @@ class CreateTuitionRateService extends DefaultService implements ServiceInterfac
         );
 
         $this->results['data'] = $rate;
-        $this->results['message'] = "Tarif {$rate->code} berhasil ditambahkan!";
+        $this->results['message'] = "Tarif {$rate->code} sudah ditambahkan.";
     }
 }

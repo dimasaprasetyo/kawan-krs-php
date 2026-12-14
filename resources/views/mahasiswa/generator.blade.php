@@ -14,33 +14,33 @@
             <div>
                 <div style="margin-bottom: 16px;">
                     <a href="{{ route('mahasiswa.dashboard') }}" class="btn-hero-ghost" style="padding: 8px 14px; font-size: 0.85rem;">
-                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda Studi
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke beranda
                     </a>
                 </div>
-                <h1 class="flagship-title">Susun <em>Paket KRS Terbaik</em> untuk Semester Anda.</h1>
+                <h1 class="flagship-title">Susun <em>rencana KRS</em> sesuai kebutuhan Anda</h1>
                 <p class="flagship-subtitle">
-                    Sesuaikan target beban SKS dan anggaran biaya perkuliahan — sistem menyaring prasyarat kurikulum otomatis dalam tiga skenario paket yang siap diajukan.
+                    Tentukan target SKS dan anggaran kuliah, lalu bandingkan tiga rekomendasi paket KRS.
                 </p>
             </div>
 
             <div class="flagship-glass-panel">
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;">
                     <div>
-                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">IPK Saat Ini</div>
-                        <div style="font-size: 1.75rem; font-weight: 800; margin-top: 4px; line-height: 1.1;">{{ number_format((float) $user->ipk, 2) }}</div>
+                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">IPK saat ini</div>
+                        <div style="font-size: 1.75rem; font-weight: 800; margin-top: 4px; line-height: 1.1;">{{ number_format((float) $user->ipk, 2, ',', '.') }}</div>
                     </div>
                     <div>
-                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">Progres SKS</div>
+                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">Capaian SKS</div>
                         <div style="font-size: 1.75rem; font-weight: 800; margin-top: 4px; line-height: 1.1;">{{ $user->sks_lulus }}<span style="font-size: 0.95rem; opacity: 0.75;">/{{ $user->sks_target }}</span></div>
                     </div>
                     <div>
-                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">Tarif / SKS</div>
-                        <div style="font-size: 1.35rem; font-weight: 800; margin-top: 8px; line-height: 1.1;">Rp {{ number_format($tarifSksAktif / 1000, 0) }}rb</div>
+                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">Tarif per SKS</div>
+                        <div style="font-size: 1.35rem; font-weight: 800; margin-top: 8px; line-height: 1.1;">Rp{{ number_format($tarifSksAktif, 0, ',', '.') }}</div>
                     </div>
                 </div>
                 <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.16); display: flex; justify-content: space-between; font-size: 0.83rem; opacity: 0.88;">
-                    <span>Tuntas <strong>{{ $persenKurikulum }}%</strong> kurikulum kelulusan</span>
-                    <span>Semester Target: <strong>Sem {{ $targetSemester }}</strong></span>
+                    <span><strong>{{ str_replace('.', ',', (string) $persenKurikulum) }}%</strong> dari target SKS lulus</span>
+                    <span>Semester tujuan: <strong>{{ $targetSemester }}</strong></span>
                 </div>
             </div>
         </div>
@@ -53,15 +53,15 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(15, 23, 42, 0.07);">
                 <div class="segmented-tabs" style="margin-bottom: 0;" role="tablist">
                     <button type="button" class="segmented-tab-btn {{ ($mode ?? 'form') === 'form' ? 'active' : '' }}" onclick="switchGeneratorMode('form', this)" role="tab">
-                        <i class="fa-solid fa-sliders"></i> Berdasarkan Target &amp; Anggaran
+                        <i class="fa-solid fa-sliders"></i> Target SKS dan anggaran
                     </button>
                     <button type="button" class="segmented-tab-btn {{ ($mode ?? 'form') === 'ai' ? 'active' : '' }}" onclick="switchGeneratorMode('ai', this)" role="tab">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> Rekomendasi AI (LLM)
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Rekomendasi AI
                     </button>
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 10px; background: #F8F7F4; padding: 6px 12px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.07);">
-                    <label for="targetSemester" style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700);">Periode Target:</label>
+                    <label for="targetSemester" style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700);">Semester tujuan:</label>
                     <select id="targetSemester" class="form-control" style="width: auto; font-size: 0.9rem; font-weight: 700; border-radius: 10px; padding: 7px 12px;">
                         <option value="8" {{ $targetSemester == 8 ? 'selected' : '' }}>Semester 8 (Genap 2024/2025)</option>
                         <option value="7" {{ $targetSemester == 7 ? 'selected' : '' }}>Semester 7 (Ganjil 2024/2025)</option>
@@ -74,24 +74,24 @@
                 <div style="display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 28px; align-items: end;">
                     <div style="background: #FAF9F6; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(15, 23, 42, 0.06);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                            <label for="sksRange" class="form-label" style="font-size: 0.92rem; font-weight: 700; margin: 0;">Target Beban SKS</label>
+                            <label for="sksRange" class="form-label" style="font-size: 0.92rem; font-weight: 700; margin: 0;">Target SKS</label>
                             <span style="font-size: 1.08rem; font-weight: 800; color: var(--maroon-800); background: var(--maroon-50); padding: 3px 11px; border-radius: 999px; border: 1px solid var(--maroon-100);">
                                 <span id="sksValDisplay">{{ $targetSks }}</span> / 24 SKS
                             </span>
                         </div>
                         <input type="range" id="sksRange" min="12" max="24" step="1" value="{{ $targetSks }}" style="width: 100%; accent-color: var(--maroon-800); cursor: pointer;" oninput="updateSksDisplay(this.value)">
                         <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--slate-600); font-weight: 600; margin-top: 8px;">
-                            <span>12 SKS (Ringan)</span>
-                            <span>18 SKS (Ideal)</span>
-                            <span>24 SKS (Akselerasi)</span>
+                            <span>12 SKS</span>
+                            <span>18 SKS</span>
+                            <span>24 SKS</span>
                         </div>
                     </div>
 
                     <div style="background: #FAF9F6; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(15, 23, 42, 0.06);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                            <label for="budgetInput" class="form-label" style="font-size: 0.92rem; font-weight: 700; margin: 0;">Batas Anggaran Semester</label>
+                            <label for="budgetInput" class="form-label" style="font-size: 0.92rem; font-weight: 700; margin: 0;">Batas anggaran kuliah</label>
                             <span style="font-size: 0.82rem; color: var(--slate-600); font-weight: 600;">
-                                Rp {{ number_format($tarifSksAktif, 0, ',', '.') }} / SKS
+                                Rp{{ number_format($tarifSksAktif, 0, ',', '.') }} per SKS
                             </span>
                         </div>
                         <div style="position: relative;">
@@ -99,13 +99,13 @@
                             <input type="number" id="budgetInput" class="form-control" style="padding-left: 44px; font-weight: 800; font-size: 1rem; border-radius: 12px; height: 46px;" value="{{ (int) $budget }}" step="250000">
                         </div>
                         <p style="font-size: 0.8rem; color: var(--slate-600); margin-top: 7px;">
-                            Estimasi {{ $targetSks }} SKS: <strong>Rp {{ number_format($targetSks * $tarifSksAktif, 0, ',', '.') }}</strong>
+                            Estimasi biaya {{ $targetSks }} SKS: <strong>Rp{{ number_format($targetSks * $tarifSksAktif, 0, ',', '.') }}</strong>
                         </p>
                     </div>
 
                     <div style="display: flex; align-items: stretch;">
                         <button type="button" class="btn btn-primary" onclick="generatePaketRealtime('form')" style="padding: 15px 26px; font-size: 0.96rem; font-weight: 800; border-radius: 16px; white-space: nowrap; box-shadow: 0 12px 24px -8px rgba(122, 27, 40, 0.45);">
-                            <i class="fa-solid fa-calculator"></i> Hitung Paket KRS
+                            <i class="fa-solid fa-calculator"></i> Buat rekomendasi
                         </button>
                     </div>
                 </div>
@@ -115,15 +115,15 @@
             <div id="modePanelAi" style="display: {{ ($mode ?? 'form') === 'ai' ? 'block' : 'none' }};">
                 <div style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end;">
                     <div>
-                        <label for="focusPreferenceInput" class="form-label" style="font-size: 0.92rem; font-weight: 700;">Ceritakan Tujuan, Minat Karir, atau Kendala Studi Anda</label>
-                        <textarea id="focusPreferenceInput" class="form-control" rows="2" style="border-radius: 14px; resize: vertical;" placeholder="Contoh: Saya ingin fokus di bidang AI &amp; Machine Learning, bekerja paruh waktu di pagi hari, dan ingin lulus tepat waktu dengan biaya maksimal 7,5 juta.">{{ $focusPreference ?? '' }}</textarea>
+                        <label for="focusPreferenceInput" class="form-label" style="font-size: 0.92rem; font-weight: 700;">Tujuan, minat karier, atau kendala studi</label>
+                        <textarea id="focusPreferenceInput" class="form-control" rows="2" style="border-radius: 14px; resize: vertical;" placeholder="Contoh: Saya ingin fokus pada AI dan machine learning, bekerja paruh waktu di pagi hari, dan lulus tepat waktu. Anggaran saya Rp7,5 juta.">{{ $focusPreference ?? '' }}</textarea>
                         <p style="font-size: 0.8rem; color: var(--slate-500); margin-top: 6px;">
-                            Asisten AI (LLM) akan menganalisis IPK, transkrip, prasyarat mata kuliah, serta preferensi Anda secara otomatis.
+                            AI menggunakan IPK, jumlah SKS lulus, mata kuliah yang lolos pemeriksaan prasyarat, dan preferensi Anda.
                         </p>
                     </div>
                     <div>
                         <button type="button" class="btn btn-primary" onclick="generatePaketRealtime('ai')" style="padding: 15px 26px; font-size: 0.96rem; font-weight: 800; border-radius: 16px; white-space: nowrap; box-shadow: 0 12px 24px -8px rgba(122, 27, 40, 0.45);">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Tanya Rekomendasi AI
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Buat rekomendasi AI
                         </button>
                     </div>
                 </div>
@@ -134,14 +134,17 @@
         <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
             <div>
                 <span style="font-size: 0.78rem; font-weight: 800; color: var(--maroon-800); text-transform: uppercase; letter-spacing: 0.06em;">
-                    Pilihan Kurikulum Terkurasi
+                    Rekomendasi KRS
                 </span>
                 <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--slate-900); letter-spacing: -0.025em; margin-top: 3px;">
-                    Bandingkan 3 Paket Rencana Studi (Semester {{ $targetSemester }})
+                    Bandingkan tiga paket untuk semester {{ $targetSemester }}
                 </h2>
             </div>
             <div style="font-size: 0.88rem; color: var(--slate-600); font-weight: 500;">
-                Seluruh mata kuliah telah melewati pemeriksaan prasyarat kelulusan.
+                @if($recommendationData['engine'] === 'rule_engine' && ($mode ?? 'form') === 'ai')
+                    Rekomendasi AI tidak tersedia. Hasil ini menggunakan aturan kurikulum.
+                @endif
+                Periksa kembali prasyarat mata kuliah. Paket ini bukan KRS resmi.
             </div>
         </div>
 
@@ -156,7 +159,7 @@
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
                             <span style="font-size: 0.78rem; font-weight: 800; color: {{ $isFeatured ? 'var(--maroon-800)' : 'var(--slate-500)' }}; text-transform: uppercase; letter-spacing: 0.06em;">
-                                {{ $pkt['code'] }}
+                                Paket {{ $codeKey }}
                             </span>
                             @if($isFeatured)
                                 <span class="pkg-spotlight-ribbon">
@@ -170,7 +173,7 @@
                         </div>
 
                         <h3 style="font-size: 1.32rem; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em; line-height: 1.25;">
-                            {{ $pkt['title'] }}
+                            {{ trans('ui.package_title', [], 'id')[$pkt['title']] ?? $pkt['title'] }}
                         </h3>
 
                         <p style="font-size: 0.9rem; color: var(--slate-600); line-height: 1.6; margin-top: 8px;">
@@ -180,15 +183,15 @@
                         <!-- 3 Metric Highlights -->
                         <div class="pkg-metrics-strip">
                             <div>
-                                <div style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase;">Beban Studi</div>
+                                <div style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase;">Beban studi</div>
                                 <div style="font-size: 1.12rem; font-weight: 800; color: var(--slate-900); margin-top: 3px;">{{ $pkt['total_sks'] }} SKS</div>
                             </div>
                             <div style="border-left: 1px solid rgba(15,23,42,0.07); border-right: 1px solid rgba(15,23,42,0.07); padding: 0 6px;">
-                                <div style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase;">Estimasi UKT</div>
-                                <div style="font-size: 1.05rem; font-weight: 800; color: {{ $isFeatured ? 'var(--maroon-800)' : 'var(--slate-900)' }}; margin-top: 3px;">{{ $pkt['biaya_formatted'] }}</div>
+                                <div style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase;">Estimasi biaya</div>
+                                <div style="font-size: 1.05rem; font-weight: 800; color: {{ $isFeatured ? 'var(--maroon-800)' : 'var(--slate-900)' }}; margin-top: 3px;">Rp{{ number_format($pkt['total_biaya'] / 1000000, 2, ',', '.') }} juta</div>
                             </div>
                             <div>
-                                <div style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase;">Proyeksi</div>
+                                <div style="font-size: 0.72rem; color: var(--slate-500); font-weight: 700; text-transform: uppercase;">Proyeksi lulus</div>
                                 <div style="font-size: 1.05rem; font-weight: 800; color: var(--slate-900); margin-top: 3px;">{{ $pkt['proyeksi_lulus'] }}</div>
                             </div>
                         </div>
@@ -196,7 +199,7 @@
                         <!-- Course List -->
                         <div style="margin-bottom: 24px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; color: var(--slate-600); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px;">
-                                <span>Daftar Mata Kuliah</span>
+                                <span>Daftar mata kuliah</span>
                                 <span>{{ count($pkt['courses']) }} MK</span>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 9px;">
@@ -227,11 +230,11 @@
                         <input type="hidden" name="budget" value="{{ $budget }}">
                         @if($isFeatured)
                             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 20px; font-size: 0.96rem; font-weight: 800; border-radius: 14px; box-shadow: 0 12px 24px -8px rgba(122, 27, 40, 0.45);">
-                                Pilih Paket Rekomendasi Ini <i class="fa-solid fa-arrow-right"></i>
+                                Simpan paket A sebagai draf <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         @else
                             <button type="submit" class="btn btn-outline-primary" style="width: 100%; padding: 13px 20px; font-size: 0.95rem; font-weight: 800; border-radius: 14px;">
-                                Pilih Paket {{ $codeKey }} <i class="fa-solid fa-arrow-right"></i>
+                                Simpan paket {{ $codeKey }} sebagai draf <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         @endif
                     </form>
@@ -252,7 +255,7 @@
                                 {{ $recommendationData['ai_reasoning']['headline'] }}
                             </h3>
                             <p style="font-size: 0.86rem; color: rgba(255, 255, 255, 0.78); margin-top: 2px;">
-                                Transparansi Rekomendasi Akademik • Tingkat Kesesuaian: <strong style="color: #34D399;">{{ $recommendationData['ai_reasoning']['confidence_score'] }}%</strong>
+                                Skor rekomendasi: <strong style="color: #34D399;">{{ str_replace('.', ',', (string) $recommendationData['ai_reasoning']['confidence_score']) }}%</strong>
                             </p>
                         </div>
                     </div>

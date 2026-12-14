@@ -38,7 +38,7 @@ class UniqueData implements ValidationRule
         }
 
         if ($query->exists()) {
-            $fail('Atribut :attribute sudah digunakan.');
+            $fail(':Attribute sudah digunakan. Gunakan yang lain.');
         }
     }
 }

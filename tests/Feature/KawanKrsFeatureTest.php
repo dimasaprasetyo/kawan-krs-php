@@ -32,11 +32,23 @@ class KawanKrsFeatureTest extends TestCase
         $response->assertDontSee('DEMO MODE');
     }
 
+    public function test_login_validation_uses_indonesian_field_labels(): void
+    {
+        app()->setLocale('id');
+
+        $this->from('/login')->post('/login', ['email' => 'bukan-email'])
+            ->assertRedirect('/login')
+            ->assertSessionHasErrors([
+                'email' => 'Masukkan alamat email yang valid, misalnya nama@kampus.ac.id.',
+                'password' => 'Isi kata sandi.',
+            ]);
+    }
+
     public function test_register_page_loads_successfully_for_students_only(): void
     {
         $response = $this->get('/register');
         $response->assertStatus(200);
-        $response->assertSee('Buat Akun KawanKRS');
+        $response->assertSee('Buat akun KawanKRS');
         $response->assertSee('S1 PJJ Informatika');
         $response->assertSee('name="faculty_id"', false);
         $response->assertSee('name="major_id"', false);
@@ -88,8 +100,8 @@ class KawanKrsFeatureTest extends TestCase
 
         $dashboardResponse = $this->actingAs($user)->get('/mahasiswa/dashboard');
         $dashboardResponse->assertStatus(200);
-        $dashboardResponse->assertSee('Riwayat Transkrip Studi');
-        $dashboardResponse->assertSee('Jalur Kelulusan Mahasiswa');
+        $dashboardResponse->assertSee('Riwayat nilai');
+        $dashboardResponse->assertSee('Progres SKS kelulusan');
         $dashboardResponse->assertDontSee('DEMO MODE');
 
         // RBAC enforcement: Mahasiswa cannot access Admin or Dosen portals
@@ -117,6 +129,11 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertTrue($result['packages']['A']['is_primary']);
         $this->assertTrue($result['packages']['A']['is_within_budget']);
         $this->assertNotEmpty($result['ai_reasoning']['points']);
+
+        $this->actingAs($user)->get('/mahasiswa/generator')
+            ->assertOk()
+            ->assertSeeText('Fokus percepatan kelulusan')
+            ->assertSeeText('Paket ini bukan KRS resmi.');
     }
 
     public function test_llm_recommendation_filters_hallucinations_and_falls_back_cleanly(): void
@@ -183,6 +200,18 @@ class KawanKrsFeatureTest extends TestCase
         $codesA = array_column($llmResult['packages']['A']['courses'], 'kode_mk');
         $this->assertNotContains('FAKE999', $codesA);
         $this->assertContains($validCode1, $codesA);
+
+        $this->actingAs($user)->get('/mahasiswa/generator?mode=ai')
+            ->assertOk()
+            ->assertSeeText('Rekomendasi LLM untuk Nadya')
+            ->assertDontSeeText('Rekomendasi AI tidak tersedia.');
+
+        config()->set('services.llm.api_key', null);
+
+        $this->get('/mahasiswa/generator?mode=ai')
+            ->assertOk()
+            ->assertSeeText('Rekomendasi AI tidak tersedia. Hasil ini menggunakan aturan kurikulum.')
+            ->assertSeeText('Fokus percepatan kelulusan');
     }
 
     public function test_gpa_simulation(): void
@@ -210,12 +239,12 @@ class KawanKrsFeatureTest extends TestCase
 
         $response = $this->actingAs($dosen)->get('/dosen/dashboard');
         $response->assertStatus(200);
-        $response->assertSee('Daftar Mahasiswa Bimbingan');
+        $response->assertSee('Daftar mahasiswa bimbingan');
 
         $mahasiswa = User::withRole(Role::CODE_MAHASISWA)->first();
         $detailResponse = $this->actingAs($dosen)->get("/dosen/mahasiswa/{$mahasiswa->id}");
         $detailResponse->assertStatus(200);
-        $detailResponse->assertSee('Catatan Dosen Pembimbing (PA Notes)');
+        $detailResponse->assertSee('Catatan bimbingan');
     }
 
     public function test_admin_and_superadmin_portals(): void
@@ -225,7 +254,7 @@ class KawanKrsFeatureTest extends TestCase
 
         $this->actingAs($admin)->get('/admin/dashboard')->assertStatus(200)
             ->assertSee('Beranda')
-            ->assertSee('Setting');
+            ->assertSee('Pengaturan tampilan');
 
         $this->actingAs($admin)->getJson('/api/admin/dashboard')
             ->assertStatus(200)
@@ -248,7 +277,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->actingAs($admin)->get('/admin/mata-kuliah')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/biaya-semester')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/user-management')->assertStatus(200)
-            ->assertSee('Semua Peran');
+            ->assertSee('Semua peran');
         $this->actingAs($admin)->get('/superadmin/dashboard')->assertStatus(403);
 
         $superadmin = User::withRole(Role::CODE_SUPERADMIN)->firstOrFail();
@@ -256,12 +285,12 @@ class KawanKrsFeatureTest extends TestCase
         $dashboardResponse = $this->actingAs($superadmin)->get('/superadmin/dashboard');
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Beranda');
-        $dashboardResponse->assertSee('Setting');
+        $dashboardResponse->assertSee('Pengaturan tampilan');
         $dashboardResponse->assertDontSee('CONSOLE');
         $dashboardResponse->assertDontSee('Sistem Normal');
 
         $this->actingAs($superadmin)->get('/superadmin/user-management?role=mahasiswa')->assertStatus(200)
-            ->assertSee('Semua Peran');
+            ->assertSee('Semua peran');
 
         $apiResponse = $this->actingAs($superadmin)->getJson('/api/superadmin/dashboard');
         $apiResponse->assertStatus(200)

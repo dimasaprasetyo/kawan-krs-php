@@ -30,6 +30,6 @@ class CreateGradeHistoryService extends DefaultService implements ServiceInterfa
             'grade_history' => $storeResult['data'],
             'student' => $student->fresh(),
         ];
-        $this->results['message'] = 'Nilai transkrip berhasil disimpan dan statistik akademik diperbarui!';
+        $this->results['message'] = 'Nilai mandiri sudah tersimpan dan statistik studi sudah diperbarui.';
     }
 }

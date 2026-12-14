@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buat Akun KawanKRS — Pendaftaran Mahasiswa</title>
+    <title>Buat akun KawanKRS</title>
     <link rel="stylesheet" href="{{ asset('css/kawankrs.css') }}">
     <link rel="stylesheet" href="{{ asset('css/kawankrs-auth.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -28,28 +28,28 @@
                     <div class="mark"><i class="fa-solid fa-graduation-cap"></i></div>
                     <div>
                         <div class="name">KawanKRS</div>
-                        <div class="sub">Sistem Perencanaan Studi</div>
+                        <div class="sub">Perencanaan studi</div>
                     </div>
                 </div>
-                <span class="pill-chip">Pendaftaran Mahasiswa</span>
+                <span class="pill-chip">Pendaftaran mahasiswa</span>
             </div>
 
             <div class="showcase-copy">
-                <h1>Mulai langkah akademik <em>dalam dua menit.</em></h1>
-                <p>Lengkapi profil akademik dan kredensial akun Anda untuk langsung terhubung dengan Dosen Pembimbing Akademik.</p>
+                <h1>Mulai <em>rencana studi Anda</em></h1>
+                <p>Buat akun mahasiswa untuk mencatat nilai, menyusun KRS, dan mengajukannya ke dosen pembimbing akademik (dosen PA).</p>
 
                 <div class="step-list">
                     <div class="step-item">
                         <div class="num">1</div>
-                        <div><b>Profil &amp; Program Studi</b><span>Pilih fakultas, prodi, serta identitas NIM Anda</span></div>
+                        <div><b>Lengkapi profil</b><span>Masukkan NIM, lalu pilih fakultas dan program studi.</span></div>
                     </div>
                     <div class="step-item">
                         <div class="num">2</div>
-                        <div><b>Catat riwayat nilai</b><span>Pantau grafik IPS dan sisa SKS kelulusan</span></div>
+                        <div><b>Catat riwayat nilai</b><span>Lihat grafik IPS dan sisa SKS kelulusan.</span></div>
                     </div>
                     <div class="step-item">
                         <div class="num">3</div>
-                        <div><b>Susun &amp; ajukan paket KRS</b><span>Dapatkan persetujuan langsung dari Dosen PA</span></div>
+                        <div><b>Susun dan ajukan KRS</b><span>Kirim rencana studi untuk ditinjau dosen PA.</span></div>
                     </div>
                 </div>
             </div>
@@ -70,12 +70,12 @@
                 <div class="form-shell">
                     <div class="wizard-head">
                         <span id="wizardLabel">Langkah <b>1</b> dari 2</span>
-                        <span>Khusus Mahasiswa</span>
+                        <span>Khusus mahasiswa</span>
                     </div>
                     <div class="wizard-bar" aria-hidden="true"><i class="done"></i><i></i></div>
 
                     <h2>Buat akun KawanKRS</h2>
-                    <p class="lead">Lengkapi data profil mahasiswa dan akun login Anda.</p>
+                    <p class="lead">Isi profil mahasiswa, lalu buat akun dengan email akademik.</p>
 
                     @if($errors->any())
                         <div class="alert-box" role="alert">
@@ -104,7 +104,7 @@
 
                                 <div class="field {{ $errors->has('phone_number') ? 'has-error' : '' }}">
                                     <input type="tel" id="phone" name="phone_number" placeholder=" " value="{{ old('phone_number') }}" autocomplete="tel">
-                                    <label for="phone">No. telepon (opsional)</label>
+                                    <label for="phone">Nomor telepon (opsional)</label>
                                     <i class="fa-solid fa-phone f-icon"></i>
                                 </div>
                             </div>
@@ -137,7 +137,7 @@
 
                             <div class="wizard-actions">
                                 <button type="button" class="btn-auth" data-next="1">
-                                    <span>Lanjutkan ke Akun</span><i class="fa-solid fa-arrow-right arrow"></i>
+                                    <span>Lanjut ke data akun</span><i class="fa-solid fa-arrow-right arrow"></i>
                                 </button>
                             </div>
                         </div>
@@ -152,16 +152,16 @@
 
                             <div class="field {{ $errors->has('password') ? 'has-error' : '' }}">
                                 <input type="password" id="regPassword" name="password" placeholder=" " minlength="8" autocomplete="new-password" required>
-                                <label for="regPassword">Password (min. 8 karakter)</label>
+                                <label for="regPassword">Kata sandi (minimal 8 karakter)</label>
                                 <i class="fa-solid fa-lock f-icon"></i>
-                                <button type="button" class="f-action" data-toggle-password="regPassword" aria-label="Tampilkan password"><i class="fa-regular fa-eye"></i></button>
+                                <button type="button" class="f-action" data-toggle-password="regPassword" aria-label="Tampilkan kata sandi"><i class="fa-regular fa-eye"></i></button>
                             </div>
                             <div class="strength" id="strengthMeter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                             <div class="strength-text" id="strengthText" aria-live="polite"></div>
 
                             <div class="field">
                                 <input type="password" id="regPasswordConfirm" name="password_confirmation" placeholder=" " autocomplete="new-password" required>
-                                <label for="regPasswordConfirm">Konfirmasi password</label>
+                                <label for="regPasswordConfirm">Ulangi kata sandi</label>
                                 <i class="fa-solid fa-shield-halved f-icon"></i>
                             </div>
                             <div class="match-hint" id="matchHint" aria-live="polite"></div>
@@ -170,7 +170,7 @@
                                 <label class="switch">
                                     <input type="checkbox" id="agreeTerms" required>
                                     <span class="track"></span>
-                                    <span>Saya menyetujui Ketentuan Layanan &amp; Kebijakan Privasi KawanKRS.</span>
+                                    <span>Saya menyetujui ketentuan layanan dan kebijakan privasi KawanKRS.</span>
                                 </label>
                             </div>
 
@@ -194,12 +194,12 @@
 
                     <div class="trust-row">
                         <span><i class="fa-solid fa-shield-halved"></i>Koneksi aman</span>
-                        <span><i class="fa-solid fa-lock"></i>Password terenkripsi</span>
+                        <span><i class="fa-solid fa-lock"></i>Kata sandi dilindungi</span>
                     </div>
                 </div>
             </div>
 
-            <div class="panel-foot">© 2026 KawanKRS • Sistem Perencanaan Rencana Studi</div>
+            <div class="panel-foot">© 2026 KawanKRS • Perencanaan studi</div>
         </section>
     </div>
 
