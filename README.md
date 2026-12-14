@@ -1,58 +1,208 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Kawan-KRS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Kawan-KRS** adalah aplikasi berbasis web untuk mendukung pengelolaan Kartu Rencana Studi (KRS), bimbingan akademik, dan administrasi akademik.
 
-## About Laravel
+Aplikasi ini menyediakan beberapa portal berdasarkan hak akses pengguna, yaitu Mahasiswa, Dosen Pembimbing Akademik, Admin Akademik, dan Super Admin.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Mahasiswa
+- Dashboard mahasiswa.
+- Pengelolaan riwayat nilai.
+- Generator paket mata kuliah.
+- Simulasi IPK.
+- Pemilihan paket mata kuliah.
+- Finalisasi rencana studi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Dosen Pembimbing Akademik
+- Dashboard dosen.
+- Melihat detail mahasiswa.
+- Memberikan catatan bimbingan akademik.
+- Menyetujui rencana studi mahasiswa.
 
-## Learning Laravel
+### 3. Admin Akademik
+- Dashboard administrasi.
+- Pengelolaan data mata kuliah.
+- Pengelolaan biaya semester.
+- Manajemen pengguna.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 4. Super Admin
+- Dashboard super administrator.
+- Manajemen pengguna.
+- Pemantauan audit log aktivitas sistem.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi yang Digunakan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Komponen | Teknologi |
+|---|---|
+| Backend | PHP 8.3+ |
+| Framework | Laravel 13 |
+| Frontend Build Tool | Vite 8 |
+| CSS Framework | Tailwind CSS 4 |
+| Backend Dependency Manager | Composer |
+| Frontend Dependency Manager | npm / pnpm |
+| Database | SQLite |
+| AI Provider | Google Gemini |
 
-## Agentic Development
+## Persyaratan Sistem
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan perangkat telah memiliki:
+- PHP 8.3 atau lebih baru.
+- Composer.
+- Node.js dan npm.
+- pnpm (opsional, jika menggunakan pnpm).
+- Git.
+
+## Instalasi dan Konfigurasi
+
+### 1. Clone Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/dimasaprasetyo/kawan-krs-php.git
+cd kawan-krs-php
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependencies
 
-## Contributing
+Install dependency backend:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+Install dependency frontend menggunakan pnpm:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+pnpm install
+```
 
-## Security Vulnerabilities
+Atau gunakan npm:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+npm install
+```
 
-## License
+### 3. Konfigurasi Environment
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Salin file `.env.example` menjadi `.env`.
+
+Untuk Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Untuk Linux/macOS:
+
+```bash
+cp .env.example .env
+```
+
+### 4. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Konfigurasi Database
+
+Aplikasi menggunakan SQLite sebagai database bawaan.
+
+Pastikan file `database/database.sqlite` tersedia. Jika belum tersedia, buat file tersebut terlebih dahulu.
+
+```bash
+php artisan migrate
+```
+
+Untuk mengisi data awal aplikasi, jalankan:
+
+```bash
+php artisan db:seed
+```
+
+### 6. Jalankan Aplikasi
+
+Jalankan server backend:
+
+```bash
+php artisan serve
+```
+
+Jalankan frontend menggunakan terminal terpisah:
+
+```bash
+pnpm dev
+```
+
+Atau jika menggunakan npm:
+
+```bash
+npm run dev
+```
+
+Buka aplikasi melalui browser:
+
+http://127.0.0.1:8000
+
+## Konfigurasi Integrasi AI
+
+Aplikasi menyediakan konfigurasi integrasi AI menggunakan Google Gemini.
+
+Konfigurasi dapat diatur melalui file `.env`:
+
+```env
+LLM_PROVIDER=gemini
+LLM_API_KEY=your_api_key
+LLM_MODEL=gemini-2.5-flash
+```
+
+Ganti `your_api_key` dengan API key milik sendiri apabila fitur integrasi AI digunakan.
+
+**Catatan:** Jangan mengunggah API key atau informasi rahasia ke repository publik.
+
+## Dokumentasi API
+
+API menggunakan autentikasi dan pembatasan akses berdasarkan role pengguna.
+
+### Mahasiswa
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/mahasiswa/study-plans` | Melihat data rencana studi |
+| GET | `/api/mahasiswa/grade-histories` | Melihat riwayat nilai |
+| POST | `/api/mahasiswa/generate-paket` | Menghasilkan paket mata kuliah |
+| POST | `/api/mahasiswa/simulasi-ipk` | Melakukan simulasi IPK |
+
+### Dosen Pembimbing Akademik
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/dosen/mahasiswa/{studentId}/catatan` | Melihat catatan bimbingan mahasiswa |
+
+### Admin Akademik
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/admin/dashboard` | Mengambil data dashboard |
+| GET | `/api/admin/mata-kuliah` | Mengambil data mata kuliah |
+| GET | `/api/admin/biaya-semester` | Mengambil data biaya semester |
+| GET | `/api/admin/users` | Mengambil data pengguna |
+
+### Super Admin
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/superadmin/dashboard` | Mengambil data dashboard |
+| GET | `/api/superadmin/audit-logs` | Mengambil data audit log |
+
+## Menjalankan Pengujian
+
+Untuk menjalankan pengujian aplikasi, gunakan perintah:
+
+```bash
+php artisan test
+```
+
+## Lisensi
+
+Proyek ini menggunakan lisensi MIT. Lihat file `LICENSE` pada repository untuk informasi lebih lanjut.
