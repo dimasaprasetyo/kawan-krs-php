@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Services\Transaction;
+
+use App\Models\Auth\User;
+use App\Services\AcademicService;
+use App\Services\DefaultService;
+use App\Services\ServiceInterface;
+use App\Services\Transaction\GradeHistory\DeleteGradeHistoryService;
+
+class RemoveGradeHistoryService extends DefaultService implements ServiceInterface
+{
+    public function process($dto): void
+    {
+        $deleteResult = app(DeleteGradeHistoryService::class)->execute($dto, true);
+
+        /** @var User $student */
+        $student = User::findOrFail($dto['user_id']);
+        app(AcademicService::class)->updateAkademikStat($student);
+
+        $this->results['data'] = $deleteResult['data'];
+        $this->results['message'] = 'Mata kuliah berhasil dihapus dari riwayat.';
+    }
+}

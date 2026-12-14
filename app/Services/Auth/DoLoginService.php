@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Services\Auth;
+
+use App\Models\Auth\User;
+use App\Services\AuditLogService;
+use App\Services\DefaultService;
+use App\Services\ServiceInterface;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+class DoLoginService extends DefaultService implements ServiceInterface
+{
+    public function process($dto): void
+    {
+        $user = User::where('email', $dto['email'])->first();
+
+        if (! $user || ! Hash::check($dto['password'], $user->password)) {
+            AuditLogService::log(
+                'Failed Login Attempt',
+                "Percobaan masuk gagal untuk email: {$dto['email']}",
+                'Warning',
+                'security'
+            );
+
+            $this->results['response_code'] = 401;
+            $this->results['message'] = 'Email atau password yang diberikan tidak cocok dengan data kami.';
+
+            return;
+        }
+
+        if ($user->is_active !== 1) {
+            $this->results['response_code'] = 403;
+            $this->results['message'] = 'Akun Anda sedang non-aktif. Hubungi Admin Akademik.';
+
+            return;
+        }
+
+        Auth::login($user, (bool) ($dto['remember'] ?? false));
+
+        AuditLogService::log(
+            'User Login Success',
+            "Pengguna {$user->name} ({$user->role}) berhasil masuk ke sistem.",
+            'Success',
+            'security'
+        );
+
+        $this->results['data'] = $user;
+        $this->results['message'] = 'Login berhasil.';
+    }
+
+    public function rules($dto): array
+    {
+        return [
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string'],
+        ];
+    }
+}
