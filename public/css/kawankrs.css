@@ -1325,66 +1325,24 @@ html[data-contrast="high"] .advisor-memo-card {
     color: transparent;
 }
 
-/* Student recommendation controls and package comparison */
-.generator-body {
-    margin-top: 0;
-    padding-top: clamp(20px, 3vw, 32px);
-}
-
-.generator-header {
+/* Student recommendation hero, controls and package comparison */
+.generator-hero-metrics {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: end;
-    gap: 24px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
 }
 
-.generator-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    color: var(--maroon-800);
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
-.generator-back:hover {
-    text-decoration: underline;
-}
-
-.generator-header h1 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    color: var(--slate-900);
-}
-
-.generator-header p {
-    margin-top: 8px;
-    color: var(--slate-600);
-}
-
-.generator-summary {
-    padding: 14px 16px;
-    border: 1px solid var(--slate-200);
-    border-radius: var(--radius-lg);
-}
-
-.generator-metrics,
 .pkg-metrics-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
 }
 
-.generator-metrics dt,
 .pkg-metrics-strip dt {
     color: var(--slate-600);
     font-size: 0.8125rem;
 }
 
-.generator-metrics dd,
 .pkg-metrics-strip dd {
     color: var(--slate-900);
     font-weight: 700;
@@ -1392,12 +1350,6 @@ html[data-contrast="high"] .advisor-memo-card {
     overflow-wrap: anywhere;
 }
 
-.generator-metrics small {
-    color: var(--slate-600);
-    font-weight: 500;
-}
-
-.generator-summary-detail,
 .generator-field-heading {
     display: flex;
     flex-wrap: wrap;
@@ -1406,12 +1358,6 @@ html[data-contrast="high"] .advisor-memo-card {
     gap: 4px 12px;
     font-size: 0.8125rem;
     color: var(--slate-600);
-}
-
-.generator-summary-detail {
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px solid var(--slate-200);
 }
 
 .studio-config-card {
@@ -1653,7 +1599,6 @@ html[data-contrast="high"] .advisor-memo-card {
 }
 
 @media (max-width: 820px) {
-    .generator-header,
     .generator-fields {
         grid-template-columns: minmax(0, 1fr);
         gap: 14px;
@@ -1665,10 +1610,24 @@ html[data-contrast="high"] .advisor-memo-card {
 }
 
 @media (max-width: 540px) {
+    .generator-hero-summary {
+        padding-inline: 16px;
+    }
+
+    .generator-hero-metrics {
+        gap: 8px;
+    }
+
     .generator-semester {
         display: grid;
         width: 100%;
         gap: 4px;
+    }
+}
+
+@media (max-width: 360px) {
+    .generator-hero-metrics {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 

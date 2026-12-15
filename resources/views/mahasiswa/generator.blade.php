@@ -6,38 +6,47 @@
     $tarifSksAktif = (float) ($recommendationData['tarif_per_sks'] ?? 375000);
 @endphp
 <div class="flagship-shell">
-    <div class="flagship-body generator-body">
-        <header class="generator-header">
+    <!-- FULL-BLEED AURORA SHOWCASE HERO -->
+    <section class="flagship-hero" style="padding-bottom: 84px;">
+        <div class="flagship-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <div class="flagship-hero-inner">
             <div>
-                <a href="{{ route('mahasiswa.dashboard') }}" class="generator-back">
-                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke beranda
-                </a>
-                <h1>Susun rencana KRS sesuai kebutuhan Anda</h1>
-                <p>Tentukan target SKS dan anggaran kuliah, lalu bandingkan tiga rekomendasi paket KRS.</p>
+                <div style="margin-bottom: 16px;">
+                    <a href="{{ route('mahasiswa.dashboard') }}" class="btn-hero-ghost" style="padding: 8px 14px; font-size: 0.85rem;">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke beranda
+                    </a>
+                </div>
+                <h1 class="flagship-title">Susun <em>rencana KRS</em> sesuai kebutuhan Anda</h1>
+                <p class="flagship-subtitle">
+                    Tentukan target SKS dan anggaran kuliah, lalu bandingkan tiga rekomendasi paket KRS.
+                </p>
             </div>
 
-            <div class="generator-summary">
-                <dl class="generator-metrics">
+            <div class="flagship-glass-panel generator-hero-summary">
+                <div class="generator-hero-metrics">
                     <div>
-                        <dt>IPK saat ini</dt>
-                        <dd>{{ number_format((float) $user->ipk, 2, ',', '.') }}</dd>
+                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">IPK saat ini</div>
+                        <div style="font-size: 1.75rem; font-weight: 800; margin-top: 4px; line-height: 1.1;">{{ number_format((float) $user->ipk, 2, ',', '.') }}</div>
                     </div>
                     <div>
-                        <dt>Capaian SKS</dt>
-                        <dd>{{ $user->sks_lulus }}<small>/{{ $user->sks_target }}</small></dd>
+                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">Capaian SKS</div>
+                        <div style="font-size: 1.75rem; font-weight: 800; margin-top: 4px; line-height: 1.1;">{{ $user->sks_lulus }}<span style="font-size: 0.95rem; opacity: 0.75;">/{{ $user->sks_target }}</span></div>
                     </div>
                     <div>
-                        <dt>Tarif per SKS</dt>
-                        <dd>Rp{{ number_format($tarifSksAktif, 0, ',', '.') }}</dd>
+                        <div style="font-size: 0.74rem; font-weight: 700; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.05em;">Tarif per SKS</div>
+                        <div style="font-size: 1.35rem; font-weight: 800; margin-top: 8px; line-height: 1.1;">Rp{{ number_format($tarifSksAktif, 0, ',', '.') }}</div>
                     </div>
-                </dl>
-                <div class="generator-summary-detail">
+                </div>
+                <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.16); display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.83rem; opacity: 0.88;">
                     <span><strong>{{ str_replace('.', ',', (string) $persenKurikulum) }}%</strong> dari target SKS lulus</span>
                     <span>Semester tujuan: <strong>{{ $targetSemester }}</strong></span>
                 </div>
             </div>
-        </header>
+        </div>
+    </section>
 
+    <div class="flagship-body" style="margin-top: -50px;">
         <div class="studio-config-card">
             <div class="generator-toolbar">
                 <div class="segmented-tabs">
