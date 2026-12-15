@@ -14,29 +14,29 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | API Routes (Prefix: /api)
 |--------------------------------------------------------------------------
-| Menggunakan middleware 'web' + 'auth' agar dapat diakses langsung oleh
-| Blade frontend (session auth) maupun disiapkan untuk SPA/mobile client.
+| Uses 'web' + 'auth' middleware for seamless session-authenticated
+| frontend requests while remaining ready for external SPA/mobile clients.
 */
 
 Route::middleware(['web', 'auth'])->name('api.')->group(function () {
-    // Mahasiswa API
-    Route::middleware('role:mahasiswa')->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+    // Student API
+    Route::middleware('role:mahasiswa')->prefix('student')->name('student.')->group(function () {
         Route::get('/study-plans', [StudyPlanController::class, 'apiIndex'])->name('study-plans');
         Route::get('/grade-histories', [GradeHistoryController::class, 'apiIndex'])->name('grade-histories');
-        Route::post('/generate-paket', [StudyPlanController::class, 'generatePaketApi'])->name('generate-paket');
-        Route::post('/simulasi-ipk', [StudyPlanController::class, 'simulasiIpkApi'])->name('simulasi-ipk');
+        Route::post('/generate-packages', [StudyPlanController::class, 'generatePackagesApi'])->name('generate-packages');
+        Route::post('/simulate-gpa', [StudyPlanController::class, 'simulateGpaApi'])->name('simulate-gpa');
     });
 
-    // Dosen PA API
-    Route::middleware('role:dosen')->prefix('dosen')->name('dosen.')->group(function () {
-        Route::get('/mahasiswa/{studentId}/catatan', [AdvisingNoteController::class, 'apiIndex'])->name('catatan');
+    // Academic Advisor API
+    Route::middleware('role:dosen')->prefix('advisor')->name('advisor.')->group(function () {
+        Route::get('/students/{studentId}/notes', [AdvisingNoteController::class, 'apiIndex'])->name('notes');
     });
 
-    // Admin Akademik API
+    // Academic Admin API
     Route::middleware('role:admin,superadmin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboardApi'])->name('dashboard');
-        Route::get('/mata-kuliah', [CourseController::class, 'apiIndex'])->name('mata-kuliah');
-        Route::get('/biaya-semester', [TuitionRateController::class, 'apiIndex'])->name('biaya-semester');
+        Route::get('/courses', [CourseController::class, 'apiIndex'])->name('courses');
+        Route::get('/tuition-rates', [TuitionRateController::class, 'apiIndex'])->name('tuition-rates');
         Route::get('/users', [AdminController::class, 'apiUsers'])->name('users');
     });
 

@@ -21,7 +21,7 @@
     <!-- FLAGSHIP CONSUMER TOPBAR -->
     <header class="consumer-topbar">
         <div class="consumer-topbar-inner">
-            <a href="{{ Auth::check() && Auth::user()->isDosen() ? route('dosen.dashboard') : route('mahasiswa.dashboard') }}" class="brand-wrapper" style="gap: 14px;">
+            <a href="{{ Auth::check() && Auth::user()->isDosen() ? route('advisor.dashboard') : route('student.dashboard') }}" class="brand-wrapper" style="gap: 14px;">
                 <div class="consumer-brand-mark">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>

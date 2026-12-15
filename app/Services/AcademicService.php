@@ -3,72 +3,65 @@
 namespace App\Services;
 
 use App\Models\Auth\User;
-use App\Models\RiwayatNilai;
+use App\Models\Transaction\GradeHistory;
 use App\Services\Auth\StudentProfile\UpdateStudentProfileService;
 
 class AcademicService
 {
     /**
-     * Hitung IPK dan SKS Selesai berdasarkan riwayat nilai mahasiswa.
-     * Mengimplementasikan Algoritma #1 dari DPPL halaman 36.
+     * Calculate cumulative GPA and completed credits from student grade histories.
      */
-    public function updateAkademikStat(User $mahasiswa): array
+    public function updateAcademicStats(User $student): array
     {
-        $riwayat = RiwayatNilai::with('mataKuliah')
-            ->where('user_id', $mahasiswa->id)
+        $histories = GradeHistory::with('course')
+            ->where('user_id', $student->id)
             ->get();
 
-        $totalBobotSKS = 0;
-        $totalSKS = 0;
+        $totalWeightedPoints = 0;
+        $totalCredits = 0;
 
-        foreach ($riwayat as $item) {
-            // Abaikan nilai 'E' atau 'T' untuk kelulusan
-            if (! in_array(strtoupper($item->nilai_huruf), ['E', 'T'])) {
-                $sks = $item->mataKuliah ? $item->mataKuliah->sks : 0;
-                $poin = (float) $item->bobot * $sks;
-
-                $totalBobotSKS += $poin;
-                $totalSKS += $sks;
+        foreach ($histories as $item) {
+            if (! in_array(strtoupper($item->grade_letter), ['E', 'T'])) {
+                $credits = $item->course ? $item->course->credits : 0;
+                $totalWeightedPoints += ((float) $item->grade_point * $credits);
+                $totalCredits += $credits;
             }
         }
 
-        $gpa = $totalSKS > 0 ? round($totalBobotSKS / $totalSKS, 2) : 0.00;
+        $gpa = $totalCredits > 0 ? round($totalWeightedPoints / $totalCredits, 2) : 0.00;
 
-        if ($mahasiswa->studentProfile) {
+        if ($student->studentProfile) {
             app(UpdateStudentProfileService::class)->execute([
-                'user_id' => $mahasiswa->id,
+                'user_id' => $student->id,
                 'gpa' => $gpa,
-                'passed_credits' => $totalSKS,
+                'passed_credits' => $totalCredits,
             ]);
         }
 
         return [
             'ipk' => $gpa,
-            'sks_lulus' => $totalSKS,
-            'total_bobot_sks' => $totalBobotSKS,
+            'sks_lulus' => $totalCredits,
+            'total_bobot_sks' => $totalWeightedPoints,
         ];
     }
 
     /**
-     * Simulasi IPK Proyeksi (UC-08 / KF-07).
-     * Menghitung proyeksi IPS semesteran dan IPK Total berdasarkan target nilai huruf
-     * TANPA mengubah data riwayat asli di database.
+     * Calculate projected semester GPA and cumulative GPA without mutating persisted grade history.
      */
-    public function hitungSimulasiIPK(User $mahasiswa, array $targetMataKuliah): array
+    public function simulateGpa(User $student, array $targetCourses): array
     {
-        // 1. Ambil data asli saat ini
-        $riwayat = RiwayatNilai::with('mataKuliah')
-            ->where('user_id', $mahasiswa->id)
+        $histories = GradeHistory::with('course')
+            ->where('user_id', $student->id)
             ->get();
 
         $curTotalBobotSKS = 0;
         $curTotalSKS = 0;
 
-        foreach ($riwayat as $item) {
-            if (! in_array(strtoupper($item->nilai_huruf), ['E', 'T'])) {
-                $sks = $item->mataKuliah ? $item->mataKuliah->sks : 0;
-                $curTotalBobotSKS += ((float) $item->bobot * $sks);
-                $curTotalSKS += $sks;
+        foreach ($histories as $item) {
+            if (! in_array(strtoupper($item->grade_letter), ['E', 'T'])) {
+                $credits = $item->course ? $item->course->credits : 0;
+                $curTotalBobotSKS += ((float) $item->grade_point * $credits);
+                $curTotalSKS += $credits;
             }
         }
 
@@ -88,7 +81,7 @@ class AcademicService
             'E' => 0.00,
         ];
 
-        foreach ($targetMataKuliah as $item) {
+        foreach ($targetCourses as $item) {
             $sks = (int) ($item['sks'] ?? 0);
             $huruf = strtoupper($item['target_nilai'] ?? 'B');
             $bobot = $konversiBobot[$huruf] ?? 3.00;
@@ -104,32 +97,32 @@ class AcademicService
         $ipkTotalProyeksi = $grandTotalSKS > 0 ? round($grandBobotSKS / $grandTotalSKS, 2) : 0.00;
 
         return [
-            'current_ipk' => (float) $mahasiswa->ipk,
-            'current_sks' => (int) $mahasiswa->sks_lulus,
-            'simulasi_sks_semester' => $semTotalSKS,
-            'ip_semester_proyeksi' => $ipSemesterProyeksi,
-            'ipk_total_proyeksi' => $ipkTotalProyeksi,
-            'delta_ipk' => round($ipkTotalProyeksi - (float) $mahasiswa->ipk, 2),
+            'current_ipk' => (float) $student->ipk,
+            'current_sks' => (int) $student->sks_lulus,
+            'simulated_credits' => $semTotalSKS,
+            'projected_semester_gpa' => $ipSemesterProyeksi,
+            'projected_cumulative_gpa' => $ipkTotalProyeksi,
+            'delta_gpa' => round($ipkTotalProyeksi - (float) $student->ipk, 2),
         ];
     }
 
     /**
-     * Ambil rincian transkrip per semester untuk tampilan accordion.
+     * Get student transcript grouped by semester.
      */
-    public function getTranskripGrouped(User $mahasiswa): array
+    public function getGroupedTranscript(User $student): array
     {
-        $riwayat = RiwayatNilai::with('course')
-            ->where('user_id', $mahasiswa->id)
+        $histories = GradeHistory::with('course')
+            ->where('user_id', $student->id)
             ->orderBy('taken_semester', 'desc')
             ->get();
 
         $grouped = [];
-        foreach ($riwayat as $row) {
-            $sem = $row->semester_ambil;
+        foreach ($histories as $row) {
+            $sem = $row->taken_semester;
             if (! isset($grouped[$sem])) {
                 $grouped[$sem] = [
                     'semester' => $sem,
-                    'tahun_ajaran' => $row->tahun_ajaran,
+                    'tahun_ajaran' => $row->academic_year,
                     'items' => [],
                     'total_sks' => 0,
                     'total_poin' => 0,
@@ -137,21 +130,21 @@ class AcademicService
                 ];
             }
 
-            $sks = $row->mataKuliah ? $row->mataKuliah->sks : 0;
-            $poin = (float) $row->bobot * $sks;
+            $credits = $row->course ? $row->course->credits : 0;
+            $points = (float) $row->grade_point * $credits;
 
             $grouped[$sem]['items'][] = [
                 'id' => $row->id,
-                'kode_mk' => $row->mataKuliah ? $row->mataKuliah->kode_mk : '-',
-                'nama_mk' => $row->mataKuliah ? $row->mataKuliah->nama_mk : '-',
-                'sks' => $sks,
-                'nilai_huruf' => $row->nilai_huruf,
-                'bobot' => number_format((float) $row->bobot, 2),
+                'kode_mk' => $row->course ? $row->course->code : '-',
+                'nama_mk' => $row->course ? $row->course->name : '-',
+                'sks' => $credits,
+                'nilai_huruf' => $row->grade_letter,
+                'bobot' => number_format((float) $row->grade_point, 2),
                 'status' => $row->status,
             ];
 
-            $grouped[$sem]['total_sks'] += $sks;
-            $grouped[$sem]['total_poin'] += $poin;
+            $grouped[$sem]['total_sks'] += $credits;
+            $grouped[$sem]['total_poin'] += $points;
         }
 
         foreach ($grouped as &$semData) {

@@ -44,7 +44,7 @@ Dokumen ini disusun sebagai tindak lanjut evaluasi dosen terhadap antarmuka Kawa
 
 ## 2. Wireframe Low-Fidelity (Penyederhanaan Portal Mahasiswa & Dosen PA)
 
-### A. Wireframe Portal Mahasiswa (`/mahasiswa/dashboard`)
+### A. Wireframe Portal Mahasiswa (`/student/dashboard`)
 Menggunakan pendekatan **Tab Fokus** agar tidak menumpuk seluruh informasi dalam satu layar panjang:
 
 ```text
@@ -69,7 +69,7 @@ Menggunakan pendekatan **Tab Fokus** agar tidak menumpuk seluruh informasi dalam
 +-------------------------------------------------------------------------+
 ```
 
-### B. Wireframe Portal Dosen PA (`/dosen/dashboard` & `/dosen/mahasiswa/{id}`)
+### B. Wireframe Portal Dosen PA (`/advisor/dashboard` & `/advisor/students/{id}`)
 Mengganti grid kartu padat dengan **Tabel Bimbingan Bersih** + **Detail Mahasiswa 3 Tab**:
 
 ```text
@@ -83,7 +83,7 @@ Mengganti grid kartu padat dengan **Tabel Bimbingan Bersih** + **Detail Mahasisw
 | Dimas Farhan      | 2022     | Sem. 5   | 2.84 | 76 / 144  | [Tinjau >] |
 +-------------------------------------------------------------------------+
 
---- HALAMAN DETAIL MAHASISWA (/dosen/mahasiswa/{id}) ---
+--- HALAMAN DETAIL MAHASISWA (/advisor/students/{id}) ---
 +-------------------------------------------------------------------------+
 | [< Kembali]  Nadya Salsabila (NIM 2106721094) • IPK 3.82 • 124/144 SKS  |
 +-------------------------------------------------------------------------+

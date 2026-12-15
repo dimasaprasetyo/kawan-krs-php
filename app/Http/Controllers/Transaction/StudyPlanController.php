@@ -48,34 +48,41 @@ class StudyPlanController extends Controller
         $budget = (float) $request->get('budget', 7500000.00);
         $focusPreference = $request->get('focus_preference');
         $mode = $request->get('mode') === 'ai' ? 'ai' : 'form';
+        $hasGenerated = $request->boolean('generate') || $request->has('mode');
 
-        $recommendationData = app(RecommendationService::class)->generatePackages(
-            mahasiswa: $user,
-            targetSemester: $targetSemester,
-            targetSks: $targetSks,
-            budget: $budget,
-            focusPreference: is_string($focusPreference) ? $focusPreference : null,
-            mode: $mode
-        );
+        $recommendationService = app(RecommendationService::class);
+        $tarifSksAktif = $recommendationService->getTarifPerSks($user, $targetSemester);
+        $recommendationData = $hasGenerated
+            ? $recommendationService->generatePackages(
+                mahasiswa: $user,
+                targetSemester: $targetSemester,
+                targetSks: $targetSks,
+                budget: $budget,
+                focusPreference: is_string($focusPreference) ? $focusPreference : null,
+                mode: $mode
+            )
+            : null;
 
         $activeDraft = StudyPlan::with('items.course')
             ->where('user_id', $user->id)
             ->where('target_semester', $targetSemester)
             ->first();
 
-        return view('mahasiswa.generator', compact(
+        return view('student.generator', compact(
             'user',
             'targetSemester',
             'targetSks',
             'budget',
             'focusPreference',
             'mode',
+            'hasGenerated',
+            'tarifSksAktif',
             'recommendationData',
             'activeDraft'
         ));
     }
 
-    public function generatePaketApi(GeneratePackagesRequest $request): JsonResponse
+    public function generatePackagesApi(GeneratePackagesRequest $request): JsonResponse
     {
         /** @var User $user */
         $user = Auth::user();
@@ -96,13 +103,13 @@ class StudyPlanController extends Controller
         ]);
     }
 
-    public function simulasiIpkApi(SimulateGpaRequest $request): JsonResponse
+    public function simulateGpaApi(SimulateGpaRequest $request): JsonResponse
     {
         /** @var User $user */
         $user = Auth::user();
         $validated = $request->validated();
 
-        $result = app(AcademicService::class)->hitungSimulasiIPK(
+        $result = app(AcademicService::class)->simulateGpa(
             $user,
             $validated['courses']
         );
@@ -131,7 +138,7 @@ class StudyPlanController extends Controller
             return back()->withErrors([$result['message'] ?? 'Gagal memilih paket.']);
         }
 
-        return redirect()->route('mahasiswa.dashboard')->with('success', $result['message']);
+        return redirect()->route('student.dashboard')->with('success', $result['message']);
     }
 
     public function finalize(FinalizeStudyPlanRequest $request): RedirectResponse

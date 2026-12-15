@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
-class DosenController extends Controller
+class AdvisorController extends Controller
 {
     public function __construct(
         protected AcademicService $academicService
@@ -55,7 +55,7 @@ class DosenController extends Controller
         $avgIpk = (clone $adviseeProfiles)->where('gpa', '>', 0)->avg('gpa');
         $tingkatAkhirCount = (clone $adviseeProfiles)->where('current_semester', '>=', 7)->count();
 
-        return view('dosen.dashboard', compact(
+        return view('advisor.dashboard', compact(
             'dosen',
             'bimbinganList',
             'totalBimbingan',
@@ -67,7 +67,7 @@ class DosenController extends Controller
         ));
     }
 
-    public function detailMahasiswa(int $id): View
+    public function studentDetail(int $id): View
     {
         /** @var User $dosen */
         $dosen = Auth::user();
@@ -80,7 +80,7 @@ class DosenController extends Controller
             abort(403, 'Anda hanya dapat mengakses data mahasiswa bimbingan Anda.');
         }
 
-        $this->academicService->updateAkademikStat($mahasiswa);
+        $this->academicService->updateAcademicStats($mahasiswa);
         $mahasiswa->refresh();
 
         $rencanaAktif = StudyPlan::with('items.course')
@@ -92,9 +92,9 @@ class DosenController extends Controller
             ->orderBy('note_date', 'desc')
             ->get();
 
-        $transkripGrouped = $this->academicService->getTranskripGrouped($mahasiswa);
+        $transkripGrouped = $this->academicService->getGroupedTranscript($mahasiswa);
 
-        return view('dosen.detail_mahasiswa', compact(
+        return view('advisor.student_detail', compact(
             'dosen',
             'mahasiswa',
             'rencanaAktif',

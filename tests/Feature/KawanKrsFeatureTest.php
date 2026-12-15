@@ -72,7 +72,7 @@ class KawanKrsFeatureTest extends TestCase
             'password_confirmation' => 'password123',
         ]);
 
-        $response->assertRedirect('/mahasiswa/dashboard');
+        $response->assertRedirect('/student/dashboard');
 
         $user = User::where('email', 'raka.pratama@kawankrs.ac.id')->first();
         $this->assertNotNull($user);
@@ -93,12 +93,12 @@ class KawanKrsFeatureTest extends TestCase
             'password' => 'password123',
             'remember' => 'on',
         ]);
-        $response->assertRedirect('/mahasiswa/dashboard');
+        $response->assertRedirect('/student/dashboard');
 
         $user = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->first();
         $this->assertNotNull($user);
 
-        $dashboardResponse = $this->actingAs($user)->get('/mahasiswa/dashboard');
+        $dashboardResponse = $this->actingAs($user)->get('/student/dashboard');
         $dashboardResponse->assertStatus(200);
         $dashboardResponse->assertSee('Riwayat nilai');
         $dashboardResponse->assertSee('Progres SKS kelulusan');
@@ -106,7 +106,7 @@ class KawanKrsFeatureTest extends TestCase
 
         // RBAC enforcement: Mahasiswa cannot access Admin or Dosen portals
         $this->actingAs($user)->get('/admin/dashboard')->assertStatus(403);
-        $this->actingAs($user)->get('/dosen/dashboard')->assertStatus(403);
+        $this->actingAs($user)->get('/advisor/dashboard')->assertStatus(403);
     }
 
     public function test_smart_recommendation_generator(): void
@@ -130,7 +130,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertTrue($result['packages']['A']['is_within_budget']);
         $this->assertNotEmpty($result['ai_reasoning']['points']);
 
-        $this->actingAs($user)->get('/mahasiswa/generator')
+        $this->actingAs($user)->get('/student/generator?generate=1&mode=form')
             ->assertOk()
             ->assertSeeText('Fokus percepatan kelulusan')
             ->assertSeeText('Paket ini bukan KRS resmi.');
@@ -201,14 +201,14 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertNotContains('FAKE999', $codesA);
         $this->assertContains($validCode1, $codesA);
 
-        $this->actingAs($user)->get('/mahasiswa/generator?mode=ai')
+        $this->actingAs($user)->get('/student/generator?mode=ai')
             ->assertOk()
             ->assertSeeText('Rekomendasi LLM untuk Nadya')
             ->assertDontSeeText('Rekomendasi AI tidak tersedia.');
 
         config()->set('services.llm.api_key', null);
 
-        $this->get('/mahasiswa/generator?mode=ai')
+        $this->get('/student/generator?mode=ai')
             ->assertOk()
             ->assertSeeText('Rekomendasi AI tidak tersedia. Hasil ini menggunakan aturan kurikulum.')
             ->assertSeeText('Fokus percepatan kelulusan');
@@ -220,7 +220,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertNotNull($user);
 
         $academicService = app(AcademicService::class);
-        $simulation = $academicService->hitungSimulasiIPK($user, [
+        $simulation = $academicService->simulateGpa($user, [
             ['sks' => 6, 'target_nilai' => 'A'],
             ['sks' => 3, 'target_nilai' => 'A'],
             ['sks' => 3, 'target_nilai' => 'A'],
@@ -228,21 +228,21 @@ class KawanKrsFeatureTest extends TestCase
             ['sks' => 4, 'target_nilai' => 'A'],
         ]);
 
-        $this->assertGreaterThan(3.5, $simulation['ip_semester_proyeksi']);
-        $this->assertGreaterThan(3.5, $simulation['ipk_total_proyeksi']);
+        $this->assertGreaterThan(3.5, $simulation['projected_semester_gpa']);
+        $this->assertGreaterThan(3.5, $simulation['projected_cumulative_gpa']);
     }
 
-    public function test_dosen_dashboard_and_detail(): void
+    public function test_advisor_dashboard_and_detail(): void
     {
         $dosen = User::where('email', 'wisnu.jatmiko@kawankrs.ac.id')->first();
         $this->assertNotNull($dosen);
 
-        $response = $this->actingAs($dosen)->get('/dosen/dashboard');
+        $response = $this->actingAs($dosen)->get('/advisor/dashboard');
         $response->assertStatus(200);
         $response->assertSee('Daftar mahasiswa bimbingan');
 
         $mahasiswa = User::withRole(Role::CODE_MAHASISWA)->first();
-        $detailResponse = $this->actingAs($dosen)->get("/dosen/mahasiswa/{$mahasiswa->id}");
+        $detailResponse = $this->actingAs($dosen)->get("/advisor/students/{$mahasiswa->id}");
         $detailResponse->assertStatus(200);
         $detailResponse->assertSee('Catatan bimbingan');
     }
@@ -270,12 +270,12 @@ class KawanKrsFeatureTest extends TestCase
                 ],
             ]);
 
-        $this->actingAs($admin)->getJson('/api/admin/mata-kuliah')->assertStatus(200)->assertJsonStructure(['data']);
-        $this->actingAs($admin)->getJson('/api/admin/biaya-semester')->assertStatus(200)->assertJsonStructure(['data']);
+        $this->actingAs($admin)->getJson('/api/admin/courses')->assertStatus(200)->assertJsonStructure(['data']);
+        $this->actingAs($admin)->getJson('/api/admin/tuition-rates')->assertStatus(200)->assertJsonStructure(['data']);
         $this->actingAs($admin)->getJson('/api/admin/users')->assertStatus(200)->assertJsonStructure(['data']);
 
-        $this->actingAs($admin)->get('/admin/mata-kuliah')->assertStatus(200);
-        $this->actingAs($admin)->get('/admin/biaya-semester')->assertStatus(200);
+        $this->actingAs($admin)->get('/admin/courses')->assertStatus(200);
+        $this->actingAs($admin)->get('/admin/tuition-rates')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/user-management')->assertStatus(200)
             ->assertSee('Semua peran');
         $this->actingAs($admin)->get('/superadmin/dashboard')->assertStatus(403);
@@ -311,13 +311,35 @@ class KawanKrsFeatureTest extends TestCase
 
         // Mahasiswa API validation + resource check
         $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
-        $this->actingAs($student)->postJson('/api/mahasiswa/generate-paket', [
+        $this->actingAs($student)
+            ->get('/student/generator')
+            ->assertStatus(200)
+            ->assertSee('Belum Ada Paket KRS yang Ditampilkan')
+            ->assertDontSee('Bandingkan tiga paket untuk semester');
+
+        $this->actingAs($student)
+            ->get('/student/generator?generate=1&mode=form')
+            ->assertStatus(200)
+            ->assertSee('Bandingkan tiga paket untuk semester');
+
+        $this->actingAs($student)->postJson('/api/student/generate-packages', [
             'target_semester' => 8,
             'target_sks' => 99,
             'budget' => -10,
         ])->assertStatus(422)->assertJsonValidationErrors(['target_sks', 'budget']);
 
-        $this->actingAs($student)->postJson('/api/mahasiswa/generate-paket', [
+        $this->actingAs($student)
+            ->get('/student/generator')
+            ->assertStatus(200)
+            ->assertSee('Belum Ada Paket KRS yang Ditampilkan')
+            ->assertDontSee('Bandingkan tiga paket untuk semester');
+
+        $this->actingAs($student)
+            ->get('/student/generator?generate=1&mode=form')
+            ->assertStatus(200)
+            ->assertSee('Bandingkan tiga paket untuk semester');
+
+        $this->actingAs($student)->postJson('/api/student/generate-packages', [
             'target_semester' => 8,
             'target_sks' => 20,
             'budget' => 7500000,
@@ -330,7 +352,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertNotNull($admin);
 
         // Create Course
-        $this->actingAs($admin)->post('/admin/mata-kuliah', [
+        $this->actingAs($admin)->post('/admin/courses', [
             'code' => 'IF999',
             'name' => 'Topik Khusus Sistem Cerdas',
             'credits' => 3,
@@ -346,7 +368,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertIsInt($course->created_at);
 
         // Update Course
-        $this->actingAs($admin)->put("/admin/mata-kuliah/{$course->id}", [
+        $this->actingAs($admin)->put("/admin/courses/{$course->id}", [
             'code' => 'IF999',
             'name' => 'Topik Khusus Sistem Cerdas (Revisi)',
             'credits' => 4,
@@ -361,11 +383,11 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertEquals(1, $course->version);
 
         // Soft Delete Course
-        $this->actingAs($admin)->delete("/admin/mata-kuliah/{$course->id}")->assertRedirect();
+        $this->actingAs($admin)->delete("/admin/courses/{$course->id}")->assertRedirect();
         $this->assertNull(Course::where('code', 'IF999')->first());
 
         // Create & Update Tuition Rate
-        $this->actingAs($admin)->post('/admin/biaya-semester', [
+        $this->actingAs($admin)->post('/admin/tuition-rates', [
             'code' => 'TRF-TEST-99',
             'scheme_name' => 'Skema Uji Fase 2',
             'cohort' => '2025',
@@ -377,7 +399,7 @@ class KawanKrsFeatureTest extends TestCase
         $rate = TuitionRate::where('code', 'TRF-TEST-99')->first();
         $this->assertNotNull($rate);
 
-        $this->actingAs($admin)->put("/admin/biaya-semester/{$rate->id}", [
+        $this->actingAs($admin)->put("/admin/tuition-rates/{$rate->id}", [
             'code' => 'TRF-TEST-99',
             'scheme_name' => 'Skema Uji Fase 2 Updated',
             'cohort' => '2025',
@@ -390,7 +412,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertEquals(325000.00, (float) $rate->credit_fee);
         $this->assertEquals(1, $rate->version);
 
-        $this->actingAs($admin)->delete("/admin/biaya-semester/{$rate->id}")->assertRedirect();
+        $this->actingAs($admin)->delete("/admin/tuition-rates/{$rate->id}")->assertRedirect();
         $this->assertNull(TuitionRate::where('code', 'TRF-TEST-99')->first());
     }
 
@@ -402,12 +424,12 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertNotNull($dosen);
 
         // 1. Mahasiswa selects Package A for Semester 8
-        $this->actingAs($student)->post('/mahasiswa/pilih-paket', [
+        $this->actingAs($student)->post('/student/select-package', [
             'target_semester' => 8,
             'paket_code' => 'A',
             'target_sks' => 20,
             'budget' => 7500000,
-        ])->assertRedirect('/mahasiswa/dashboard');
+        ])->assertRedirect('/student/dashboard');
 
         $studyPlan = StudyPlan::where('user_id', $student->id)
             ->where('target_semester', 8)
@@ -417,7 +439,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertGreaterThan(0, $studyPlan->items()->count());
 
         // 2. Mahasiswa finalizes draft
-        $this->actingAs($student)->post('/mahasiswa/finalisasi', [
+        $this->actingAs($student)->post('/student/finalize', [
             'target_semester' => 8,
         ])->assertRedirect();
 
@@ -427,7 +449,7 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertIsInt($studyPlan->finalized_at);
 
         // 3. Dosen PA approves the study plan with a note
-        $this->actingAs($dosen)->post("/dosen/rencana-studi/{$studyPlan->id}/approve", [
+        $this->actingAs($dosen)->post("/advisor/study-plans/{$studyPlan->id}/approve", [
             'decision' => 'APPROVED',
             'note' => 'Paket KRS Semester 8 sudah sangat tepat, silakan lanjut ke sidang.',
         ])->assertRedirect();
@@ -443,8 +465,8 @@ class KawanKrsFeatureTest extends TestCase
         $otherDosen = User::where('email', 'ahmad.pratama@univ.ac.id')->firstOrFail();
         $nadya = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
 
-        $this->actingAs($otherDosen)->get("/dosen/mahasiswa/{$nadya->id}")->assertStatus(403);
-        $this->actingAs($otherDosen)->post("/dosen/mahasiswa/{$nadya->id}/catatan", [
+        $this->actingAs($otherDosen)->get("/advisor/students/{$nadya->id}")->assertStatus(403);
+        $this->actingAs($otherDosen)->post("/advisor/students/{$nadya->id}/notes", [
             'topik' => 'Unauthorized',
             'catatan' => 'Should be blocked by advisor ownership check.',
         ])->assertStatus(403);

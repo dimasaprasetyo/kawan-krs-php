@@ -46,7 +46,7 @@
 
         <!-- SEARCH & FILTER STUDIO -->
         <div class="bento-card" style="padding: 18px 22px; margin-bottom: 22px;">
-            <form method="GET" action="{{ route('dosen.dashboard') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <form method="GET" action="{{ route('advisor.dashboard') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                 <div style="position: relative; flex: 1; min-width: 240px;">
                     <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--slate-600);"></i>
                     <input type="text" name="search" class="form-control" style="padding-left: 42px; font-size: 0.95rem; border-radius: 12px;" placeholder="Cari nama atau NIM" value="{{ $search }}">
@@ -110,7 +110,7 @@
                             @php($prospect = $mhs->prospek_kelulusan ?? ($isOnTrack ? 'On-Track' : 'Perlu Pendampingan'))
                             {{ strtr($prospect, trans('ui.graduation_prospect', [], 'id')) }}
                         </span>
-                        <a href="{{ route('dosen.mahasiswa.detail', $mhs->id) }}" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.9rem; border-radius: 12px;">
+                        <a href="{{ route('advisor.students.detail', $mhs->id) }}" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.9rem; border-radius: 12px;">
                             Tinjau mahasiswa <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>

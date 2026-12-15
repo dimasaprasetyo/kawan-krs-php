@@ -3,25 +3,23 @@
 namespace App\Services;
 
 use App\Models\Auth\User;
-use App\Models\MataKuliah;
-use App\Models\RiwayatNilai;
-use App\Models\TarifSKS;
+use App\Models\Master\Course;
+use App\Models\Master\TuitionRate;
+use App\Models\Transaction\GradeHistory;
 
 class RecommendationService
 {
     /**
-     * Memfilter mata kuliah yang memenuhi syarat prasyarat (UC-07 / KF-06).
+     * Filter active courses whose prerequisites have been passed by the student.
      */
     public function getEligibleCourses(User $mahasiswa, int $targetSemester): array
     {
-        // 1. Ambil daftar ID mata kuliah yang SUDAH lulus
-        $lulusCourseIds = RiwayatNilai::where('user_id', $mahasiswa->id)
+        $lulusCourseIds = GradeHistory::where('user_id', $mahasiswa->id)
             ->where('status', 'Lulus')
             ->pluck('course_id')
             ->toArray();
 
-        // 2. Ambil katalog mata kuliah yang belum diambil dan aktif
-        $candidateCourses = MataKuliah::with('prasyarat')
+        $candidateCourses = Course::with('prasyarat')
             ->whereNotIn('id', $lulusCourseIds)
             ->where('status', '!=', 'Nonaktif')
             ->get();
@@ -77,12 +75,12 @@ class RecommendationService
     public function getTarifPerSks(User $mahasiswa, int $targetSemester): float
     {
         $cohort = (string) ($mahasiswa->cohort ?? '2021');
-        $tarif = TarifSKS::where('cohort', $cohort)
+        $tarif = TuitionRate::where('cohort', $cohort)
             ->where('semester', $targetSemester)
             ->first();
 
         if (! $tarif) {
-            $tarif = TarifSKS::where('cohort', $cohort)->orderBy('semester', 'desc')->first();
+            $tarif = TuitionRate::where('cohort', $cohort)->orderBy('semester', 'desc')->first();
         }
 
         return $tarif ? (float) $tarif->credit_fee : 375000.00;
@@ -127,7 +125,7 @@ class RecommendationService
             if ($eligibleCourses->has($kodeMk)) {
                 return $eligibleCourses->get($kodeMk);
             }
-            $mk = MataKuliah::where('code', $kodeMk)->first();
+            $mk = Course::where('code', $kodeMk)->first();
             if ($mk) {
                 return [
                     'id' => $mk->id,

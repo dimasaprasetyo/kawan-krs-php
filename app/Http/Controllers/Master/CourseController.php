@@ -48,7 +48,7 @@ class CourseController extends Controller
         $mataKuliahList = $result['data'];
         $totalMk = Course::count();
 
-        return view('admin.mata_kuliah', compact(
+        return view('admin.courses', compact(
             'admin',
             'mataKuliahList',
             'totalMk',

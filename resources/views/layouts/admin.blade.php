@@ -59,11 +59,11 @@
                     </a>
 
                     <div class="admin-nav-section-label">Kurikulum dan biaya</div>
-                    <a href="{{ route('admin.mata-kuliah') }}" class="sidebar-nav-item {{ request()->routeIs('admin.mata-kuliah*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.courses') }}" class="sidebar-nav-item {{ request()->routeIs('admin.courses*') ? 'active' : '' }}">
                         <i class="fa-solid fa-book-open"></i>
                         <span>Mata kuliah</span>
                     </a>
-                    <a href="{{ route('admin.biaya-semester') }}" class="sidebar-nav-item {{ request()->routeIs('admin.biaya-semester*') ? 'active' : '' }}">
+                    <a href="{{ route('admin.tuition-rates') }}" class="sidebar-nav-item {{ request()->routeIs('admin.tuition-rates*') ? 'active' : '' }}">
                         <i class="fa-solid fa-coins"></i>
                         <span>Biaya semester</span>
                     </a>
@@ -101,9 +101,9 @@
                         Kelola pengguna
                     @elseif(request()->routeIs('superadmin.audit-logs*'))
                         Log aktivitas
-                    @elseif(request()->routeIs('admin.mata-kuliah*'))
+                    @elseif(request()->routeIs('admin.courses*'))
                         Mata kuliah
-                    @elseif(request()->routeIs('admin.biaya-semester*'))
+                    @elseif(request()->routeIs('admin.tuition-rates*'))
                         Biaya semester
                     @else
                         Administrasi

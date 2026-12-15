@@ -3,9 +3,9 @@
 @section('content')
 @php
     $persenKurikulum = $user->sks_target > 0 ? round(($user->sks_lulus / $user->sks_target) * 100, 1) : 0;
-    $tarifSksAktif = (float) ($recommendationData['tarif_per_sks'] ?? 375000);
+    $tarifSksAktif = (float) ($tarifSksAktif ?? $recommendationData['tarif_per_sks'] ?? 375000);
 @endphp
-<div class="flagship-shell">
+<div class="flagship-shell" id="studentGeneratorRoot" data-generator-url="{{ route('student.generator') }}">
     <!-- FULL-BLEED AURORA SHOWCASE HERO -->
     <section class="flagship-hero" style="padding-bottom: 84px;">
         <div class="flagship-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -13,7 +13,7 @@
         <div class="flagship-hero-inner">
             <div>
                 <div style="margin-bottom: 16px;">
-                    <a href="{{ route('mahasiswa.dashboard') }}" class="btn-hero-ghost" style="padding: 8px 14px; font-size: 0.85rem;">
+                    <a href="{{ route('student.dashboard') }}" class="btn-hero-ghost" style="padding: 8px 14px; font-size: 0.85rem;">
                         <i class="fa-solid fa-arrow-left"></i> Kembali ke beranda
                     </a>
                 </div>
@@ -130,6 +130,7 @@
             </div>
         </div>
 
+        @if(!empty($hasGenerated) && !empty($recommendationData))
         <!-- STEP 2: FLAGSHIP TIER SHOWCASE HEADER -->
         <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
             <div>
@@ -222,7 +223,7 @@
                         </div>
                     </div>
 
-                    <form action="{{ route('mahasiswa.pilih-paket') }}" method="POST">
+                    <form action="{{ route('student.select-package') }}" method="POST">
                         @csrf
                         <input type="hidden" name="target_semester" value="{{ $targetSemester }}">
                         <input type="hidden" name="paket_code" value="{{ $codeKey }}">
@@ -281,6 +282,19 @@
                 </div>
             </div>
         </section>
+        @else
+            <div class="bento-card" style="padding: 44px 32px; text-align: center;">
+                <div style="width: 56px; height: 56px; border-radius: 16px; background: var(--maroon-50); color: var(--maroon-800); border: 1px solid var(--maroon-100); display: inline-grid; place-items: center; font-size: 1.35rem; margin-bottom: 14px;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--slate-900);">
+                    Belum Ada Paket KRS yang Ditampilkan
+                </h2>
+                <p style="font-size: 0.92rem; color: var(--slate-600); max-width: 560px; margin: 8px auto 0 auto; line-height: 1.6;">
+                    Pilih mode rekomendasi di atas (<strong>Berdasarkan Target &amp; Anggaran</strong> atau <strong>Rekomendasi AI</strong>), atur preferensi Anda, lalu tekan tombol buat rekomendasi untuk melihat 3 pilihan paket mata kuliah.
+                </p>
+            </div>
+        @endif
 
     </div>
 </div>
@@ -309,7 +323,9 @@
         const budget = document.getElementById('budgetInput').value;
         const focus = document.getElementById('focusPreferenceInput')?.value || '';
 
-        window.location.href = `{{ route('mahasiswa.generator') }}?mode=${mode}&target_semester=${semester}&target_sks=${sks}&budget=${budget}&focus_preference=${encodeURIComponent(focus)}`;
+        const baseUrl = document.getElementById('studentGeneratorRoot')?.dataset.generatorUrl || '/student/generator';
+
+        window.location.href = `${baseUrl}?generate=1&mode=${mode}&target_semester=${semester}&target_sks=${sks}&budget=${budget}&focus_preference=${encodeURIComponent(focus)}`;
     }
 </script>
 @endsection

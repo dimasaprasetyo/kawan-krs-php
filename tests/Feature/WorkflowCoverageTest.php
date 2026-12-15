@@ -34,12 +34,12 @@ class WorkflowCoverageTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_mahasiswa_can_store_and_destroy_own_grade_history(): void
+    public function test_student_can_store_and_destroy_own_grade_history(): void
     {
         $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
-        $course = Course::firstOrFail();
+        $course = Course::whereNotIn('id', $student->riwayatNilai()->pluck('course_id'))->firstOrFail();
 
-        $this->actingAs($student)->post('/mahasiswa/nilai', [
+        $this->actingAs($student)->post('/student/grades', [
             'mata_kuliah_id' => $course->id,
             'semester_ambil' => 7,
             'nilai_huruf' => 'A',
@@ -53,29 +53,29 @@ class WorkflowCoverageTest extends TestCase
         $this->assertNotNull($grade);
 
         $this->actingAs($student)
-            ->delete("/mahasiswa/nilai/{$grade->id}")
+            ->delete("/student/grades/{$grade->id}")
             ->assertRedirect();
 
         $this->assertNull(GradeHistory::find($grade->id));
     }
 
-    public function test_dosen_can_request_revision_and_create_advising_note(): void
+    public function test_advisor_can_request_revision_and_create_advising_note(): void
     {
         $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
         $dosen = User::where('email', 'wisnu.jatmiko@kawankrs.ac.id')->firstOrFail();
 
-        $this->actingAs($student)->post('/mahasiswa/pilih-paket', [
+        $this->actingAs($student)->post('/student/select-package', [
             'target_semester' => 8,
             'paket_code' => 'A',
             'target_sks' => 20,
             'budget' => 7500000,
-        ])->assertRedirect('/mahasiswa/dashboard');
+        ])->assertRedirect('/student/dashboard');
 
         $studyPlan = StudyPlan::where('user_id', $student->id)
             ->where('target_semester', 8)
             ->firstOrFail();
 
-        $this->actingAs($dosen)->post("/dosen/rencana-studi/{$studyPlan->id}/approve", [
+        $this->actingAs($dosen)->post("/advisor/study-plans/{$studyPlan->id}/approve", [
             'decision' => 'REVISION',
             'note' => 'Sesuaikan ulang beban SKS.',
         ])->assertRedirect();
@@ -83,7 +83,7 @@ class WorkflowCoverageTest extends TestCase
         $studyPlan->refresh();
         $this->assertEquals('REVISION', $studyPlan->status);
 
-        $this->actingAs($dosen)->post("/dosen/mahasiswa/{$student->id}/catatan", [
+        $this->actingAs($dosen)->post("/advisor/students/{$student->id}/notes", [
             'topik' => 'Evaluasi SKS',
             'status_persetujuan' => 'Revisi',
             'catatan' => 'Pertimbangkan mengurangi 1 mata kuliah pilihan.',
