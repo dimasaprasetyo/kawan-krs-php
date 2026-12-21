@@ -48,7 +48,7 @@ class StudyPlanController extends Controller
         $budget = (float) $request->get('budget', 7500000.00);
         $focusPreference = $request->get('focus_preference');
         $mode = $request->get('mode') === 'ai' ? 'ai' : 'form';
-        $hasGenerated = $request->boolean('generate') || $request->has('mode');
+        $hasGenerated = $request->boolean('generate');
 
         $recommendationService = app(RecommendationService::class);
         $tarifSksAktif = $recommendationService->getTarifPerSks($user, $targetSemester);

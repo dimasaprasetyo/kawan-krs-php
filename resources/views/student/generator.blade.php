@@ -222,7 +222,7 @@
                     </span>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+                <div class="ai-insight-grid">
                     @foreach($recommendationData['ai_reasoning']['points'] as $pt)
                         <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 18px 20px;">
                             <div style="display: flex; align-items: center; gap: 9px; font-size: 0.96rem; font-weight: 800; color: #FFFFFF; margin-bottom: 8px;">
@@ -240,17 +240,10 @@
             </div>
         </section>
         @else
-            <div class="bento-card" style="padding: 44px 32px; text-align: center;">
-                <div style="width: 56px; height: 56px; border-radius: 16px; background: var(--maroon-50); color: var(--maroon-800); border: 1px solid var(--maroon-100); display: inline-grid; place-items: center; font-size: 1.35rem; margin-bottom: 14px;">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                </div>
-                <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--slate-900);">
-                    Belum Ada Paket KRS yang Ditampilkan
-                </h2>
-                <p style="font-size: 0.92rem; color: var(--slate-600); max-width: 560px; margin: 8px auto 0 auto; line-height: 1.6;">
-                    Pilih mode rekomendasi di atas (<strong>Berdasarkan Target &amp; Anggaran</strong> atau <strong>Rekomendasi AI</strong>), atur preferensi Anda, lalu tekan tombol buat rekomendasi untuk melihat 3 pilihan paket mata kuliah.
-                </p>
-            </div>
+            <section class="bento-card generator-empty" aria-labelledby="generator-empty-heading">
+                <h2 id="generator-empty-heading">Belum ada rekomendasi KRS</h2>
+                <p>Atur pilihan di atas, lalu buat rekomendasi untuk melihat tiga paket KRS.</p>
+            </section>
         @endif
 
     </div>

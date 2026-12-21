@@ -109,31 +109,35 @@ class KawanKrsFeatureTest extends TestCase
         $this->actingAs($user)->get('/advisor/dashboard')->assertStatus(403);
     }
 
-    public function test_smart_recommendation_generator(): void
+    public function test_generator_requires_an_explicit_generate_request(): void
     {
-        $user = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->first();
-        $this->assertNotNull($user);
+        $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
+        $this->actingAs($student);
 
-        $recommendationService = app(RecommendationService::class);
-        $result = $recommendationService->generatePackages(
-            mahasiswa: $user,
-            targetSemester: 8,
-            targetSks: 20,
-            budget: 7500000.00
-        );
+        foreach ([[], ['mode' => 'form'], ['mode' => 'ai', 'generate' => 0]] as $parameters) {
+            $this->get(route('student.generator', $parameters))
+                ->assertOk()
+                ->assertDontSee(route('student.select-package'))
+                ->assertDontSee('ai-insight-showcase')
+                ->assertViewHas('recommendationData', fn ($data): bool => $data === null);
+        }
+    }
 
-        $this->assertArrayHasKey('packages', $result);
-        $this->assertArrayHasKey('A', $result['packages']);
-        $this->assertArrayHasKey('B', $result['packages']);
-        $this->assertArrayHasKey('C', $result['packages']);
+    public function test_student_can_generate_rule_based_recommendations(): void
+    {
+        $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
+
+        $response = $this->actingAs($student)->get(route('student.generator', ['generate' => 1, 'mode' => 'form']))
+            ->assertOk()
+            ->assertSee(route('student.select-package'))
+            ->assertSee('ai-insight-showcase');
+
+        $result = $response->viewData('recommendationData');
+        $this->assertSame('rule_engine', $result['engine']);
+        $this->assertSame(['A', 'B', 'C'], array_keys($result['packages']));
         $this->assertTrue($result['packages']['A']['is_primary']);
         $this->assertTrue($result['packages']['A']['is_within_budget']);
         $this->assertNotEmpty($result['ai_reasoning']['points']);
-
-        $this->actingAs($user)->get('/student/generator?generate=1&mode=form')
-            ->assertOk()
-            ->assertSeeText('Fokus percepatan kelulusan')
-            ->assertSeeText('Paket ini bukan KRS resmi.');
     }
 
     public function test_llm_recommendation_filters_hallucinations_and_falls_back_cleanly(): void
@@ -187,31 +191,22 @@ class KawanKrsFeatureTest extends TestCase
             ], 200),
         ]);
 
-        // Mode 'form' must use deterministic rule engine directly without calling LLM
-        $formResult = $recommendationService->generatePackages($user, 8, 20, 7500000.00, null, 'form');
-        $this->assertEquals('rule_engine', $formResult['engine']);
-
-        // Mode 'ai' calls LLM and strips hallucinated codes
-        $llmResult = $recommendationService->generatePackages($user, 8, 20, 7500000.00, 'Fokus AI', 'ai');
-
-        $this->assertEquals('llm', $llmResult['engine']);
-        $this->assertEquals('Paket AI Optimal', $llmResult['packages']['A']['title']);
-        // FAKE999 must be stripped out by anti-hallucination DB filter
-        $codesA = array_column($llmResult['packages']['A']['courses'], 'kode_mk');
-        $this->assertNotContains('FAKE999', $codesA);
-        $this->assertContains($validCode1, $codesA);
-
-        $this->actingAs($user)->get('/student/generator?mode=ai')
+        $generatorUrl = route('student.generator', ['generate' => 1, 'mode' => 'ai', 'focus_preference' => 'Fokus AI']);
+        $response = $this->actingAs($user)->get($generatorUrl)
             ->assertOk()
-            ->assertSeeText('Rekomendasi LLM untuk Nadya')
-            ->assertDontSeeText('Rekomendasi AI tidak tersedia.');
+            ->assertSeeText('Paket AI Optimal')
+            ->assertSeeText('Rekomendasi LLM untuk Nadya');
+
+        $llmResult = $response->viewData('recommendationData');
+        $this->assertSame('llm', $llmResult['engine']);
+        $this->assertSame([$validCode1], array_column($llmResult['packages']['A']['courses'], 'kode_mk'));
 
         config()->set('services.llm.api_key', null);
 
-        $this->get('/student/generator?mode=ai')
+        $this->get($generatorUrl)
             ->assertOk()
-            ->assertSeeText('Rekomendasi AI tidak tersedia. Hasil ini menggunakan aturan kurikulum.')
-            ->assertSeeText('Fokus percepatan kelulusan');
+            ->assertSee(route('student.select-package'))
+            ->assertViewHas('recommendationData', fn (array $data): bool => $data['engine'] === 'rule_engine');
     }
 
     public function test_gpa_simulation(): void
@@ -308,42 +303,6 @@ class KawanKrsFeatureTest extends TestCase
 
         $this->actingAs($superadmin)->get('/superadmin/audit-logs')->assertStatus(200);
         $this->actingAs($superadmin)->getJson('/api/superadmin/audit-logs')->assertStatus(200)->assertJsonStructure(['data']);
-
-        // Mahasiswa API validation + resource check
-        $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
-        $this->actingAs($student)
-            ->get('/student/generator')
-            ->assertStatus(200)
-            ->assertSee('Belum Ada Paket KRS yang Ditampilkan')
-            ->assertDontSee('Bandingkan tiga paket untuk semester');
-
-        $this->actingAs($student)
-            ->get('/student/generator?generate=1&mode=form')
-            ->assertStatus(200)
-            ->assertSee('Bandingkan tiga paket untuk semester');
-
-        $this->actingAs($student)->postJson('/api/student/generate-packages', [
-            'target_semester' => 8,
-            'target_sks' => 99,
-            'budget' => -10,
-        ])->assertStatus(422)->assertJsonValidationErrors(['target_sks', 'budget']);
-
-        $this->actingAs($student)
-            ->get('/student/generator')
-            ->assertStatus(200)
-            ->assertSee('Belum Ada Paket KRS yang Ditampilkan')
-            ->assertDontSee('Bandingkan tiga paket untuk semester');
-
-        $this->actingAs($student)
-            ->get('/student/generator?generate=1&mode=form')
-            ->assertStatus(200)
-            ->assertSee('Bandingkan tiga paket untuk semester');
-
-        $this->actingAs($student)->postJson('/api/student/generate-packages', [
-            'target_semester' => 8,
-            'target_sks' => 20,
-            'budget' => 7500000,
-        ])->assertStatus(200)->assertJsonPath('success', true);
     }
 
     public function test_admin_master_course_and_tuition_rate_crud(): void

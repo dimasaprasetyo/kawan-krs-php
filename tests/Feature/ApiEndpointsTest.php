@@ -34,6 +34,19 @@ class ApiEndpointsTest extends TestCase
             ->assertStatus(200)
             ->assertJsonStructure(['data']);
 
+        $this->postJson('/api/student/generate-packages', [
+            'target_semester' => 8,
+            'target_sks' => 99,
+            'budget' => -10,
+        ])->assertUnprocessable()->assertJsonValidationErrors(['target_sks', 'budget']);
+
+        $this->postJson('/api/student/generate-packages', [
+            'target_semester' => 8,
+            'target_sks' => 20,
+            'budget' => 7500000,
+        ])->assertOk()->assertJsonPath('success', true)
+            ->assertJsonStructure(['data' => ['packages' => ['A', 'B', 'C']]]);
+
         // SimulateGpaRequest validation failure
         $this->actingAs($student)->postJson('/api/student/simulate-gpa', [
             'courses' => [],

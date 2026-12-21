@@ -1368,6 +1368,20 @@ html[data-contrast="high"] .advisor-memo-card {
     margin-bottom: 24px;
 }
 
+.generator-empty {
+    padding: clamp(16px, 3vw, 28px);
+}
+
+.generator-empty h2 {
+    font-size: 1.125rem;
+    color: var(--slate-900);
+}
+
+.generator-empty p {
+    margin-top: 4px;
+    color: var(--slate-600);
+}
+
 .generator-toolbar {
     display: flex;
     justify-content: space-between;
@@ -1639,6 +1653,13 @@ html[data-contrast="high"] .advisor-memo-card {
     position: relative;
     overflow: hidden;
     box-shadow: 0 22px 46px -20px rgba(26, 5, 9, 0.42);
+}
+
+.ai-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 16px 24px;
+    overflow-wrap: anywhere;
 }
 
 .ai-insight-showcase::before {
