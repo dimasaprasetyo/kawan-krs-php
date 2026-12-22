@@ -23,7 +23,7 @@
 
     <!-- FILTER & SEARCH BAR -->
     <div class="card" style="padding: 16px 20px; margin-bottom: 20px;">
-        <form method="GET" action="{{ route('admin.biaya-semester') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <form method="GET" action="{{ route('admin.tuition-rates') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
             <div style="position: relative; flex: 1; min-width: 250px;">
                 <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 12px; color: var(--slate-400);"></i>
                 <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari semester, kode tarif, atau tahun ajaran" value="{{ $search }}">
@@ -44,7 +44,7 @@
                 <option value="2022/2023" {{ $tahunFilter === '2022/2023' ? 'selected' : '' }}>2022/2023</option>
             </select>
 
-            <a href="{{ route('admin.biaya-semester') }}" class="btn btn-outline" title="Hapus filter">
+            <a href="{{ route('admin.tuition-rates') }}" class="btn btn-outline" title="Hapus filter">
                 <i class="fa-solid fa-arrows-rotate"></i>
             </a>
 
@@ -110,7 +110,7 @@
                                         <i class="fa-regular fa-pen-to-square"></i>
                                         <span>Ubah tarif</span>
                                     </button>
-                                    <form action="{{ route('admin.biaya-semester.destroy', $t->id) }}" method="POST" data-confirm-title="Hapus tarif?" data-confirm="Tarif {{ $t->kode_tarif }} akan dihapus dari daftar biaya semester." data-confirm-ok="Hapus tarif">
+                                    <form action="{{ route('admin.tuition-rates.destroy', $t->id) }}" method="POST" data-confirm-title="Hapus tarif?" data-confirm="Tarif {{ $t->kode_tarif }} akan dihapus dari daftar biaya semester." data-confirm-ok="Hapus tarif">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="action-dropdown-item danger">
@@ -151,7 +151,7 @@
             <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Tambah tarif</h3>
             <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalAddTarif')" aria-label="Tutup">&times;</button>
         </div>
-        <form action="{{ route('admin.biaya-semester.store') }}" method="POST">
+        <form action="{{ route('admin.tuition-rates.store') }}" method="POST">
             @csrf
             <div class="modal-body">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
@@ -278,7 +278,7 @@
     }
     function openEditTarif(btn) {
         const t = JSON.parse(btn.dataset.rate || '{}');
-        document.getElementById('formEditTarif').action = "{{ url('/admin/biaya-semester') }}/" + t.id;
+        document.getElementById('formEditTarif').action = "{{ url('/admin/tuition-rates') }}/" + t.id;
         document.getElementById('edit_trf_code').value = t.code || '';
         document.getElementById('edit_trf_cohort').value = t.cohort || '';
         document.getElementById('edit_trf_scheme').value = t.scheme_name || '';

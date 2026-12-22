@@ -168,24 +168,24 @@ API menggunakan autentikasi dan pembatasan akses berdasarkan role pengguna.
 
 | Method | Endpoint | Keterangan |
 |---|---|---|
-| GET | `/api/mahasiswa/study-plans` | Melihat data rencana studi |
-| GET | `/api/mahasiswa/grade-histories` | Melihat riwayat nilai |
-| POST | `/api/mahasiswa/generate-paket` | Menghasilkan paket mata kuliah |
-| POST | `/api/mahasiswa/simulasi-ipk` | Melakukan simulasi IPK |
+| GET | `/api/student/study-plans` | Melihat data rencana studi |
+| GET | `/api/student/grade-histories` | Melihat riwayat nilai |
+| POST | `/api/student/generate-packages` | Menghasilkan paket mata kuliah |
+| POST | `/api/student/simulate-gpa` | Melakukan simulasi IPK |
 
 ### Dosen Pembimbing Akademik
 
 | Method | Endpoint | Keterangan |
 |---|---|---|
-| GET | `/api/dosen/mahasiswa/{studentId}/catatan` | Melihat catatan bimbingan mahasiswa |
+| GET | `/api/advisor/students/{studentId}/notes` | Melihat catatan bimbingan mahasiswa |
 
 ### Admin Akademik
 
 | Method | Endpoint | Keterangan |
 |---|---|---|
 | GET | `/api/admin/dashboard` | Mengambil data dashboard |
-| GET | `/api/admin/mata-kuliah` | Mengambil data mata kuliah |
-| GET | `/api/admin/biaya-semester` | Mengambil data biaya semester |
+| GET | `/api/admin/courses` | Mengambil data mata kuliah |
+| GET | `/api/admin/tuition-rates` | Mengambil data biaya semester |
 | GET | `/api/admin/users` | Mengambil data pengguna |
 
 ### Super Admin

@@ -20,7 +20,7 @@ Audit ini menggabungkan 4 pendekatan skill yang terinstal di workspace:
    - **Perbaikan**: Ganti `where('kode_mk', ...)` menjadi `where('code', ...)` dan tambahkan penjagaan `$budget > 0 ? ... : 0`.
    - **Dampak jika dilewati**: Mahasiswa baru atau input budget `0` langsung mengalami error 500.
 
-2. **IDOR / Bypass Otorisasi Antar Dosen PA** (`app/Http/Controllers/DosenController.php:L80`, `app/Http/Controllers/Transaction/AdvisingNoteController.php:L22`, `app/Http/Controllers/Transaction/StudyPlanController.php:L111`)
+2. **IDOR / Bypass Otorisasi Antar Dosen PA** (`app/Http/Controllers/AdvisorController.php`, `app/Http/Controllers/Transaction/AdvisingNoteController.php`, `app/Http/Controllers/Transaction/StudyPlanController.php`)
    - **Apa ini**: Endpoint detail mahasiswa, simpan catatan bimbingan, dan persetujuan/revisi KRS oleh Dosen PA.
    - **Masalah**: Hanya memeriksa role `dosen`, tidak memeriksa apakah mahasiswa tersebut benar-benar anak wali dari dosen yang sedang login (`studentProfile->advisor_id === $advisor->id`). Dosen A bisa menyetujui atau mengubah status KRS anak wali Dosen B cukup dengan mengganti `{id}` di URL.
    - **Perbaikan**: Wajibkan validasi `advisor_id === Auth::id()` (abort `403` jika bukan anak walinya).
@@ -42,12 +42,12 @@ Audit ini menggabungkan 4 pendekatan skill yang terinstal di workspace:
 
 ### SHOULD FIX (Kualitas Kode, Dead Code & UI/UX)
 
-5. **Dead Code ~480 Baris di 4 Controller Lama** (`AdminController.php`, `MahasiswaController.php`, `DosenController.php`, `SuperAdminController.php`)
+5. **Dead Code ~480 Baris di 4 Controller Lama** (`AdminController.php`, `StudentController.php` dulu `MahasiswaController.php`, `AdvisorController.php` dulu `DosenController.php`, `SuperAdminController.php`)
    - **Apa ini**: Method-method lama (`mataKuliah`, `biayaSemester`, `storeNilaiMandiri`, `generator`, `pilihPaket`, `finalisasiDraf`, `storeCatatan`, `auditLogs`) yang sudah dipindahkan ke Controller modular (`Master\*`, `Transaction\*`, `System\*`).
    - **Masalah**: Tidak lagi dipanggil oleh `routes/web.php`, tetapi tetap membingungkan saat pemeliharaan kode.
    - **Perbaikan**: Hapus seluruh method dead code tersebut agar controller tetap tipis (*thin controller*).
 
-6. **Tampilan `mahasiswa/generator.blade.php` Masih Mengandung Kesan "AI" & Nilai Hardcoded** (`resources/views/mahasiswa/generator.blade.php:L8-65, L108-143`)
+6. **Tampilan `student/generator.blade.php` Masih Mengandung Kesan "AI" & Nilai Hardcoded** (`resources/views/student/generator.blade.php`)
    - **Apa ini**: Halaman Generator Paket KRS Mahasiswa.
    - **Masalah**: Masih menampilkan label `"PERENCANAAN STUDI CERDAS BERBASIS AI"`, tombol dummy non-fungsional `"Mode 2: Deskripsi & Cerita Minat (AI)"`, teks kecil `9px–11px` abu-abu pucat (`--slate-400`), serta angka hardcoded `"86.1% Kurikulum"` dan `"Rp 375.000 / SKS"` yang tidak dinamis mengikuti data mahasiswa.
    - **Perbaikan**: Sederhanakan sesuai pedoman `ui-ux-pro-max` & arahan dosen (hapus tombol dummy & gimmick AI, pakai tipografi `rem` kontras tinggi, tampilkan persentase SKS & tarif SKS dinamis).
@@ -72,7 +72,7 @@ Audit ini menggabungkan 4 pendekatan skill yang terinstal di workspace:
 ## Verdict & Status Tindak Lanjut
 **SELESAI — Seluruh 9 temuan (4 Must Fix, 4 Should Fix, 1 Nice to Have) telah diperbaiki dan diverifikasi dengan PHPUnit & Laravel Pint:**
 - [x] **#1** Fallback query `code` & proteksi `budget <= 0` pada `RecommendationService`.
-- [x] **#2** Proteksi IDOR `advisor_id === Auth::id()` pada `DosenController`, `AdvisingNoteController`, dan `StudyPlanController`.
+- [x] **#2** Proteksi IDOR `advisor_id === Auth::id()` pada `AdvisorController`, `AdvisingNoteController`, dan `StudyPlanController`.
 - [x] **#3 & #9** Proteksi eskalasi role SuperAdmin & larangan hapus diri sendiri di `AdminController` + `StoreUserRequest`.
 - [x] **#4** Rate limiting `throttle:6,1` (`POST /login`) dan `throttle:5,1` (`POST /register`).
 - [x] **#5** Pembersihan ~480 baris dead code di 4 controller lama.

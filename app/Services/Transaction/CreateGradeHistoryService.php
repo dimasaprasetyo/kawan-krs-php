@@ -17,7 +17,7 @@ class CreateGradeHistoryService extends DefaultService implements ServiceInterfa
 
         /** @var User $student */
         $student = User::findOrFail($dto['user_id']);
-        app(AcademicService::class)->updateAkademikStat($student);
+        app(AcademicService::class)->updateAcademicStats($student);
 
         AuditLogService::log(
             'Tambah Nilai Mandiri',

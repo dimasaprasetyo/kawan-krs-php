@@ -21,7 +21,7 @@
         <div class="flagship-hero-inner">
             <div>
                 <div style="margin-bottom: 16px;">
-                    <a href="{{ route('dosen.dashboard') }}" class="btn-hero-ghost" style="padding: 8px 14px; font-size: 0.85rem;">
+                    <a href="{{ route('advisor.dashboard') }}" class="btn-hero-ghost" style="padding: 8px 14px; font-size: 0.85rem;">
                         <i class="fa-solid fa-arrow-left"></i> Kembali ke daftar mahasiswa
                     </a>
                 </div>
@@ -129,7 +129,7 @@
                         <p style="font-size: 0.88rem; color: var(--slate-600); margin-bottom: 18px;">
                             Setujui KRS atau minta revisi. Tambahkan catatan untuk menjelaskan keputusan jika perlu.
                         </p>
-                        <form action="{{ route('dosen.rencana-studi.approve', $rencanaAktif->id) }}" method="POST">
+                        <form action="{{ route('advisor.study-plans.approve', $rencanaAktif->id) }}" method="POST">
                             @csrf
                             <div class="form-group">
                                 <label class="form-label" style="font-size: 0.94rem;">Catatan tinjauan KRS (opsional)</label>
@@ -222,7 +222,7 @@
                     <h2 style="font-size: 1.15rem; font-weight: 800; color: var(--slate-900); margin-bottom: 16px;">
                         Tambah catatan bimbingan
                     </h2>
-                    <form action="{{ route('dosen.catatan.store', $mahasiswa->id) }}" method="POST">
+                    <form action="{{ route('advisor.notes.store', $mahasiswa->id) }}" method="POST">
                         @csrf
                         <div class="form-group">
                             <label class="form-label">Topik bimbingan</label>

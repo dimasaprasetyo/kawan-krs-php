@@ -10,7 +10,7 @@ use App\Services\AcademicService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
-class MahasiswaController extends Controller
+class StudentController extends Controller
 {
     public function __construct(
         protected AcademicService $academicService
@@ -21,10 +21,10 @@ class MahasiswaController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        $this->academicService->updateAkademikStat($user);
+        $this->academicService->updateAcademicStats($user);
         $user->refresh();
 
-        $transkripGrouped = $this->academicService->getTranskripGrouped($user);
+        $transkripGrouped = $this->academicService->getGroupedTranscript($user);
         $masterMataKuliah = Course::where('status', '!=', 'Nonaktif')->orderBy('name')->get();
 
         $catatanTerbaru = AdvisingNote::with('advisor')
@@ -37,7 +37,7 @@ class MahasiswaController extends Controller
             ->orderByDesc('target_semester')
             ->first();
 
-        return view('mahasiswa.dashboard', compact(
+        return view('student.dashboard', compact(
             'user',
             'transkripGrouped',
             'masterMataKuliah',

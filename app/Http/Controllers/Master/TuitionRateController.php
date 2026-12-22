@@ -48,7 +48,7 @@ class TuitionRateController extends Controller
         $tarifList = $result['data'];
         $totalTarif = TuitionRate::count();
 
-        return view('admin.biaya_semester', compact(
+        return view('admin.tuition_rates', compact(
             'admin',
             'tarifList',
             'totalTarif',

@@ -16,7 +16,7 @@ class RemoveGradeHistoryService extends DefaultService implements ServiceInterfa
 
         /** @var User $student */
         $student = User::findOrFail($dto['user_id']);
-        app(AcademicService::class)->updateAkademikStat($student);
+        app(AcademicService::class)->updateAcademicStats($student);
 
         $this->results['data'] = $deleteResult['data'];
         $this->results['message'] = 'Nilai sudah dihapus dari riwayat dan statistik studi sudah diperbarui.';

@@ -23,7 +23,7 @@
 
     <!-- FILTER & SEARCH BAR -->
     <div class="card" style="padding: 16px 20px; margin-bottom: 20px;">
-        <form method="GET" action="{{ route('admin.mata-kuliah') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <form method="GET" action="{{ route('admin.courses') }}" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
             <div style="position: relative; flex: 1; min-width: 250px;">
                 <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 12px; color: var(--slate-400);"></i>
                 <input type="text" name="search" class="form-control" style="padding-left: 40px;" placeholder="Cari nama, kode, atau deskripsi mata kuliah" value="{{ $search }}">
@@ -45,7 +45,7 @@
             <button type="button" class="btn btn-outline" onclick="window.print()">
                 <i class="fa-solid fa-download"></i> Cetak daftar
             </button>
-            <a href="{{ route('admin.mata-kuliah') }}" class="btn btn-outline" title="Hapus filter">
+            <a href="{{ route('admin.courses') }}" class="btn btn-outline" title="Hapus filter">
                 <i class="fa-solid fa-arrows-rotate"></i>
             </a>
         </form>
@@ -102,7 +102,7 @@
                                         <i class="fa-regular fa-pen-to-square"></i>
                                         <span>Ubah mata kuliah</span>
                                     </button>
-                                    <form action="{{ route('admin.mata-kuliah.destroy', $mk->id) }}" method="POST" data-confirm-title="Hapus mata kuliah?" data-confirm="Mata kuliah {{ $mk->kode_mk }} akan dihapus dari daftar mata kuliah." data-confirm-ok="Hapus mata kuliah">
+                                    <form action="{{ route('admin.courses.destroy', $mk->id) }}" method="POST" data-confirm-title="Hapus mata kuliah?" data-confirm="Mata kuliah {{ $mk->kode_mk }} akan dihapus dari daftar mata kuliah." data-confirm-ok="Hapus mata kuliah">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="action-dropdown-item danger">
@@ -143,7 +143,7 @@
             <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-900);">Tambah mata kuliah</h3>
             <button type="button" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--slate-400);" onclick="closeModal('modalAddMk')" aria-label="Tutup">&times;</button>
         </div>
-        <form action="{{ route('admin.mata-kuliah.store') }}" method="POST">
+        <form action="{{ route('admin.courses.store') }}" method="POST">
             @csrf
             <div class="modal-body">
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
@@ -290,7 +290,7 @@
     }
     function openEditMk(btn) {
         const mk = JSON.parse(btn.dataset.course || '{}');
-        document.getElementById('formEditMk').action = "{{ url('/admin/mata-kuliah') }}/" + mk.id;
+        document.getElementById('formEditMk').action = "{{ url('/admin/courses') }}/" + mk.id;
         document.getElementById('edit_mk_code').value = mk.code || '';
         document.getElementById('edit_mk_credits').value = mk.credits || 3;
         document.getElementById('edit_mk_name').value = mk.name || '';

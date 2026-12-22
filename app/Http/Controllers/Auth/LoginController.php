@@ -62,8 +62,8 @@ class LoginController extends Controller
     private function redirectBasedOnRole(User $user): RedirectResponse
     {
         return match ($user->role) {
-            Role::CODE_MAHASISWA => redirect()->route('mahasiswa.dashboard'),
-            Role::CODE_DOSEN => redirect()->route('dosen.dashboard'),
+            Role::CODE_MAHASISWA => redirect()->route('student.dashboard'),
+            Role::CODE_DOSEN => redirect()->route('advisor.dashboard'),
             Role::CODE_ADMIN => redirect()->route('admin.dashboard'),
             Role::CODE_SUPERADMIN => redirect()->route('superadmin.dashboard'),
             default => redirect()->route('login'),

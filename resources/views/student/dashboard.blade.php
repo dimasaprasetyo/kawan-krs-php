@@ -115,7 +115,7 @@
                     @if($rencanaAktif)
                         Semester {{ $rencanaAktif->target_semester }} • {{ $rencanaAktif->total_sks }} SKS
                     @else
-                        <a href="{{ route('mahasiswa.generator') }}" style="color: var(--maroon-800); font-weight: 700;">Susun KRS &rarr;</a>
+                        <a href="{{ route('student.generator') }}" style="color: var(--maroon-800); font-weight: 700;">Susun KRS &rarr;</a>
                     @endif
                 </div>
             </div>
@@ -185,11 +185,11 @@
                             </div>
 
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <a href="{{ route('mahasiswa.generator') }}" class="btn-hero-ghost" style="flex: 1; justify-content: center;">
+                                <a href="{{ route('student.generator') }}" class="btn-hero-ghost" style="flex: 1; justify-content: center;">
                                     Ubah paket
                                 </a>
                                 @if($rencanaAktif->status === 'DRAFT' || $rencanaAktif->status === 'REVISION')
-                                    <form action="{{ route('mahasiswa.finalisasi') }}" method="POST" style="flex: 1;">
+                                    <form action="{{ route('student.finalize') }}" method="POST" style="flex: 1;">
                                         @csrf
                                         <input type="hidden" name="target_semester" value="{{ $rencanaAktif->target_semester }}">
                                         <button type="submit" class="btn-hero-white" style="width: 100%; justify-content: center;">
@@ -206,7 +206,7 @@
                                 Bandingkan tiga paket KRS berdasarkan prasyarat mata kuliah dan anggaran Anda.
                             </p>
                             <div style="margin-top: 24px;">
-                                <a href="{{ route('mahasiswa.generator') }}" class="btn-hero-white" style="width: 100%; justify-content: center; padding: 13px;">
+                                <a href="{{ route('student.generator') }}" class="btn-hero-white" style="width: 100%; justify-content: center; padding: 13px;">
                                     Susun KRS <i class="fa-solid fa-arrow-right"></i>
                                 </a>
                             </div>
@@ -276,7 +276,7 @@
                                                             <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
                                                         </button>
                                                         <div class="action-dropdown-menu">
-                                                            <form action="{{ route('mahasiswa.nilai.destroy', $item['id']) }}" method="POST" data-confirm-title="Hapus nilai?" data-confirm="Nilai {{ $item['kode_mk'] }} akan dihapus dari riwayat nilai dan tidak lagi dihitung dalam statistik studi." data-confirm-ok="Hapus nilai">
+                                                            <form action="{{ route('student.grades.destroy', $item['id']) }}" method="POST" data-confirm-title="Hapus nilai?" data-confirm="Nilai {{ $item['kode_mk'] }} akan dihapus dari riwayat nilai dan tidak lagi dihitung dalam statistik studi." data-confirm-ok="Hapus nilai">
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="submit" class="action-dropdown-item danger">
@@ -339,7 +339,7 @@
             <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--slate-900);">Tambah nilai mandiri</h3>
             <button type="button" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--slate-600);" onclick="closeModal('modalAddNilai')" aria-label="Tutup">&times;</button>
         </div>
-        <form action="{{ route('mahasiswa.nilai.store') }}" method="POST">
+        <form action="{{ route('student.grades.store') }}" method="POST">
             @csrf
             <div class="modal-body">
                 <div class="form-group">

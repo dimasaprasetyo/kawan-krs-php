@@ -39,6 +39,6 @@ class RegisterController extends Controller
             ])->withInput();
         }
 
-        return redirect()->route('mahasiswa.dashboard')->with('success', $result['message']);
+        return redirect()->route('student.dashboard')->with('success', $result['message']);
     }
 }
