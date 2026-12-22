@@ -64,11 +64,10 @@ class WorkflowCoverageTest extends TestCase
         $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
         $dosen = User::where('email', 'wisnu.jatmiko@kawankrs.ac.id')->firstOrFail();
 
-        $this->actingAs($student)->post('/student/select-package', [
-            'target_semester' => 8,
+        $generation = $this->actingAs($student)->get(route('student.generator', ['generate' => 1]))->assertOk();
+        $this->post(route('student.select-package'), [
+            'recommendation_id' => $generation->viewData('recommendationId'),
             'paket_code' => 'A',
-            'target_sks' => 20,
-            'budget' => 7500000,
         ])->assertRedirect('/student/dashboard');
 
         $studyPlan = StudyPlan::where('user_id', $student->id)

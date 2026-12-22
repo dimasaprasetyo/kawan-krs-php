@@ -188,10 +188,8 @@
 
                     <form action="{{ route('student.select-package') }}" method="POST">
                         @csrf
-                        <input type="hidden" name="target_semester" value="{{ $targetSemester }}">
+                        <input type="hidden" name="recommendation_id" value="{{ $recommendationId }}">
                         <input type="hidden" name="paket_code" value="{{ $codeKey }}">
-                        <input type="hidden" name="target_sks" value="{{ $pkt['total_sks'] }}">
-                        <input type="hidden" name="budget" value="{{ $budget }}">
                         <button type="submit" class="btn {{ $isFeatured ? 'btn-primary' : 'btn-outline' }}">
                             Simpan paket {{ $codeKey }} sebagai draf
                         </button>

@@ -383,11 +383,10 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertNotNull($dosen);
 
         // 1. Mahasiswa selects Package A for Semester 8
-        $this->actingAs($student)->post('/student/select-package', [
-            'target_semester' => 8,
+        $generation = $this->actingAs($student)->get(route('student.generator', ['generate' => 1]))->assertOk();
+        $this->post(route('student.select-package'), [
+            'recommendation_id' => $generation->viewData('recommendationId'),
             'paket_code' => 'A',
-            'target_sks' => 20,
-            'budget' => 7500000,
         ])->assertRedirect('/student/dashboard');
 
         $studyPlan = StudyPlan::where('user_id', $student->id)
