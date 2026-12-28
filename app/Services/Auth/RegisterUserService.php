@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Auth;
 
 class RegisterUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $studentRole = Role::where('code', Role::CODE_MAHASISWA)->firstOrFail();
         $defaultFaculty = Faculty::where('code', 'FTI')->first() ?? Faculty::first();
@@ -73,7 +73,7 @@ class RegisterUserService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Akun mahasiswa Anda sudah dibuat.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'full_name' => ['required', 'string', 'max:255'],

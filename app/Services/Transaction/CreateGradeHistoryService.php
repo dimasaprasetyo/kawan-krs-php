@@ -11,7 +11,7 @@ use App\Services\Transaction\GradeHistory\StoreGradeHistoryService;
 
 class CreateGradeHistoryService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $storeResult = app(StoreGradeHistoryService::class)->execute($dto, true);
 

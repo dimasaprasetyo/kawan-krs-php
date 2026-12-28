@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class UpdateUserDetailService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = isset($dto['id'])
             ? UserDetail::findOrFail($dto['id'])
@@ -28,7 +28,7 @@ class UpdateUserDetailService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'User detail successfully updated';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         $detailId = $dto['id'] ?? UserDetail::where('user_id', $dto['user_id'] ?? 0)->value('id');
 

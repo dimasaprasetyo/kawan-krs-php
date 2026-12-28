@@ -11,7 +11,7 @@ use App\Services\ServiceInterface;
 
 class RemoveCourseService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         app(RemoveCoursePrerequisiteService::class)->execute(['course_id' => $dto['id']], true);
         $deleteResult = app(DeleteCourseService::class)->execute(['id' => $dto['id']], true);

@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class GetCourseService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $query = Course::query()
             ->with(['major', 'prerequisites'])

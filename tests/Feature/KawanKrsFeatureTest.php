@@ -492,4 +492,15 @@ class KawanKrsFeatureTest extends TestCase
         $this->assertArrayHasKey('packages', $result);
         $this->assertNotEmpty($result['packages']['A']['courses']);
     }
+
+    public function test_generator_displays_budget_exceeded_warning_when_budget_is_insufficient(): void
+    {
+        $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
+
+        $response = $this->actingAs($student)->get('/student/generator?generate=1&mode=form&target_semester=8&target_sks=20&budget=1000000');
+
+        $response->assertStatus(200);
+        $response->assertSee('Estimasi biaya seluruh paket melebihi batas anggaran Anda');
+        $response->assertSee('Melebihi batas anggaran');
+    }
 }

@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class GetTuitionRateService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $query = TuitionRate::query()
             ->with('major')

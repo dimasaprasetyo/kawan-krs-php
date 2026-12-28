@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class UpdateTuitionRateService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = TuitionRate::findOrFail($dto['id']);
 
@@ -41,7 +41,7 @@ class UpdateTuitionRateService extends DefaultService implements ServiceInterfac
         $this->results['message'] = "Tarif {$model->code} berhasil diperbarui.";
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:mst_tuition_rates,id'],

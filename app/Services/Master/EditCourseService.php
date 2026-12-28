@@ -12,7 +12,7 @@ use App\Services\ServiceInterface;
 
 class EditCourseService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $updateResult = app(UpdateCourseService::class)->execute($dto, true);
 

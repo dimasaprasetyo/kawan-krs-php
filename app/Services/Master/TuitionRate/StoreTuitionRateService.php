@@ -10,7 +10,7 @@ use App\Services\ServiceInterface;
 
 class StoreTuitionRateService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $defaultMajor = Major::where('code', 'IF-PJJ')->first() ?? Major::first();
 
@@ -33,7 +33,7 @@ class StoreTuitionRateService extends DefaultService implements ServiceInterface
         $this->results['message'] = "Tarif {$model->code} berhasil ditambahkan.";
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'major_id' => ['nullable', 'integer', 'exists:mst_majors,id'],

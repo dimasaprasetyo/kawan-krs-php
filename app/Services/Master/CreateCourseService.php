@@ -11,7 +11,7 @@ use App\Services\ServiceInterface;
 
 class CreateCourseService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $storeResult = app(StoreCourseService::class)->execute($dto, true);
 

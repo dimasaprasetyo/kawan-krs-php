@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 
 class StoreUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $dto = $this->prepare($dto);
 
@@ -36,7 +36,7 @@ class StoreUserService extends DefaultService implements ServiceInterface
         return $dto;
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'email' => ['required', 'string', 'email', 'max:255', new UniqueData(new User)],

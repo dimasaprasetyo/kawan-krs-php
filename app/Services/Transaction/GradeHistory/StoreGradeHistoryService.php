@@ -20,7 +20,7 @@ class StoreGradeHistoryService extends DefaultService implements ServiceInterfac
         'E' => 0.00,
     ];
 
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $gradeLetter = strtoupper($dto['grade_letter']);
         $gradePoint = $dto['grade_point'] ?? (self::GRADE_POINTS[$gradeLetter] ?? 3.00);
@@ -62,7 +62,7 @@ class StoreGradeHistoryService extends DefaultService implements ServiceInterfac
         $this->results['message'] = 'Riwayat nilai berhasil disimpan.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'user_id' => ['required', 'integer', 'exists:auth_users,id'],

@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Hash;
 
 class DoLoginService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $user = User::where('email', $dto['email'])->first();
 
@@ -49,7 +49,7 @@ class DoLoginService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Anda sudah masuk.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'email' => ['required', 'string', 'email'],

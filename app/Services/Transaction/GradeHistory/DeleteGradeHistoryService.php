@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class DeleteGradeHistoryService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $query = GradeHistory::where('id', $dto['id']);
         if (! empty($dto['user_id'])) {
@@ -25,7 +25,7 @@ class DeleteGradeHistoryService extends DefaultService implements ServiceInterfa
         $this->results['message'] = 'Riwayat nilai berhasil dihapus.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:trx_grade_histories,id'],

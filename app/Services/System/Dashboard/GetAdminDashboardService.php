@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
 
 class GetAdminDashboardService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $currentYear = (int) date('Y');
         $year = ! empty($dto['year']) ? (int) $dto['year'] : $currentYear;

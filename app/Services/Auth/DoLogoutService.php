@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class DoLogoutService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $user = Auth::user();
 

@@ -10,7 +10,7 @@ use App\Services\ServiceInterface;
 
 class RemoveTuitionRateService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $deleteResult = app(DeleteTuitionRateService::class)->execute(['id' => $dto['id']], true);
 

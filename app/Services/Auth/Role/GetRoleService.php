@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class GetRoleService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $query = Role::query();
 

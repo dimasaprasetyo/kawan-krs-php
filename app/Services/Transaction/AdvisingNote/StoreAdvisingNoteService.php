@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class StoreAdvisingNoteService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = new AdvisingNote;
         $model->advisor_id = $dto['advisor_id'];
@@ -27,7 +27,7 @@ class StoreAdvisingNoteService extends DefaultService implements ServiceInterfac
         $this->results['message'] = 'Catatan bimbingan berhasil disimpan.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'advisor_id' => ['required', 'integer', 'exists:auth_users,id'],
