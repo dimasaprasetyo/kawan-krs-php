@@ -6,7 +6,6 @@ use App\Models\Auth\User;
 use App\Models\Transaction\StudyPlan;
 use App\Services\AuditLogService;
 use App\Services\DefaultService;
-use App\Services\RecommendationService;
 use App\Services\ServiceInterface;
 use App\Services\Transaction\StudyPlan\StoreStudyPlanService;
 use App\Services\Transaction\StudyPlanItem\AddStudyPlanItemService;
@@ -19,22 +18,7 @@ class SelectStudyPlanService extends DefaultService implements ServiceInterface
         /** @var User $student */
         $student = User::findOrFail($dto['user_id']);
 
-        $recommendationData = app(RecommendationService::class)->generatePackages(
-            mahasiswa: $student,
-            targetSemester: (int) $dto['target_semester'],
-            targetSks: (int) $dto['target_credits'],
-            budget: (float) $dto['budget_amount']
-        );
-
-        $packageKey = strtoupper(substr((string) $dto['package_code'], -1));
-        $selectedPackage = $recommendationData['packages'][$packageKey] ?? null;
-
-        if (! $selectedPackage) {
-            $this->results['response_code'] = 404;
-            $this->results['message'] = 'Paket tidak ditemukan. Buat ulang rekomendasi, lalu pilih paket.';
-
-            return;
-        }
+        $selectedPackage = $dto['package'];
 
         $planResult = app(StoreStudyPlanService::class)->execute([
             'user_id' => $student->id,
