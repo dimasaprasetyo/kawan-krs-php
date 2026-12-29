@@ -9,9 +9,13 @@
                 Kelola pengguna
             </h1>
             <p style="font-size: 0.92rem; color: var(--slate-600); margin-top: 4px;">
-                Lihat akun dan peran pengguna. Hapus akun yang tidak lagi diperlukan.
+                Lihat, tambah, atau hapus akun pengguna.
             </p>
         </div>
+
+        <button type="button" class="btn btn-primary" onclick="openModal('modalAddUser')">
+            <i class="fa-solid fa-plus"></i> Tambah pengguna
+        </button>
     </div>
 
     <!-- FILTER & SEARCH BAR -->
@@ -154,6 +158,8 @@
         </div>
     </div>
 </div>
+
+@include('partials.add_user_modal')
 
 @push('scripts')
 <script>
