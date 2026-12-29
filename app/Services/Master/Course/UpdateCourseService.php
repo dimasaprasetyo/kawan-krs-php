@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class UpdateCourseService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = Course::findOrFail($dto['id']);
 
@@ -43,7 +43,7 @@ class UpdateCourseService extends DefaultService implements ServiceInterface
         $this->results['message'] = "Mata kuliah {$model->code} berhasil diperbarui.";
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:mst_courses,id'],

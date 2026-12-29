@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class AddStudyPlanItemService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $item = StudyPlanItem::updateOrCreate(
             [
@@ -26,7 +26,7 @@ class AddStudyPlanItemService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Item mata kuliah berhasil ditambahkan ke rencana studi.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'study_plan_id' => ['required', 'integer', 'exists:trx_study_plans,id'],

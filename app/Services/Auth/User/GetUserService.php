@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class GetUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $query = User::query()->with(['userDetail.role', 'userDetail.faculty', 'userDetail.major', 'studentProfile.advisor']);
 

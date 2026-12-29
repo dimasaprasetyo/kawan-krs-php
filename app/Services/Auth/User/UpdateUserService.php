@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Hash;
 
 class UpdateUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = User::findOrFail($dto['id']);
 
@@ -34,7 +34,7 @@ class UpdateUserService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'User successfully updated';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:auth_users,id'],

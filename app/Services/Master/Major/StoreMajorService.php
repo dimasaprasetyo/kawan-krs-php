@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class StoreMajorService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = new Major;
         $model->faculty_id = $dto['faculty_id'];
@@ -27,7 +27,7 @@ class StoreMajorService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Major successfully stored';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'faculty_id' => ['required', 'integer', 'exists:mst_faculties,id'],

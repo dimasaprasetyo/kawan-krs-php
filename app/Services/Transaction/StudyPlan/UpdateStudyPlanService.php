@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class UpdateStudyPlanService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = StudyPlan::findOrFail($dto['id']);
 
@@ -38,7 +38,7 @@ class UpdateStudyPlanService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Rencana studi berhasil diperbarui.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:trx_study_plans,id'],

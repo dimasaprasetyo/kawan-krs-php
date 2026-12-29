@@ -10,7 +10,7 @@ use App\Services\ServiceInterface;
 
 class RemoveUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         app(DeleteStudentProfileService::class)->execute(['user_id' => $dto['id']], true);
         app(DeleteUserDetailService::class)->execute(['user_id' => $dto['id']], true);
@@ -20,7 +20,7 @@ class RemoveUserService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Pengguna berhasil dihapus.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:auth_users,id'],

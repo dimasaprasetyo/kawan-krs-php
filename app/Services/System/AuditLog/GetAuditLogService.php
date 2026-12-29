@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class GetAuditLogService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $query = AuditLog::query()->orderByDesc('created_at');
 

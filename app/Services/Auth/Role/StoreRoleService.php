@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class StoreRoleService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = new Role;
         $model->name = $dto['name'];
@@ -24,7 +24,7 @@ class StoreRoleService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Role successfully stored';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'name' => ['required', 'string', 'max:255', new UniqueData(new Role)],

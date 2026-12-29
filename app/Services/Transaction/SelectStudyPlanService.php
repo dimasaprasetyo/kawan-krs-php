@@ -13,7 +13,7 @@ use App\Services\Transaction\StudyPlanItem\RemoveStudyPlanItemService;
 
 class SelectStudyPlanService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         /** @var User $student */
         $student = User::findOrFail($dto['user_id']);

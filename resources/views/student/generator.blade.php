@@ -116,6 +116,20 @@
 
         @if(!empty($hasGenerated) && !empty($recommendationData))
         <!-- STEP 2: FLAGSHIP TIER SHOWCASE HEADER -->
+        @php
+            $allExceedBudget = collect($recommendationData['packages'])->every(fn ($p) => ! ($p['is_within_budget'] ?? true));
+        @endphp
+
+        @if($allExceedBudget)
+            <div role="alert" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; margin-bottom: 18px; border-radius: 14px; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; font-size: 0.9rem; line-height: 1.5;">
+                <i class="fa-solid fa-triangle-exclamation" style="margin-top: 3px; flex-shrink: 0;"></i>
+                <div>
+                    <strong>Estimasi biaya seluruh paket melebihi batas anggaran Anda (Rp {{ number_format((float) $budget, 0, ',', '.') }}).</strong>
+                    Pertimbangkan menambah batas anggaran atau mengurangi target SKS sebelum menyimpan paket sebagai draf.
+                </div>
+            </div>
+        @endif
+
         <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
             <div>
                 <span style="font-size: 0.78rem; font-weight: 800; color: var(--maroon-800); text-transform: uppercase; letter-spacing: 0.06em;">
@@ -167,6 +181,16 @@
                             <dd>{{ $pkt['proyeksi_lulus'] }}</dd>
                         </div>
                     </dl>
+
+                    @if(!($pkt['is_within_budget'] ?? true))
+                        @php
+                            $budgetDiff = max(0, (float) $pkt['total_biaya'] - (float) $budget);
+                        @endphp
+                        <div style="display: flex; align-items: center; gap: 8px; padding: 9px 12px; margin-bottom: 18px; border-radius: 10px; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; font-size: 0.8rem; font-weight: 600;">
+                            <i class="fa-solid fa-circle-exclamation" style="flex-shrink: 0;"></i>
+                            <span>Melebihi batas anggaran sebesar Rp {{ number_format($budgetDiff, 0, ',', '.') }}</span>
+                        </div>
+                    @endif
 
                     <div>
                         <div class="pkg-course-heading">

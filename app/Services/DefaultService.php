@@ -17,19 +17,19 @@ abstract class DefaultService implements ServiceInterface
 
     protected array $results = [];
 
-    abstract protected function process($data);
+    abstract protected function process(array $dto): void;
 
-    public function rules($data): array
+    public function rules(array $data): array
     {
         return [];
     }
 
-    public function messages($data): array
+    public function messages(array $data): array
     {
         return [];
     }
 
-    public function execute($inputData, $subService = false)
+    public function execute(array $inputData, bool $subService = false): array
     {
         $this->results = [
             'response_code' => 200,

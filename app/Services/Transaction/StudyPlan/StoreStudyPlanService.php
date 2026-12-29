@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class StoreStudyPlanService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $existing = StudyPlan::where('user_id', $dto['user_id'])
             ->where('target_semester', $dto['target_semester'])
@@ -52,7 +52,7 @@ class StoreStudyPlanService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Draf rencana studi berhasil disimpan.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'user_id' => ['required', 'integer', 'exists:auth_users,id'],

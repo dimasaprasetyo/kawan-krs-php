@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class AddCoursePrerequisiteService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $course = Course::findOrFail($dto['course_id']);
         $course->prerequisites()->syncWithoutDetaching([
@@ -21,7 +21,7 @@ class AddCoursePrerequisiteService extends DefaultService implements ServiceInte
         $this->results['message'] = 'Prasyarat mata kuliah berhasil ditambahkan.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'course_id' => ['required', 'integer', 'exists:mst_courses,id'],

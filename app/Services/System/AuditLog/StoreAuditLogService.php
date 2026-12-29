@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class StoreAuditLogService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $user = Auth::user();
 
@@ -37,7 +37,7 @@ class StoreAuditLogService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Audit log stored successfully';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'action' => ['required', 'string', 'max:255'],

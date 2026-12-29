@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class DeleteUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = User::findOrFail($dto['id']);
 
@@ -20,7 +20,7 @@ class DeleteUserService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'User successfully deleted';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:auth_users,id'],

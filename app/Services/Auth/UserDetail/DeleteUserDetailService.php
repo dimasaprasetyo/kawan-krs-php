@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class DeleteUserDetailService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = isset($dto['id'])
             ? UserDetail::findOrFail($dto['id'])

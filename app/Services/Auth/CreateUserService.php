@@ -16,7 +16,7 @@ use App\Services\ServiceInterface;
 
 class CreateUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $role = isset($dto['role_id'])
             ? Role::findOrFail($dto['role_id'])
@@ -70,7 +70,7 @@ class CreateUserService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Pengguna berhasil dibuat.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'full_name' => ['required', 'string', 'max:255'],

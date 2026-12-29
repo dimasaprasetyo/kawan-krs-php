@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class DeleteCourseService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = Course::findOrFail($dto['id']);
 
@@ -20,7 +20,7 @@ class DeleteCourseService extends DefaultService implements ServiceInterface
         $this->results['message'] = "Mata kuliah {$model->code} berhasil dihapus.";
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:mst_courses,id'],

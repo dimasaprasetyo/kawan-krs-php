@@ -4,5 +4,5 @@ namespace App\Services;
 
 interface ServiceInterface
 {
-    public function execute($request);
+    public function execute(array $request): array;
 }

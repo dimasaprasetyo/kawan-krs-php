@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class StoreUserDetailService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = new UserDetail;
         $model->user_id = $dto['user_id'];
@@ -29,7 +29,7 @@ class StoreUserDetailService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'User detail successfully stored';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'user_id' => ['required', 'integer', 'exists:auth_users,id', new UniqueData(new UserDetail)],

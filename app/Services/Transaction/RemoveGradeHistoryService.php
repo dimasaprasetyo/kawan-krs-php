@@ -10,7 +10,7 @@ use App\Services\Transaction\GradeHistory\DeleteGradeHistoryService;
 
 class RemoveGradeHistoryService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $deleteResult = app(DeleteGradeHistoryService::class)->execute($dto, true);
 

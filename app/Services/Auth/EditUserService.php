@@ -11,7 +11,7 @@ use App\Services\ServiceInterface;
 
 class EditUserService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $userResult = app(UpdateUserService::class)->execute($dto, true);
 
@@ -34,7 +34,7 @@ class EditUserService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Pengguna berhasil diperbarui.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'id' => ['required', 'integer', 'exists:auth_users,id'],

@@ -8,7 +8,7 @@ use App\Services\ServiceInterface;
 
 class RemoveCoursePrerequisiteService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $course = Course::findOrFail($dto['course_id']);
 
@@ -22,7 +22,7 @@ class RemoveCoursePrerequisiteService extends DefaultService implements ServiceI
         $this->results['message'] = 'Prasyarat mata kuliah berhasil dihapus.';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'course_id' => ['required', 'integer', 'exists:mst_courses,id'],

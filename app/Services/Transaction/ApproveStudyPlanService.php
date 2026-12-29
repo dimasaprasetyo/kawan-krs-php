@@ -12,7 +12,7 @@ use App\Services\Transaction\StudyPlan\UpdateStudyPlanService;
 
 class ApproveStudyPlanService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         /** @var User $advisor */
         $advisor = User::findOrFail($dto['advisor_id']);

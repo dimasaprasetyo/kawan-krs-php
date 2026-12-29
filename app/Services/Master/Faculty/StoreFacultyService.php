@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class StoreFacultyService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = new Faculty;
         $model->code = $dto['code'];
@@ -24,7 +24,7 @@ class StoreFacultyService extends DefaultService implements ServiceInterface
         $this->results['message'] = 'Faculty successfully stored';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'code' => ['required', 'string', 'max:50', new UniqueData(new Faculty)],

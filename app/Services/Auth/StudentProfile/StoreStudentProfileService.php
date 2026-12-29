@@ -9,7 +9,7 @@ use App\Services\ServiceInterface;
 
 class StoreStudentProfileService extends DefaultService implements ServiceInterface
 {
-    public function process($dto): void
+    public function process(array $dto): void
     {
         $model = new StudentProfile;
         $model->user_id = $dto['user_id'];
@@ -33,7 +33,7 @@ class StoreStudentProfileService extends DefaultService implements ServiceInterf
         $this->results['message'] = 'Student profile successfully stored';
     }
 
-    public function rules($dto): array
+    public function rules(array $dto): array
     {
         return [
             'user_id' => ['required', 'integer', 'exists:auth_users,id', new UniqueData(new StudentProfile)],
