@@ -113,12 +113,6 @@
                                     <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
                                 </button>
                                 <div class="action-dropdown-menu">
-                                    @if($u->role === 'mahasiswa')
-                                        <a href="{{ route('admin.user-management', ['search' => $u->email]) }}" class="action-dropdown-item">
-                                            <i class="fa-regular fa-eye"></i>
-                                            <span>Lihat di daftar pengguna</span>
-                                        </a>
-                                    @endif
                                     @if($u->id !== Auth::id())
                                         <form action="{{ route('admin.user-management.destroy', $u->id) }}" method="POST" data-confirm-title="Hapus akun?" data-confirm="{{ $u->name }} tidak akan bisa masuk dengan akun ini setelah dihapus." data-confirm-ok="Hapus akun">
                                             @csrf
