@@ -179,7 +179,7 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
                         <label class="form-label">Peran pengguna</label>
-                        <select name="role" class="form-control" required>
+                        <select name="role" id="superadminAddUserRole" class="form-control" required onchange="toggleStudentFields('superadminAddUserRole', 'superadminAddAdvisorGroup', 'superadminAddCohortGroup')">
                             @foreach($roles as $r)
                                 <option value="{{ $r->code }}">{{ trans('ui.role', [], 'id')[$r->code] ?? $r->name }}</option>
                             @endforeach
@@ -205,10 +205,19 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="superadminAddCohortGroup">
                         <label class="form-label">Angkatan</label>
                         <input type="number" name="cohort" class="form-control" value="2024">
                     </div>
+                </div>
+
+                <div class="form-group" id="superadminAddAdvisorGroup">
+                    <label class="form-label">Dosen pembimbing akademik (PA)</label>
+                    <select name="advisor_id" class="form-control">
+                        @foreach($advisors as $advisor)
+                            <option value="{{ $advisor->id }}">{{ $advisor->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -232,6 +241,15 @@
     function closeModal(id) {
         document.getElementById(id).classList.remove('show');
     }
+    function toggleStudentFields(roleId, advisorGroupId, cohortGroupId) {
+        const roleEl = document.getElementById(roleId);
+        const advisorGroup = document.getElementById(advisorGroupId);
+        const cohortGroup = document.getElementById(cohortGroupId);
+        const isStudent = !roleEl || roleEl.value === 'mahasiswa';
+        if (advisorGroup) { advisorGroup.style.display = isStudent ? '' : 'none'; }
+        if (cohortGroup) { cohortGroup.style.display = isStudent ? '' : 'none'; }
+    }
+    toggleStudentFields('superadminAddUserRole', 'superadminAddAdvisorGroup', 'superadminAddCohortGroup');
     (function () {
         const roleSelect = document.getElementById('superadminRoleFilter');
         const angkatanSelect = document.getElementById('superadminAngkatanFilter');
