@@ -22,6 +22,7 @@ class StoreUserRequest extends FormRequest
             'identifier' => ['required', 'string', 'max:50', new UniqueData(new UserDetail)],
             'role' => ['required', 'string', 'in:mahasiswa,dosen,admin,superadmin'],
             'cohort' => ['nullable', 'string', 'max:10'],
+            'advisor_id' => ['nullable', 'integer', 'exists:auth_users,id'],
             'password' => ['required', 'string', 'min:8'],
         ];
     }

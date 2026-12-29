@@ -135,6 +135,19 @@
                                 <i class="fa-solid fa-chevron-down f-chevron"></i>
                             </div>
 
+                            <div class="field {{ $errors->has('advisor_id') ? 'has-error' : '' }}">
+                                <select id="advisorField" name="advisor_id" required>
+                                    @foreach($advisors as $advisor)
+                                        <option value="{{ $advisor->id }}" {{ (string) old('advisor_id') === (string) $advisor->id ? 'selected' : '' }}>
+                                            {{ $advisor->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <label for="advisorField">Dosen pembimbing akademik (PA)</label>
+                                <i class="fa-solid fa-chalkboard-user f-icon"></i>
+                                <i class="fa-solid fa-chevron-down f-chevron"></i>
+                            </div>
+
                             <div class="wizard-actions">
                                 <button type="button" class="btn-auth" data-next="1">
                                     <span>Lanjut ke data akun</span><i class="fa-solid fa-arrow-right arrow"></i>

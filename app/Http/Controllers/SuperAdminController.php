@@ -82,6 +82,7 @@ class SuperAdminController extends Controller
         $totalUsers = User::count();
         $roles = Role::orderBy('id')->get();
         $faculties = Faculty::orderBy('name')->get();
+        $advisors = User::withRole(Role::CODE_DOSEN)->with('userDetail')->get();
 
         return view('superadmin.user_management', compact(
             'superAdmin',
@@ -89,6 +90,7 @@ class SuperAdminController extends Controller
             'totalUsers',
             'roles',
             'faculties',
+            'advisors',
             'search',
             'roleFilter',
             'fakultasFilter',

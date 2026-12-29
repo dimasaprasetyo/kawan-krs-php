@@ -100,6 +100,7 @@ class AdminController extends Controller
         $totalUsers = User::count();
         $roles = Role::orderBy('id')->get();
         $faculties = Faculty::orderBy('name')->get();
+        $advisors = User::withRole(Role::CODE_DOSEN)->with('userDetail')->get();
 
         return view('admin.user_management', compact(
             'admin',
@@ -107,6 +108,7 @@ class AdminController extends Controller
             'totalUsers',
             'roles',
             'faculties',
+            'advisors',
             'search',
             'roleFilter',
             'fakultasFilter',
@@ -137,6 +139,7 @@ class AdminController extends Controller
             'identifier' => $validated['identifier'],
             'role_code' => $validated['role'],
             'cohort' => $validated['cohort'] ?? date('Y'),
+            'advisor_id' => $validated['advisor_id'] ?? null,
             'password' => $validated['password'],
         ]);
 

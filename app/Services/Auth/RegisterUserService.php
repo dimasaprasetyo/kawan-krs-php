@@ -25,6 +25,9 @@ class RegisterUserService extends DefaultService implements ServiceInterface
         $defaultMajor = Major::where('code', 'IF-PJJ')->first() ?? Major::first();
         $selectedMajor = ! empty($dto['major_id']) ? Major::find($dto['major_id']) : $defaultMajor;
         $defaultAdvisor = User::withRole(Role::CODE_DOSEN)->first();
+        $selectedAdvisor = ! empty($dto['advisor_id'])
+            ? User::withRole(Role::CODE_DOSEN)->where('id', (int) $dto['advisor_id'])->first()
+            : null;
 
         $userResult = app(StoreUserService::class)->execute([
             'email' => $dto['email'],
@@ -46,7 +49,7 @@ class RegisterUserService extends DefaultService implements ServiceInterface
 
         app(StoreStudentProfileService::class)->execute([
             'user_id' => $user->id,
-            'advisor_id' => $defaultAdvisor?->id,
+            'advisor_id' => $selectedAdvisor?->id ?? $defaultAdvisor?->id,
             'cohort' => (string) ($dto['cohort'] ?? date('Y')),
             'current_semester' => 1,
             'gpa' => 0.00,
@@ -80,6 +83,7 @@ class RegisterUserService extends DefaultService implements ServiceInterface
             'identifier' => ['required', 'string', 'max:50', new UniqueData(new UserDetail)],
             'faculty_id' => ['nullable', 'integer', 'exists:mst_faculties,id'],
             'major_id' => ['nullable', 'integer', 'exists:mst_majors,id'],
+            'advisor_id' => ['nullable', 'integer', 'exists:auth_users,id'],
             'phone_number' => ['nullable', 'string', 'max:30'],
             'email' => ['required', 'string', 'email', 'max:255', new UniqueData(new User)],
             'password' => ['required', 'string', 'min:8', 'confirmed'],

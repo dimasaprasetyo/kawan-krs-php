@@ -171,6 +171,15 @@
     function closeModal(id) {
         document.getElementById(id).classList.remove('show');
     }
+    function toggleStudentFields(roleId, advisorGroupId, cohortGroupId) {
+        const roleEl = document.getElementById(roleId);
+        const advisorGroup = document.getElementById(advisorGroupId);
+        const cohortGroup = document.getElementById(cohortGroupId);
+        const isStudent = !roleEl || roleEl.value === 'mahasiswa';
+        if (advisorGroup) { advisorGroup.style.display = isStudent ? '' : 'none'; }
+        if (cohortGroup) { cohortGroup.style.display = isStudent ? '' : 'none'; }
+    }
+    toggleStudentFields('superadminAddUserRole', 'superadminAddAdvisorGroup', 'superadminAddCohortGroup');
     (function () {
         const roleSelect = document.getElementById('superadminRoleFilter');
         const angkatanSelect = document.getElementById('superadminAngkatanFilter');
