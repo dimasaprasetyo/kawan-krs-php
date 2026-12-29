@@ -121,6 +121,13 @@ class AdminController extends Controller
         $validated = $request->validated();
 
         if ($validated['role'] === Role::CODE_SUPERADMIN && ! $actor->isSuperAdmin()) {
+            AuditLogService::log(
+                'Privilege Escalation Blocked',
+                "Percobaan pembuatan akun super admin oleh {$actor->name} ({$actor->role}) ditolak.",
+                'Failed',
+                'security'
+            );
+
             abort(403, 'Hanya super admin yang bisa membuat akun super admin.');
         }
 
@@ -157,10 +164,24 @@ class AdminController extends Controller
         $user = User::findOrFail($id);
 
         if ($user->id === $actor->id) {
+            AuditLogService::log(
+                'Delete User Blocked',
+                "Percobaan penghapusan akun sendiri oleh {$actor->name} ditolak.",
+                'Failed',
+                'security'
+            );
+
             abort(403, 'Anda tidak dapat menghapus akun Anda sendiri.');
         }
 
         if ($user->isSuperAdmin() && ! $actor->isSuperAdmin()) {
+            AuditLogService::log(
+                'Privilege Escalation Blocked',
+                "Percobaan penghapusan akun super admin ({$user->name}) oleh {$actor->name} ({$actor->role}) ditolak.",
+                'Failed',
+                'security'
+            );
+
             abort(403, 'Hanya super admin yang bisa menghapus akun super admin.');
         }
 

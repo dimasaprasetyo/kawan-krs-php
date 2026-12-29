@@ -19,8 +19,11 @@ class DoLoginService extends DefaultService implements ServiceInterface
             AuditLogService::log(
                 'Failed Login Attempt',
                 "Percobaan masuk gagal untuk email: {$dto['email']}",
-                'Warning',
-                'security'
+                'Failed',
+                'security',
+                $user?->id,
+                $user?->name ?? $dto['email'],
+                $user?->role ?? 'Tamu'
             );
 
             $this->results['response_code'] = 401;
@@ -30,6 +33,16 @@ class DoLoginService extends DefaultService implements ServiceInterface
         }
 
         if ($user->is_active !== 1) {
+            AuditLogService::log(
+                'Failed Login Attempt',
+                "Percobaan masuk ditolak untuk akun tidak aktif: {$dto['email']}",
+                'Failed',
+                'security',
+                $user->id,
+                $user->name,
+                $user->role
+            );
+
             $this->results['response_code'] = 403;
             $this->results['message'] = 'Akun Anda tidak aktif. Hubungi admin akademik untuk meminta bantuan.';
 

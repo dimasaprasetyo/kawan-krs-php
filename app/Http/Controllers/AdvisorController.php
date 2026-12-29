@@ -8,6 +8,7 @@ use App\Models\Auth\User;
 use App\Models\Transaction\AdvisingNote;
 use App\Models\Transaction\StudyPlan;
 use App\Services\AcademicService;
+use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -77,6 +78,13 @@ class AdvisorController extends Controller
             ->firstOrFail();
 
         if ($mahasiswa->studentProfile?->advisor_id !== $dosen->id) {
+            AuditLogService::log(
+                'Unauthorized Advisor Access',
+                "Percobaan akses data mahasiswa {$mahasiswa->name} oleh {$dosen->name} (bukan dosen PA) ditolak.",
+                'Failed',
+                'security'
+            );
+
             abort(403, 'Anda hanya dapat mengakses data mahasiswa bimbingan Anda.');
         }
 
