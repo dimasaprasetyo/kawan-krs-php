@@ -11,7 +11,9 @@ use App\Models\Master\TuitionRate;
 use App\Models\Transaction\StudyPlan;
 use App\Services\AcademicService;
 use App\Services\RecommendationService;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class KawanKrsFeatureTest extends TestCase
@@ -497,5 +499,28 @@ class KawanKrsFeatureTest extends TestCase
         $auditResponse->assertStatus(200);
         $auditResponse->assertSee('Percobaan masuk gagal');
         $auditResponse->assertSee('Percobaan akses tanpa hak izin');
+    }
+
+    public function test_audit_log_times_are_displayed_in_wib(): void
+    {
+        $superAdmin = User::withRole(Role::CODE_SUPERADMIN)->firstOrFail();
+
+        AuditLog::query()->create([
+            'uuid' => (string) Str::uuid(),
+            'actor_name' => 'Uji waktu',
+            'actor_role' => Role::CODE_SUPERADMIN,
+            'category' => 'system',
+            'action' => 'WIB Test',
+            'details' => 'Konversi waktu',
+            'status' => 'Success',
+            'ip_address' => '127.0.0.1',
+            'created_at' => Carbon::create(2026, 12, 29, 1, 30, 0, 'UTC')->timestamp,
+            'updated_at' => Carbon::create(2026, 12, 29, 1, 30, 0, 'UTC')->timestamp,
+        ]);
+
+        $this->actingAs($superAdmin)
+            ->get('/superadmin/audit-logs?search=WIB%20Test')
+            ->assertOk()
+            ->assertSee('Selasa, 29 Desember 2026 pukul 08.30 WIB');
     }
 }

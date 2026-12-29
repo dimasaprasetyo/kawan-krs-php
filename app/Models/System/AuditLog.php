@@ -29,6 +29,9 @@ class AuditLog extends BaseModel
 
     public function getCreatedAtCarbonAttribute(): Carbon
     {
-        return Carbon::createFromTimestamp((int) ($this->created_at ?? now()->timestamp));
+        return Carbon::createFromTimestamp(
+            (int) ($this->created_at ?? now()->timestamp),
+            config('app.timezone')
+        );
     }
 }
