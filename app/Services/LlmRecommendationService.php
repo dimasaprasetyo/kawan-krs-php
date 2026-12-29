@@ -32,8 +32,8 @@ class LlmRecommendationService
         }
 
         $provider = strtolower((string) config('services.llm.provider', 'gemini'));
-        $model = (string) config('services.llm.model', 'gemini-2.5-flash');
-        $timeout = (int) config('services.llm.timeout', 15);
+        $model = (string) config('services.llm.model', 'gemini-3.5-flash-lite');
+        $timeout = (int) config('services.llm.timeout', 20);
 
         $prompt = $this->buildPrompt(
             $mahasiswa,
@@ -91,6 +91,12 @@ class LlmRecommendationService
             ]);
 
         if (! $response->successful()) {
+            Log::warning('Gemini API returned non-2xx response.', [
+                'model' => $model,
+                'status' => $response->status(),
+                'body' => mb_substr($response->body(), 0, 300),
+            ]);
+
             return null;
         }
 
@@ -122,6 +128,12 @@ class LlmRecommendationService
             ]);
 
         if (! $response->successful()) {
+            Log::warning('OpenAI-compatible API returned non-2xx response.', [
+                'model' => $model,
+                'status' => $response->status(),
+                'body' => mb_substr($response->body(), 0, 300),
+            ]);
+
             return null;
         }
 
@@ -168,11 +180,12 @@ Susun 3 paket rekomendasi KRS (A, B, C) dalam Bahasa Indonesia untuk mahasiswa b
 
 Aturan ketat:
 1. HANYA gunakan kode_mk yang ada di "katalog_eligible". JANGAN mengarang kode_mk baru.
-2. Paket A adalah rekomendasi utama paling optimal sesuai target_sks dan budget_idr.
-3. Paket B berfokus pada kesiapan karier dan industri.
-4. Paket C berfokus pada pengayaan akademik, riset, dan studi lanjut.
-5. Tulis judul dan penjelasan singkat dalam bahasa Indonesia yang alami. Gunakan kapital di awal judul, pada nama diri, dan pada singkatan seperti KRS. Gunakan sapaan Anda bila perlu. Sebut hasilnya sebagai rekomendasi atau estimasi, bukan keputusan akademik resmi. Jelaskan alasan berdasarkan data yang tersedia tanpa menambah klaim akademik.
-6. Kembalikan JSON valid dengan struktur persis seperti berikut:
+2. Total SKS setiap paket WAJIB mengikuti "target_sks" (maksimal tidak melebihi target_sks) dan menyesuaikan "budget_idr" berdasarkan "tarif_per_sks_idr". Jika "preferensi_fokus" menyebut SKS atau anggaran tertentu, prioritaskan permintaan tersebut.
+3. Paket A adalah rekomendasi utama paling optimal sesuai target_sks, budget_idr, dan preferensi_fokus.
+4. Paket B berfokus pada kesiapan karier, proyek, atau magang industri.
+5. Paket C berfokus pada pengayaan akademik, riset, atau beban studi lebih ringan.
+6. Tulis judul dan penjelasan singkat dalam bahasa Indonesia yang alami. Gunakan kapital di awal judul, pada nama diri, dan pada singkatan seperti KRS. Gunakan sapaan Anda bila perlu. Sebut hasilnya sebagai rekomendasi atau estimasi, bukan keputusan akademik resmi. Jelaskan alasan berdasarkan data yang tersedia tanpa menambah klaim akademik.
+7. Kembalikan JSON valid dengan struktur persis seperti berikut:
 {
   "packages": {
     "A": { "title": "...", "description": "...", "course_codes": ["..."] },

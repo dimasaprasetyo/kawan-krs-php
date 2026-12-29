@@ -38,9 +38,9 @@ return [
     'llm' => [
         'provider' => env('LLM_PROVIDER', 'gemini'),
         'api_key' => env('LLM_API_KEY'),
-        'model' => env('LLM_MODEL', 'gemini-2.5-flash'),
+        'model' => env('LLM_MODEL', 'gemini-3.5-flash-lite'),
         'base_url' => env('LLM_BASE_URL'),
-        'timeout' => (int) env('LLM_TIMEOUT', 15),
+        'timeout' => (int) env('LLM_TIMEOUT', 20),
     ],
 
 ];

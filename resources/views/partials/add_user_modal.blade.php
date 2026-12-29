@@ -17,9 +17,9 @@
                     <div class="form-group">
                         <label class="form-label">Peran pengguna</label>
                         <select name="role" class="form-control" required>
-                            <option value="mahasiswa">Mahasiswa</option>
-                            <option value="dosen">Dosen PA</option>
-                            <option value="admin">Admin akademik</option>
+                            @foreach($roles as $r)
+                                <option value="{{ $r->code }}">{{ trans('ui.role', [], 'id')[$r->code] ?? $r->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="form-group">
@@ -37,10 +37,9 @@
                     <div class="form-group">
                         <label class="form-label">Fakultas</label>
                         <select name="faculty" class="form-control" required>
-                            <option value="Fakultas Ilmu Komputer">Fakultas Ilmu Komputer</option>
-                            <option value="Fakultas Teknik">Fakultas Teknik</option>
-                            <option value="Fakultas Ekonomi & Bisnis">Fakultas Ekonomi & Bisnis</option>
-                            <option value="Fakultas Kedokteran">Fakultas Kedokteran</option>
+                            @foreach($faculties as $fac)
+                                <option value="{{ $fac->name }}">{{ $fac->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="form-group">

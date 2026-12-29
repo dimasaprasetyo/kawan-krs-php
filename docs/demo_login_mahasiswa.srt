@@ -1,0 +1,20 @@
+1
+00:00:00,638 --> 00:00:10,418
+Selamat datang di KawanKRS, sistem cerdas rekomendasi rencana studi. Mari kita lihat cara masuk ke portal sebagai mahasiswa.
+
+2
+00:00:10,872 --> 00:00:17,228
+Pertama, masukkan alamat email akademik Anda yang terdaftar pada kolom email.
+
+3
+00:00:19,263 --> 00:00:24,288
+Selanjutnya, ketik kata sandi akun Anda pada kolom kata sandi.
+
+4
+00:00:25,638 --> 00:00:30,819
+Setelah kredensial terisi dengan benar, klik tombol Masuk ke portal.
+
+5
+00:00:40,481 --> 00:00:53,305
+Berhasil! Anda kini berada di beranda mahasiswa untuk memantau IPK, progres SKS kelulusan, grafik IPS, serta menyusun paket KRS.
+

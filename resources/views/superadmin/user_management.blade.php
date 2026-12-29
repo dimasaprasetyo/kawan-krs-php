@@ -9,13 +9,21 @@
                 Kelola pengguna
             </h1>
             <p style="font-size: 0.92rem; color: var(--slate-600); margin-top: 4px;">
-                Lihat, tambah, atau hapus akun pengguna.
+                Lihat, tambah, atau hapus akun dan peran pengguna.
             </p>
         </div>
 
-        <button type="button" class="btn btn-primary" onclick="openModal('modalAddUser')">
-            <i class="fa-solid fa-plus"></i> Tambah pengguna
-        </button>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <span class="badge" style="background: var(--slate-100); color: var(--slate-700); font-size: 12px; padding: 8px 14px;">
+                <i class="fa-solid fa-users"></i> Akun terdaftar: <strong>{{ number_format($totalUsers, 0, ',', '.') }}</strong>
+            </span>
+            <button type="button" class="btn btn-outline" onclick="window.print()">
+                <i class="fa-solid fa-download"></i> Cetak daftar
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openModal('modalAddUser')">
+                <i class="fa-solid fa-plus"></i> Tambah pengguna
+            </button>
+        </div>
     </div>
 
     <!-- FILTER & SEARCH BAR -->
@@ -157,6 +165,12 @@
 
 @push('scripts')
 <script>
+    function openModal(id) {
+        document.getElementById(id).classList.add('show');
+    }
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('show');
+    }
     (function () {
         const roleSelect = document.getElementById('superadminRoleFilter');
         const angkatanSelect = document.getElementById('superadminAngkatanFilter');

@@ -77,4 +77,19 @@ class RecommendationServiceTest extends TestCase
         $this->assertArrayHasKey('B', $result['packages']);
         $this->assertArrayHasKey('C', $result['packages']);
     }
+
+    public function test_rule_engine_dynamically_respects_target_sks_and_budget(): void
+    {
+        $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
+        $service = app(RecommendationService::class);
+
+        $lowSks = $service->generatePackages($student, 8, 12, 9000000.00, null, 'form');
+        $highSks = $service->generatePackages($student, 8, 22, 9000000.00, null, 'form');
+        $tightBudget = $service->generatePackages($student, 8, 20, 4500000.00, null, 'form');
+
+        $this->assertLessThanOrEqual(12, $lowSks['packages']['A']['total_sks']);
+        $this->assertGreaterThan($lowSks['packages']['A']['total_sks'], $highSks['packages']['A']['total_sks']);
+        $this->assertLessThanOrEqual(4500000.00, $tightBudget['packages']['A']['total_biaya']);
+        $this->assertTrue($tightBudget['packages']['A']['is_within_budget']);
+    }
 }

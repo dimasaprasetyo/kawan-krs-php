@@ -455,10 +455,47 @@ class KawanKrsFeatureTest extends TestCase
     {
         $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
 
-        $response = $this->actingAs($student)->get('/student/generator?generate=1&mode=form&target_semester=8&target_sks=20&budget=1000000');
+        // Budget Rp 500.000 tidak cukup untuk 1 MK pun (min 2 SKS = Rp 750.000) -> banner merah
+        $response = $this->actingAs($student)->get('/student/generator?generate=1&mode=form&target_semester=8&target_sks=20&budget=500000');
 
         $response->assertStatus(200);
         $response->assertSee('Estimasi biaya seluruh paket melebihi batas anggaran Anda');
         $response->assertSee('Melebihi batas anggaran');
+
+        // Budget Rp 1.000.000 cukup untuk 2 SKS (< target 20 SKS) -> banner penyesuaian anggaran
+        $constrainedResponse = $this->actingAs($student)->get('/student/generator?generate=1&mode=form&target_semester=8&target_sks=20&budget=1000000');
+        $constrainedResponse->assertStatus(200);
+        $constrainedResponse->assertSee('hanya mencukupi hingga 2 SKS');
+    }
+
+    public function test_failed_login_and_blocked_access_are_recorded_in_audit_logs(): void
+    {
+        $this->from('/login')->post('/login', [
+            'email' => 'nadya.salsabila@kawankrs.ac.id',
+            'password' => 'salah-password',
+        ])->assertRedirect('/login');
+
+        $this->assertDatabaseHas('sys_audit_logs', [
+            'action' => 'Failed Login Attempt',
+            'status' => 'Failed',
+            'category' => 'security',
+            'actor_name' => 'Nadya Salsabila',
+        ]);
+
+        $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
+        $this->actingAs($student)->get('/admin/dashboard')->assertStatus(403);
+
+        $this->assertDatabaseHas('sys_audit_logs', [
+            'action' => 'Unauthorized Access Attempt',
+            'status' => 'Failed',
+            'category' => 'security',
+            'user_id' => $student->id,
+        ]);
+
+        $superAdmin = User::withRole(Role::CODE_SUPERADMIN)->firstOrFail();
+        $auditResponse = $this->actingAs($superAdmin)->get('/superadmin/audit-logs?status=Failed');
+        $auditResponse->assertStatus(200);
+        $auditResponse->assertSee('Percobaan masuk gagal');
+        $auditResponse->assertSee('Percobaan akses tanpa hak izin');
     }
 }

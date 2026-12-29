@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Auth\User;
+use App\Services\AuditLogService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,6 +21,13 @@ class RoleMiddleware
         }
 
         if (! $user->hasRole($roles)) {
+            AuditLogService::log(
+                'Unauthorized Access Attempt',
+                "Akses ditolak ke {$request->method()} /{$request->path()} untuk pengguna {$user->name} ({$user->role}).",
+                'Failed',
+                'security'
+            );
+
             abort(403, 'Anda tidak memiliki hak akses untuk halaman ini.');
         }
 

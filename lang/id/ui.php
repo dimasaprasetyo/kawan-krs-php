@@ -20,6 +20,10 @@ return [
     ],
     'audit_action' => [
         'Failed Login Attempt' => 'Percobaan masuk gagal',
+        'Unauthorized Access Attempt' => 'Percobaan akses tanpa hak izin',
+        'Privilege Escalation Blocked' => 'Percobaan eskalasi hak akses ditolak',
+        'Delete User Blocked' => 'Penghapusan akun ditolak',
+        'Unauthorized Advisor Access' => 'Percobaan akses mahasiswa non-bimbingan ditolak',
         'User Login Success' => 'Pengguna berhasil masuk',
         'User Logout' => 'Pengguna keluar',
         'Student Registered' => 'Pendaftaran mahasiswa',
