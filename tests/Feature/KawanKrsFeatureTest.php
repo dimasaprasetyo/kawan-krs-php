@@ -455,10 +455,16 @@ class KawanKrsFeatureTest extends TestCase
     {
         $student = User::where('email', 'nadya.salsabila@kawankrs.ac.id')->firstOrFail();
 
-        $response = $this->actingAs($student)->get('/student/generator?generate=1&mode=form&target_semester=8&target_sks=20&budget=1000000');
+        // Budget Rp 500.000 tidak cukup untuk 1 MK pun (min 2 SKS = Rp 750.000) -> banner merah
+        $response = $this->actingAs($student)->get('/student/generator?generate=1&mode=form&target_semester=8&target_sks=20&budget=500000');
 
         $response->assertStatus(200);
         $response->assertSee('Estimasi biaya seluruh paket melebihi batas anggaran Anda');
         $response->assertSee('Melebihi batas anggaran');
+
+        // Budget Rp 1.000.000 cukup untuk 2 SKS (< target 20 SKS) -> banner penyesuaian anggaran
+        $constrainedResponse = $this->actingAs($student)->get('/student/generator?generate=1&mode=form&target_semester=8&target_sks=20&budget=1000000');
+        $constrainedResponse->assertStatus(200);
+        $constrainedResponse->assertSee('hanya mencukupi hingga 2 SKS');
     }
 }

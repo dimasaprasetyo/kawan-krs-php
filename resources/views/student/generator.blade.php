@@ -118,6 +118,8 @@
         <!-- STEP 2: FLAGSHIP TIER SHOWCASE HEADER -->
         @php
             $allExceedBudget = collect($recommendationData['packages'])->every(fn ($p) => ! ($p['is_within_budget'] ?? true));
+            $tarifPerSksActual = (float) ($recommendationData['tarif_per_sks'] ?? 375000);
+            $maxAffordableSks = ($tarifPerSksActual > 0 && (float) $budget > 0) ? (int) floor((float) $budget / $tarifPerSksActual) : 0;
         @endphp
 
         @if($allExceedBudget)
@@ -126,6 +128,14 @@
                 <div>
                     <strong>Estimasi biaya seluruh paket melebihi batas anggaran Anda (Rp {{ number_format((float) $budget, 0, ',', '.') }}).</strong>
                     Pertimbangkan menambah batas anggaran atau mengurangi target SKS sebelum menyimpan paket sebagai draf.
+                </div>
+            </div>
+        @elseif($maxAffordableSks > 0 && $maxAffordableSks < (int) $targetSks)
+            <div role="status" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; margin-bottom: 18px; border-radius: 14px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 0.9rem; line-height: 1.5;">
+                <i class="fa-solid fa-circle-info" style="margin-top: 3px; flex-shrink: 0;"></i>
+                <div>
+                    <strong>Batas anggaran Rp {{ number_format((float) $budget, 0, ',', '.') }} hanya mencukupi hingga {{ $maxAffordableSks }} SKS</strong>
+                    (di bawah target {{ $targetSks }} SKS dengan tarif Rp {{ number_format($tarifPerSksActual, 0, ',', '.') }}/SKS). Paket di bawah otomatis disesuaikan agar tetap masuk anggaran Anda.
                 </div>
             </div>
         @endif
